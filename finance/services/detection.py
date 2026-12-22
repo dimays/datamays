@@ -90,7 +90,7 @@ def sniff(raw_bytes: bytes):
 
     headers = [cell.strip() for cell in parsed[header_index]]
     rows = [
-        dict(zip(headers, row))
+        dict(zip(headers, row, strict=False))
         for row in parsed[header_index + 1 : header_index + 1 + SAMPLE_SIZE]
         if len(row) == body_width
     ]

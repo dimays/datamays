@@ -2,8 +2,9 @@
 
 from django import forms
 
-from ..models import Account, Category, CategoryRule
 from household.forms.base import StyledFormMixin
+
+from ..models import Account, Category, CategoryRule
 
 
 class RuleForm(StyledFormMixin, forms.ModelForm):

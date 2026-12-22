@@ -16,7 +16,6 @@ from django_otp.plugins.otp_totp.models import TOTPDevice
 
 from finance.categories_seed import UNCATEGORIZED_SLUG
 from finance.models import (
-    Account,
     AccountBalanceSnapshot,
     AccountConnection,
     AccountType,
@@ -526,7 +525,7 @@ class AccountSettingsTests(SettingsTestCase):
         self.assertEqual(card.current_balance, Decimal("500.00"))
 
     def test_the_settings_page_actually_renders_the_minus_sign_for_a_debt(self):
-        card = make_account(
+        make_account(
             self.institution,
             name="Capital One",
             connection=self.connection,

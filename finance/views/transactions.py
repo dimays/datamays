@@ -31,12 +31,12 @@ from django.views.generic import ListView
 
 from household.redirects import safe_next
 
-from .base import FinancePageMixin
 from ..categories_seed import UNCATEGORIZED_SLUG
 from ..models import Account, Budget, Category, CategorySource, Transaction
 from ..services.analytics import spend_filter
 from ..services.categorize import confirm_category
 from ..services.rollups import expand_categories
+from .base import FinancePageMixin
 
 
 class TransactionListView(FinancePageMixin, ListView):

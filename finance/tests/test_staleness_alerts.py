@@ -15,7 +15,6 @@ from django.test import TestCase
 from django.utils import timezone
 
 from finance.models import (
-    Account,
     AccountBalanceSnapshot,
     AccountConnection,
     Alert,

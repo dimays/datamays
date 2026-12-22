@@ -16,16 +16,13 @@ from django.utils.html import escape
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
 from finance.models import (
-    Account,
     AccountType,
     Budget,
-    BudgetPeriod,
     Category,
     Transaction,
 )
 from finance.services import analytics
-from finance.services.rollups import backfill_budget, roll_up_all
-from finance.views.transactions import TransactionListView
+from finance.services.rollups import backfill_budget
 
 from .factories import make_account, make_institution, make_transaction
 from .test_access import make_user
@@ -76,7 +73,6 @@ class CategoryOrderingTests(TestCase):
 
         response = self.client.get(reverse("finance:budget_create"))
         queryset = response.context["form"].fields["categories"].queryset
-        names = [c.name for c in queryset]
         groups = [c.parent.name if c.parent else c.name for c in queryset]
 
         # Grouped alphabetically by top-level name; a parent offered as its

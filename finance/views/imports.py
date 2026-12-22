@@ -10,7 +10,6 @@ from django.contrib import messages
 from django.shortcuts import redirect
 from django.views.generic import DetailView, FormView, ListView, TemplateView
 
-from .base import FinancePageMixin
 from ..forms import UploadForm
 from ..models import (
     AmountConvention,
@@ -21,6 +20,7 @@ from ..models import (
     RowStatus,
 )
 from ..services.importer import ImportError_, commit_batch, parse_batch, stage_upload
+from .base import FinancePageMixin
 
 # Target fields per record type, and whether the import can proceed without them.
 REQUIRED_FIELDS = {

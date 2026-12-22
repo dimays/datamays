@@ -41,7 +41,7 @@ class Command(BaseCommand):
             try:
                 connection = AccountConnection.objects.get(pk=options["connection"])
             except AccountConnection.DoesNotExist:
-                raise CommandError(f"No connection with ID {options['connection']}.")
+                raise CommandError(f"No connection with ID {options['connection']}.") from None
 
             runs = [sync_connection(connection, since=since, trigger=trigger)]
         else:
@@ -60,7 +60,7 @@ class Command(BaseCommand):
         try:
             return datetime.strptime(value, "%Y-%m-%d").date()
         except ValueError:
-            raise CommandError("--since must be a date in YYYY-MM-DD form.")
+            raise CommandError("--since must be a date in YYYY-MM-DD form.") from None
 
     def _report(self, runs):
         if not runs:

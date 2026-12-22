@@ -12,7 +12,8 @@ from django.urls import URLPattern, URLResolver, get_resolver, reverse
 from household.redirects import is_safe_path, safe_next
 from household.views.auth import OTPVerifyView
 
-from .factories import PASSWORD, make_member as make_user
+from .factories import PASSWORD
+from .factories import make_member as make_user
 
 PRIVATE_NAMESPACES = {"household", "finance"}
 

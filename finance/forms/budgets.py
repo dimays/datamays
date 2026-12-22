@@ -2,9 +2,10 @@
 
 from django import forms
 
+from household.forms.base import StyledFormMixin
+
 from ..dates import household_today
 from ..models import Account, Budget, Category, CategoryKind
-from household.forms.base import StyledFormMixin
 
 
 class BudgetForm(StyledFormMixin, forms.ModelForm):

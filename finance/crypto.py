@@ -10,9 +10,9 @@ possible: prepend a new key, re-save the affected rows, then drop the old key.
 """
 
 from cryptography.fernet import Fernet, InvalidToken, MultiFernet
+from django.conf import settings
 from django.core.exceptions import ImproperlyConfigured
 from django.db import models
-from django.conf import settings
 
 # Ciphers are cached per key tuple rather than globally so that tests using
 # override_settings get a cipher matching the keys actually in force.

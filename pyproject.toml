@@ -27,4 +27,27 @@ dependencies = [
     "openai>=2.53.0",
 ]
 
+[dependency-groups]
+dev = [
+    "ruff>=0.17,<0.18",
+]
+
 [tool.uv]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Migrations are generated, and never edited once they've run.
+extend-exclude = ["migrations"]
+
+[tool.ruff.lint]
+# E/W pycodestyle, F pyflakes, I isort, UP pyupgrade, B bugbear: the same set
+# as Phrasewood.
+select = ["E", "W", "F", "I", "UP", "B"]
+# Nearly 400 lines were over 100 when this was added, most of them prose in
+# tables, test names and messages. Rewrapping them buys nothing.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+# manage.py's directory is the import root, so these are ours, not packages.
+known-first-party = ["contact", "core", "datamays", "finance", "household"]

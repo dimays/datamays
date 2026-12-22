@@ -6,7 +6,7 @@ the sign convention and finance's definition of spend are exercised, not
 assumed.
 """
 
-from datetime import date, datetime, time, timedelta
+from datetime import date, timedelta
 from decimal import Decimal
 
 from django.core.management import call_command
@@ -15,9 +15,17 @@ from django.urls import reverse
 
 from finance.models import Category
 from finance.tests.factories import make_account, make_transaction
-from household.dates import household_timezone, household_today
+from household.dates import household_today
 from household.integrations import finance
-from household.models import BudgetLine, Chore, MaintenanceItem, OccurrenceStatus, Project, ProjectExpense, ProjectStatus
+from household.models import (
+    BudgetLine,
+    Chore,
+    MaintenanceItem,
+    OccurrenceStatus,
+    Project,
+    ProjectExpense,
+    ProjectStatus,
+)
 from household.scheduling import Anchor, Frequency
 from household.services import maintenance, occurrences, spending
 

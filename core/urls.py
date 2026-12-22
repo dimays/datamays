@@ -1,5 +1,6 @@
 from django.contrib.sitemaps.views import sitemap
 from django.urls import path
+
 from . import views
 from .feeds import WritingFeed
 from .sitemaps import SITEMAPS

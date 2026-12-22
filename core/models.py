@@ -1,10 +1,11 @@
 # core/models.py
+import math
+
+import markdown
 from django.db import models
 from django.urls import reverse
-from django.utils.text import slugify
 from django.utils import timezone
-import markdown
-import math
+from django.utils.text import slugify
 
 
 def render_markdown(text):
@@ -216,7 +217,7 @@ class Project(models.Model):
         self.lessons_learned_html = render_markdown(self.lessons_learned)
 
         super().save(*args, **kwargs)
-    
+
     @property
     def tech_stack_list(self):
         return [t.strip() for t in self.tech_stack.split(",") if t.strip()]

@@ -4,8 +4,8 @@
 from .budgets import BudgetLine, ProjectExpense
 from .chores import Chore, Occurrence, OccurrenceStatus
 from .maintenance import MaintenanceArea, MaintenanceItem
-from .projects import Milestone, Project, ProjectLink, ProjectNote, ProjectStatus
 from .prefs import HouseholdPreference
+from .projects import Milestone, Project, ProjectLink, ProjectNote, ProjectStatus
 
 __all__ = [
     "BudgetLine",

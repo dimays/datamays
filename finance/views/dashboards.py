@@ -292,7 +292,7 @@ class ChartsView(FinanceView):
                 spend="1", start=bucket_start, end=bucket_end, account=account_ids
             )
             for bucket_start, bucket_end in zip(
-                over_time["bucket_starts"], over_time["bucket_ends"]
+                over_time["bucket_starts"], over_time["bucket_ends"], strict=False
             )
         ]
 
@@ -303,7 +303,7 @@ class ChartsView(FinanceView):
             series["links"] = [
                 _transactions_url(budget=budget.pk, start=period_start, end=period_end)
                 for period_start, period_end in zip(
-                    series["period_starts"], series["period_ends"]
+                    series["period_starts"], series["period_ends"], strict=False
                 )
             ]
             budget_series.append({"name": budget.name, **series})

@@ -3,7 +3,7 @@
 Email is captured by Django's locmem backend; nothing leaves the test process.
 """
 
-from datetime import date, timedelta
+from datetime import timedelta
 from decimal import Decimal
 from unittest.mock import patch
 
@@ -14,7 +14,6 @@ from django.utils import timezone
 
 from finance.dates import household_today
 from finance.models import (
-    Account,
     AccountConnection,
     AccountType,
     Alert,
@@ -28,9 +27,8 @@ from finance.models import (
     ScheduledReport,
 )
 from finance.periods import monthly_period
-from finance.services.alerts import evaluate_alerts
-from finance.services import alerts as alert_service
 from finance.services import reports as report_service
+from finance.services.alerts import evaluate_alerts
 
 from .factories import make_account, make_institution, make_transaction
 from .test_access import make_user

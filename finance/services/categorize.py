@@ -23,7 +23,12 @@ from datetime import timedelta
 
 from django.utils import timezone
 
-from ..categories_seed import CARD_PAYMENT_SLUG, PEOPLE_ONLY_SLUGS, TRANSFER_SLUG, UNCATEGORIZED_SLUG
+from ..categories_seed import (
+    CARD_PAYMENT_SLUG,
+    PEOPLE_ONLY_SLUGS,
+    TRANSFER_SLUG,
+    UNCATEGORIZED_SLUG,
+)
 from ..models import (
     LIABILITY_TYPES,
     Category,

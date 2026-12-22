@@ -2,9 +2,10 @@
 
 from django import forms
 
+from household.forms.base import StyledFormMixin
+
 from ..models import Account, Alert, Budget, ScheduledReport
 from ..services.reports import SECTION_CHOICES
-from household.forms.base import StyledFormMixin
 
 
 class AlertForm(StyledFormMixin, forms.ModelForm):

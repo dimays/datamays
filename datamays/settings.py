@@ -12,11 +12,11 @@ https://docs.djangoproject.com/en/6.0/ref/settings/
 
 import os
 from datetime import timedelta
+from pathlib import Path
 
 import dj_database_url
 import sentry_sdk
 from django.core.exceptions import ImproperlyConfigured
-from pathlib import Path
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent

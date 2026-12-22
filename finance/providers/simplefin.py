@@ -14,7 +14,7 @@ is then encrypted at rest.
 import base64
 import binascii
 import time
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from decimal import Decimal, InvalidOperation
 
 import requests
@@ -103,7 +103,7 @@ def _to_date(epoch_seconds):
         return None
 
     try:
-        return datetime.fromtimestamp(int(epoch_seconds), tz=timezone.utc).date()
+        return datetime.fromtimestamp(int(epoch_seconds), tz=UTC).date()
     except (TypeError, ValueError, OSError) as exc:
         raise ProviderError(f"Unreadable timestamp {epoch_seconds!r}.") from exc
 
@@ -147,7 +147,7 @@ class SimpleFINAdapter:
         url = f"{access_secret.rstrip('/')}/accounts"
         params = {
             "start-date": int(
-                datetime(since.year, since.month, since.day, tzinfo=timezone.utc).timestamp()
+                datetime(since.year, since.month, since.day, tzinfo=UTC).timestamp()
             ),
             # Ask for balances even when an account has no activity in the
             # window, so net-worth charts keep moving for quiet accounts.

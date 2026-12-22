@@ -1,7 +1,6 @@
 """The sync service: idempotency, sign normalization, and failure isolation."""
 
-from datetime import date, datetime, timedelta
-from datetime import timezone as dt_timezone
+from datetime import UTC, date, datetime, timedelta
 from decimal import Decimal
 from io import StringIO
 from unittest.mock import patch
@@ -109,7 +108,7 @@ class InitialHistoryWindowTests(SyncTestCase):
         # Mirrors providers.simplefin._get_accounts' own construction of the
         # start-date param, so this checks what SimpleFIN actually receives.
         start_date_epoch = datetime(
-            since.year, since.month, since.day, tzinfo=dt_timezone.utc
+            since.year, since.month, since.day, tzinfo=UTC
         ).timestamp()
 
         elapsed_seconds = worst_case_now.timestamp() - start_date_epoch

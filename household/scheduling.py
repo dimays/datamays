@@ -218,7 +218,7 @@ def fixed_dates(schedule: Schedule):
     horizon = schedule.starts_on.year + HORIZON_YEARS
     produced = 0
     candidates = _candidates(schedule)
-    for steps in range(MAX_STEPS):
+    for _steps in range(MAX_STEPS):
         try:
             day = next(candidates)
         except (OverflowError, ValueError):

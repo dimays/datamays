@@ -1,10 +1,12 @@
+from datetime import datetime
+
 from django.conf import settings
 from django.http import HttpResponse
-from django.views.decorators.http import require_GET
-from django.views.generic import TemplateView, ListView, DetailView
 from django.shortcuts import get_object_or_404
-from .models import Project, Tag, Post
-from datetime import datetime
+from django.views.decorators.http import require_GET
+from django.views.generic import DetailView, ListView, TemplateView
+
+from .models import Post, Project, Tag
 
 
 def published_post_slugs():

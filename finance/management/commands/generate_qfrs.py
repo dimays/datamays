@@ -19,7 +19,7 @@ def parse_quarter_arg(value):
         year_part, quarter_part = value.upper().split("-Q")
         year, quarter = int(year_part), int(quarter_part)
     except (ValueError, AttributeError):
-        raise CommandError(f"Could not parse {value!r} as YYYY-Qn, e.g. 2025-Q1.")
+        raise CommandError(f"Could not parse {value!r} as YYYY-Qn, e.g. 2025-Q1.") from None
 
     if quarter not in (1, 2, 3, 4):
         raise CommandError(f"Quarter must be 1-4 in {value!r}.")

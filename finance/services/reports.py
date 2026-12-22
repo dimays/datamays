@@ -122,7 +122,7 @@ def build_sections(report, start, end):
         breakdown = spend_by_category(start, end, account_ids=report.account_ids or None, limit=6)
         lines = [
             f"  {label}: ${value:,.0f}"
-            for label, value in zip(breakdown["labels"], breakdown["values"])
+            for label, value in zip(breakdown["labels"], breakdown["values"], strict=False)
         ]
         lines.append(f"  ---\n  Total: ${breakdown['total']:,.0f}")
         blocks.append(("Spend", "\n".join(lines)))

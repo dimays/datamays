@@ -6,7 +6,6 @@ from decimal import Decimal
 from django.core.management import call_command
 from django.test import TestCase
 from django.urls import reverse
-from django.utils import timezone
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
 from finance.dates import household_today
@@ -14,13 +13,11 @@ from finance.models import (
     AccountBalanceSnapshot,
     AccountConnection,
     AccountType,
-    Budget,
-    BudgetPeriod,
     Category,
     DeductionKind,
     Paycheck,
-    Transaction,
     PaycheckDeduction,
+    Transaction,
 )
 from finance.services import analytics
 from finance.views.dashboards import RANGE_CHOICES
@@ -157,7 +154,7 @@ class SpendAnalyticsTests(AnalyticsTestCase):
 
         result = analytics.spend_by_category(date(2026, 4, 1), date(2026, 4, 30))
 
-        pairs = dict(zip(result["labels"], result["values"]))
+        pairs = dict(zip(result["labels"], result["values"], strict=False))
 
         # Groceries and restaurants both live under Food.
         self.assertEqual(pairs["Food"], 160.0)
@@ -169,7 +166,7 @@ class SpendAnalyticsTests(AnalyticsTestCase):
         self.spend("-40.00", self.fuel, 7)
 
         result = analytics.spend_by_category(date(2026, 4, 1), date(2026, 4, 30))
-        pairs = dict(zip(result["labels"], result["values"]))
+        pairs = dict(zip(result["labels"], result["values"], strict=False))
 
         self.assertEqual(pairs["Food"], 0.0)
         self.assertEqual(pairs["Transportation"], 40.0)
@@ -387,7 +384,7 @@ class NetIncomeAnalyticsTests(AnalyticsTestCase):
         # net_income_over_time reads transactions directly -- a linked
         # Paycheck record neither adds to nor is required for this total.
         deposit = self.deposit("3400.00", 15)
-        paycheck = Paycheck.objects.create(
+        Paycheck.objects.create(
             user=self.user, employer="Acme", pay_date=date(2026, 4, 15),
             gross=Decimal("5000.00"), net=Decimal("3400.00"),
             deposit_transaction=deposit,
@@ -1374,7 +1371,7 @@ class UncategorizedSpendTests(TestCase):
 
     def test_uncategorized_spend_gets_its_own_visible_slice(self):
         result = analytics.spend_by_category(date(2026, 4, 1), date(2026, 4, 30))
-        pairs = dict(zip(result["labels"], result["values"]))
+        pairs = dict(zip(result["labels"], result["values"], strict=False))
 
         self.assertEqual(pairs["Not yet categorized"], 250.0)
         self.assertEqual(result["total"], 350.0)

@@ -9,7 +9,16 @@ from django.test.utils import CaptureQueriesContext
 from django.urls import reverse
 
 from household.dates import household_today
-from household.models import Chore, Milestone, Occurrence, OccurrenceStatus, Project, ProjectLink, ProjectNote, ProjectStatus
+from household.models import (
+    Chore,
+    Milestone,
+    Occurrence,
+    OccurrenceStatus,
+    Project,
+    ProjectLink,
+    ProjectNote,
+    ProjectStatus,
+)
 from household.scheduling import Anchor, Frequency
 from household.services import checklist, occurrences, projects
 
@@ -361,7 +370,7 @@ class PausedProgressTests(TestCase):
         weekly.is_active = False
         weekly.save()
         occurrences.reschedule(weekly, today=TODAY)
-        ended = make_task(project, "Too late", frequency=Frequency.WEEKLY, starts_on=TODAY - timedelta(days=30),
+        make_task(project, "Too late", frequency=Frequency.WEEKLY, starts_on=TODAY - timedelta(days=30),
                           ends_on=TODAY - timedelta(days=20), today=TODAY)
 
         progress = projects.progress(projects.with_progress(Project.objects.filter(pk=project.pk)).get())
