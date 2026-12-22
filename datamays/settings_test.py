@@ -14,6 +14,9 @@ import os
 # Cleared before the star-import so settings.py never initializes a real
 # Sentry client — a test run must not report into production error tracking.
 os.environ["SENTRY_DSN"] = ""
+# settings.py applies the production rules when this is unset, and those need
+# a real SECRET_KEY. setdefault, so an explicit shell value still wins.
+os.environ.setdefault("WORKING_ENV", "dev")
 
 import sentry_sdk  # noqa: E402
 from cryptography.fernet import Fernet  # noqa: E402
@@ -33,6 +36,10 @@ sentry_sdk.init(dsn=None)
 
 # Fast, deterministic hashing — these tests never exercise password strength.
 PASSWORD_HASHERS = ["django.contrib.auth.hashers.MD5PasswordHasher"]
+
+# A key exported in the developer's shell would otherwise reach the tests, and
+# no test may be able to call the real API.
+OPENAI_API_KEY = ""
 
 # Generated per run so no usable key is ever committed to this public repo.
 FIELD_ENCRYPTION_KEYS = [Fernet.generate_key().decode()]

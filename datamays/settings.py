@@ -24,9 +24,12 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(os.path.join(BASE_DIR, ".env"))
 
 DATABASE_URL = os.getenv('DATABASE_URL')
-SECRET_KEY = os.getenv('SECRET_KEY', 'fallback-secret-key')
+SECRET_KEY = os.getenv('SECRET_KEY') or 'fallback-secret-key'
 DEBUG = os.getenv("DEBUG_FLAG", "False") == "True"
-WORKING_ENV = os.getenv('WORKING_ENV').lower()
+# "dev" on a laptop; anything else, including unset, gets the production
+# rules. A forgotten variable should cost a clear error, not a server that
+# quietly trusts plain HTTP.
+WORKING_ENV = (os.getenv('WORKING_ENV') or 'production').strip().lower()
 
 # SECRET_KEY signs session cookies. Silently falling back to a public literal
 # would let anyone forge a session for the finance app, so outside local dev
@@ -34,7 +37,8 @@ WORKING_ENV = os.getenv('WORKING_ENV').lower()
 if WORKING_ENV != 'dev' and SECRET_KEY == 'fallback-secret-key':
     raise ImproperlyConfigured(
         "SECRET_KEY is not set. Refusing to start with the placeholder key "
-        "outside local development, because it signs session cookies."
+        "outside local development, because it signs session cookies. "
+        "On your own machine, set WORKING_ENV=dev instead."
     )
 
 
@@ -288,6 +292,32 @@ HOUSEHOLD_TIME_ZONE = os.getenv(
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 FINANCE_CATEGORIZER_MODEL = os.getenv("FINANCE_CATEGORIZER_MODEL", "gpt-4o-mini")
 FINANCE_QFR_MODEL = os.getenv("FINANCE_QFR_MODEL", "gpt-4o-mini")
+
+# Everything goes to the console, where Heroku collects it. Django's own
+# default sends a 500's traceback only to ADMINS by email when DEBUG is off,
+# and none are set, so without this production errors show up in Sentry or
+# nowhere. LOG_LEVEL=INFO turns the detail up without a deploy.
+#
+# django.server keeps Django's own handler: it's runserver's request log, and
+# it doesn't propagate, so nothing prints twice.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "plain": {"format": "{levelname} {name}: {message}", "style": "{"},
+    },
+    "handlers": {
+        "console": {"class": "logging.StreamHandler", "formatter": "plain"},
+    },
+    "root": {
+        "handlers": ["console"],
+        "level": (os.getenv("LOG_LEVEL") or "WARNING").strip().upper(),
+    },
+    "loggers": {
+        # Replaces the default console and mail_admins handlers.
+        "django": {"handlers": [], "propagate": True},
+    },
+}
 
 CONTACT_RECIPIENT_EMAIL = os.getenv("CONTACT_RECIPIENT_EMAIL")
 
