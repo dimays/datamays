@@ -1,6 +1,7 @@
 from django.contrib.sitemaps.views import sitemap
 from django.urls import path
 from . import views
+from .feeds import WritingFeed
 from .sitemaps import SITEMAPS
 
 app_name = "core"
@@ -15,6 +16,8 @@ urlpatterns = [
         name="project_detail",
     ),
     path("writing/", views.WritingListView.as_view(), name="writings_list"),
+    # A slug can't hold a dot, so no post can ever want this address.
+    path("writing/feed.xml", WritingFeed(), name="writing_feed"),
     path(
         "writing/tag/<slug:tag_slug>/",
         views.WritingListView.as_view(),

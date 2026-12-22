@@ -8,6 +8,7 @@
   {% block robots %}{% endblock %}
   <meta name="author" content="David Mays" />
   <meta name="theme-color" content="#0B0F19" />
+  <link rel="alternate" type="application/atom+xml" title="David Mays: Writing" href="{% url 'core:writing_feed' %}" />
   <link href="{% static 'css/tailwind.css' %}" rel="stylesheet" />
   <link rel="icon" type="image/x-icon" href="{% static 'img/favicon.ico' %}">
   <link rel="icon" type="image/png" sizes="32x32" href="{% static 'img/favicon-32.png' %}">

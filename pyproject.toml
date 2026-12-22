@@ -15,6 +15,9 @@ dependencies = [
     "whitenoise>=6.9,<7.0",
     "dj-database-url>=2.2,<3.0",
     "Markdown>=3.10,<4.0",
+    # Not imported anywhere: Markdown's codehilite finds it, and without it
+    # leaves code blocks uncolored and says nothing.
+    "Pygments>=2.19,<3.0",
     "sentry-sdk[django]>=2.48.0",
     "cryptography>=50.0.0",
     "django-otp>=1.7.0",

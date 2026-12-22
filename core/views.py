@@ -9,9 +9,9 @@ from datetime import datetime
 
 def published_post_slugs():
     """The slugs a project's "Read the story" link may point at. A project can
-    name its write-up while the post is still a draft; linking it then would
-    be a 404. One query, however many projects are on the page."""
-    return set(Post.objects.filter(published_at__isnull=False).values_list("slug", flat=True))
+    name its write-up while the post is still a draft or scheduled; linking it
+    then would be a 404. One query, however many projects are on the page."""
+    return set(Post.objects.published().values_list("slug", flat=True))
 
 
 @require_GET
@@ -87,11 +87,13 @@ class WritingListView(ListView):
     paginate_by = 10
 
     def get_queryset(self):
-        queryset = Post.objects.filter(published_at__isnull=False)
+        queryset = Post.objects.published()
 
         tag_slug = self.kwargs.get("tag_slug")
         if tag_slug:
-            queryset = queryset.filter(tags__slug=tag_slug)
+            # A tag that doesn't exist is a wrong address, not an empty list.
+            tag = get_object_or_404(Tag, slug=tag_slug)
+            queryset = queryset.filter(tags=tag)
 
         return queryset
 
@@ -113,7 +115,7 @@ class WritingDetailView(DetailView):
     context_object_name = "post"
 
     def get_queryset(self):
-        return Post.objects.filter(published_at__isnull=False)
+        return Post.objects.published()
 
     def get_object(self, queryset=None):
         return get_object_or_404(

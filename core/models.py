@@ -16,6 +16,9 @@ def render_markdown(text):
             "tables",
             "toc",
         ],
+        # A block that doesn't name its language stays plain. Guessing colors
+        # shell output and prose as if they were code.
+        extension_configs={"codehilite": {"guess_lang": False}},
     )
 
 
@@ -50,6 +53,13 @@ class Tag(models.Model):
         return self.name
 
 
+class PostQuerySet(models.QuerySet):
+    def published(self):
+        """What the public may see. A post dated in the future is scheduled:
+        it appears on its own once that time passes."""
+        return self.filter(published_at__lte=timezone.now())
+
+
 class Post(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True)
@@ -69,6 +79,8 @@ class Post(models.Model):
     published_at = models.DateTimeField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
+
+    objects = PostQuerySet.as_manager()
 
     class Meta:
         ordering = ["-published_at"]

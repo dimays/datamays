@@ -79,6 +79,22 @@
   }
 }
 
+/* Code blocks in posts and project pages. Markdown's codehilite wraps each
+   token in a span named by Pygments' short classes; these are the ones worth
+   a color of their own, from Pygments' github-dark style. Outside @layer on
+   purpose: the names only exist in stored HTML, so Tailwind would find no
+   use of them and drop the rules. */
+.codehilite :is(.c, .ch, .cm, .cp, .cpf, .c1, .cs, .go, .gp) { color: #8b949e; }
+.codehilite :is(.c, .ch, .cm, .cpf, .c1, .cs) { font-style: italic; }
+.codehilite :is(.k, .kd, .kn, .kr, .kt, .o, .ow, .gt) { color: #ff7b72; }
+.codehilite :is(.l, .m, .mb, .mf, .mh, .mi, .mo, .il, .s, .sb, .sc, .sd, .s1, .s2, .sh, .si, .sx, .ss) { color: #a5d6ff; }
+.codehilite :is(.kc, .kp, .ld, .na, .no, .nl, .nv, .py, .sa, .se, .sr, .vc, .vg, .vi, .vm, .gh, .gu) { color: #79c0ff; }
+.codehilite :is(.nf, .fm, .nd) { color: #d2a8ff; }
+.codehilite :is(.nc, .ne, .ni) { color: #ffa657; }
+.codehilite .nt { color: #7ee787; }
+.codehilite .gi { color: #7ee787; background-color: #0f3a1d; }
+.codehilite .gd { color: #ffa198; background-color: #490202; }
+
 /* Keeps Alpine-controlled elements hidden until Alpine initializes them,
    so dropdowns don't flash open on first paint. */
 [x-cloak] {
