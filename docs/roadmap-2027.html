@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataMays 2027 Roadmap</title>
+<style>
+:root{
+  --bg:#fbfaf7;--panel:#ffffff;--ink:#1d1f22;--muted:#5d636b;--line:#e3e0d8;--soft:#f3f1ec;
+  --accent:#C4521C;--accent-ink:#ffffff;
+  --dm:#C4521C;--uo:#B07A0C;--ma:#1F4FA8;--dl:#b91c1c;--pw:#2E8B57;--sc:#6b7280;
+  --warn:#92400e;--warn-bg:#fef3c7;--ok:#166534;--ok-bg:#dcfce7;--q:#6d28d9;--q-bg:#ede9fe;--bad:#991b1b;--bad-bg:#fee2e2;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141518;--panel:#1b1d21;--ink:#e8e6e1;--muted:#a2a7ae;--line:#2e3137;--soft:#22252a;
+  --accent:#F59A55;--accent-ink:#1a1208;
+  --dm:#F59A55;--uo:#E2A21B;--ma:#7FA6F0;--dl:#f87171;--pw:#5DBB84;--sc:#9ca3af;
+  --warn:#fcd34d;--warn-bg:#3a2e10;--ok:#86efac;--ok-bg:#12301d;--q:#c4b5fd;--q-bg:#2a2140;--bad:#fca5a5;--bad-bg:#3b1515;
+}}
+:root[data-theme="dark"]{
+  --bg:#141518;--panel:#1b1d21;--ink:#e8e6e1;--muted:#a2a7ae;--line:#2e3137;--soft:#22252a;
+  --accent:#F59A55;--accent-ink:#1a1208;
+  --dm:#F59A55;--uo:#E2A21B;--ma:#7FA6F0;--dl:#f87171;--pw:#5DBB84;--sc:#9ca3af;
+  --warn:#fcd34d;--warn-bg:#3a2e10;--ok:#86efac;--ok-bg:#12301d;--q:#c4b5fd;--q-bg:#2a2140;--bad:#fca5a5;--bad-bg:#3b1515;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1260px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font-size:14px}
+nav .brand{font-weight:700;font-size:15px;margin-bottom:4px}
+nav .ver{color:var(--muted);font-size:12px;margin-bottom:18px}
+nav ol{list-style:none;padding:0;margin:0}
+nav li{margin:2px 0}
+nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--soft)}
+nav .group{margin:16px 0 4px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding-left:8px}
+main{padding:32px 40px 120px;min-width:0}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:56px 0 12px;padding-top:8px;letter-spacing:-.01em}
+h3{font-size:18px;margin:28px 0 8px}
+h4{font-size:13px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+p{margin:8px 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:72ch}
+.meta{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card .big{font-size:24px;font-weight:700;color:var(--ink);display:block;line-height:1.2}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-right:4px;white-space:nowrap}
+.dm{color:var(--dm)}.uo{color:var(--uo)}.ma{color:var(--ma)}.dl{color:var(--dl)}.pw{color:var(--pw)}.sc{color:var(--sc)}
+.bar-dm{border-left:4px solid var(--dm)}.bar-uo{border-left:4px solid var(--uo)}.bar-ma{border-left:4px solid var(--ma)}.bar-dl{border-left:4px solid var(--dl)}.bar-pw{border-left:4px solid var(--pw)}.bar-sc{border-left:4px solid var(--sc)}
+.note{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.ok{background:var(--ok-bg);color:var(--ok)}
+.note.q{background:var(--q-bg);color:var(--q)}
+.note.bad{background:var(--bad-bg);color:var(--bad)}
+.note b{color:inherit}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+td.c,th.c{text-align:center}
+.y{color:var(--ok);font-weight:700}.n{color:var(--bad);font-weight:700}.p{color:var(--warn);font-weight:700}
+.gantt td{min-width:150px}
+.gantt td:first-child{min-width:120px;font-weight:600}
+.ms{display:inline-block;background:var(--soft);border-radius:4px;padding:0 5px;margin:1px 0;font-size:12.5px}
+.ms.key{background:var(--accent);color:var(--accent-ink);font-weight:600}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;width:18px;color:var(--muted);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+summary .sub{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+ul,ol.plain{padding-left:22px;margin:6px 0 12px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.arch{display:grid;gap:10px;margin:14px 0}
+.arch .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.arch .box{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);font-size:13px}
+.arch .box b{display:block;font-size:14px}
+.arch .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.arch .center{border:2px solid var(--accent)}
+.arch .private{border:2px dashed var(--muted)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+pre{background:var(--soft);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:13px}
+pre code{background:none;padding:0}
+.toolbar{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+button{font:inherit;font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{background:var(--soft)}
+.check{list-style:none;padding-left:0}
+.check li::before{content:"☐ ";color:var(--muted)}
+.new{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--q-bg);color:var(--q);border-radius:4px;padding:1px 5px;margin-left:6px;vertical-align:middle}
+.ico{display:inline-flex;vertical-align:-3px;margin-right:2px}.ico svg{background:#FFF7EE;border-radius:5px}h2 .ico svg{border-radius:7px}
+.brandmark{display:flex;align-items:center;gap:14px;margin-bottom:10px}.brandmark svg{background:#FFF7EE;border-radius:14px}
+.icongrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}.icongrid figure{margin:0;text-align:center;font-size:12px;color:var(--muted)}.icongrid figure b{color:var(--ink);font-size:13px}.icongrid .tile{background:#FFF7EE;border:1px solid #F1E4D3;border-radius:12px;padding:8px 0;display:flex;justify-content:center;margin-bottom:4px}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  nav ol{columns:2;column-gap:12px}
+  main{padding:20px 16px 80px}
+  .two{grid-template-columns:1fr}
+  h1{font-size:28px}
+}
+@media print{nav,.toolbar{display:none}.wrap{display:block}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <div class="brand"><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span> DataMays 2027</div>
+  <div class="ver">Roadmap &amp; vision · draft 3 · 2026-11-29</div>
+  <ol>
+    <li class="group">Start here</li>
+    <li><a href="#whats-new">What changed in draft 2</a></li>
+    <li><a href="#north-star">North star</a></li>
+    <li><a href="#retro">2026 in review</a></li>
+    <li><a href="#principles">Principles &amp; rules</a></li>
+    <li><a href="#goals">2027 goals</a></li>
+    <li><a href="#glance">The year at a glance</a></li>
+    <li><a href="#budgets">Time, money &amp; quota</a></li>
+    <li class="group">What the code says</li>
+    <li><a href="#inventory">Codebase inventory</a></li>
+    <li><a href="#convergence">Convergence map</a></li>
+    <li><a href="#opportunities">Top opportunities</a></li>
+    <li><a href="#ground">December: Ground sprint</a></li>
+    <li class="group">Platform</li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#brand">Brand</a></li>
+    <li><a href="#toolkit">The DataMays toolkit</a></li>
+    <li><a href="#contract">Product contract</a></li>
+    <li><a href="#d01">D-01 Orchestration</a></li>
+    <li><a href="#d02">D-02 Hosting &amp; cost</a></li>
+    <li><a href="#d03">D-03 Public repo, private apps</a></li>
+    <li><a href="#ai">AI policies</a></li>
+    <li class="group">Products</li>
+    <li><a href="#datamays"><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span> DataMays</a></li>
+    <li><a href="#uo"><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#E2A21B"/><rect x="15" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="43" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="9" y="23" width="46" height="9" rx="2" fill="#E2A21B"/><rect x="9" y="36" width="46" height="5" rx="2" fill="#B07A0C"/><rect x="10" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/><rect x="38" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/></svg></span> Unnecessary Obstacles</a></li>
+    <li><a href="#manyages"><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="6" y="12" width="36" height="9" rx="4.5" fill="#2F6FDF"/><rect x="16" y="27.5" width="36" height="9" rx="4.5" fill="#1A1A1A"/><rect x="10" y="43" width="42" height="9" rx="4.5" fill="#9DBBF2"/><rect x="55" y="6" width="3" height="52" rx="1.5" fill="#1F4FA8"/></svg></span> ManyAges</a></li>
+    <li><a href="#dreadlog"><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="31" cy="34" r="24" fill="#C62828"/><circle cx="38" cy="28" r="22" fill="#1A1A1A"/><circle cx="55" cy="9" r="2.3" fill="#C62828"/><circle cx="8" cy="12" r="1.7" fill="#C62828"/></svg></span> DreadLog</a></li>
+    <li><a href="#phrasewood"><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="29" y="22" width="6" height="36" fill="#1A1A1A"/><rect x="22" y="53" width="20" height="5" rx="1" fill="#1A1A1A"/><rect x="22" y="22" width="12" height="5" rx="1" fill="#1A1A1A"/><path d="M32 24 A21 21 0 0 1 57 6 A21 21 0 0 1 32 24 Z" fill="#2E8B57"/></svg></span> Phrasewood</a></li>
+    <li><a href="#scopecreep"><span class="sc">●</span> Scope Creep (retiring)</a></li>
+    <li class="group">Keeping it alive</li>
+    <li><a href="#versions">Release &amp; version plan</a></li>
+    <li><a href="#decisions">Decisions log</a></li>
+    <li><a href="#open">Open questions</a></li>
+    <li><a href="#cadence">How to use this doc</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="brandmark"><svg viewBox="0 0 64 64" width="64" height="64" aria-label="DataMays"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg><span class="meta">datamays 2.0 · one peel, many segments</span></div>
+  <h1>DataMays 2.0: one platform, five products, one year</h1>
+  <p class="lede">The good infrastructure already exists. It grew, twice and independently, inside Unnecessary Obstacles and ManyAges. 2027 extracts it into one open-source toolkit, runs every product from one private Console, and keeps each product itself. The whole thing documents how I became a Staff-level data architect working AI-first.</p>
+  <p class="meta">Owner: David Mays · Horizon: Dec 2026 – Dec 2027 · Lives at <code>datamays/docs/roadmap-2027.html</code> (draft 1 kept alongside) · Review monthly, re-plan quarterly (<a href="#cadence">how</a>)</p>
+  <div class="toolbar"><button type="button" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand all specs</button><button type="button" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Collapse all</button></div>
+</header>
+
+<section id="whats-new">
+<h2>What changed in draft 2</h2>
+<p>Draft 2 rests on a read-only review of every repo (UO, ManyAges, DataMays, Phrasewood engine and platform, Scope Creep and its four siblings), the 2026 roadmap in Drive, and the claude.ai routines list. These are the changes that matter:</p>
+<div class="tbl"><table>
+<tr><th>Draft 1 assumed</th><th>The code says</th><th>Change</th></tr>
+<tr><td>UO is at v1.4 and reaches v2.0 in Dec 2027</td><td><code>origin/main</code> is <b>v2.0.0</b> (Nov 22), v2.1 is open, and a v3.0 iOS plan is drafted. Local checkout is 716 commits behind.</td><td>UO's track now runs v2.1 → v2.x, and v3.0 (iOS) is an explicit decision</td></tr>
+<tr><td>Phrasewood is starting Phase 2</td><td><b>Phase 2 is done in code</b> (Aug 24) but sits on unmerged branches. No commits in 3 months, no CI. 176 tests, 4 confirmed bugs.</td><td>Merge and fix in December; phrasewood.com live by <b>Mar 31</b> (a quarter earlier)</td></tr>
+<tr><td>The toolkit is a new design</td><td>UO and ManyAges each built the <i>same</i> workbench: an AGENTS.md front door, an ADR checker, guide pages stamped against the code they cover, a gate that writes a receipt, and commit and PR hooks. Two implementations of each.</td><td>The toolkit becomes "<b>extract the convergence</b>". New <a href="#convergence">convergence map</a>.</td></tr>
+<tr><td>Prefect would add capability</td><td>ManyAges' ops console was <i>modeled on Prefect Cloud's UI</i> (ADR 0031). You already run Prefect professionally. A Prefect server would be ManyAges' 3rd always-on process on a $23/mo budget.</td><td><a href="#d01">D-01</a> decided: scheduled ticks through <b>Pawpaw</b>, with Prefect only as an optional adapter</td></tr>
+<tr><td>Costs are unknown</td><td>Repos document UO ≈ $12/mo and ManyAges ≈ $23/mo (ADR 0020). DataMays ≈ $12–15 (estimate). Phrasewood: $0, not deployed.</td><td>Today ≈ <b>$155–160/mo</b> including Claude. Adding DreadLog and Phrasewood pushes it near $190, so cost is now a real constraint.</td></tr>
+<tr><td>DataMays is a small portfolio app</td><td>It holds two large <b>private</b> apps (household and finance: about 16k lines, 13.8k lines of tests) in a <b>public</b> repo, with household names in the docs. It also has the best data-pipeline code in DataMays (a finance sync → categorize → budget → alert chain).</td><td>New decision <a href="#d03">D-03</a>: move the private apps out of the public repo</td></tr>
+<tr><td>DreadLog plans were thin</td><td>The 2026 roadmap had a 35-task DreadLog v1 with layered sources (Wikidata, TMDB, IMDb TSVs, Wikipedia), trend analytics and director/era clustering. None of it was built.</td><td>DreadLog gets a <b>Data</b> pillar (data journalism) as the data-engineer showcase</td></tr>
+<tr><td>Scope Creep's role was open</td><td>276 commits, zero personal apps produced, 24 stale PRs. All 6 of its routines are <b>disabled</b> (checked today). It's churning on its own governance.</td><td><b>Retire and harvest</b> into Gordal and Radicchio. It also makes an honest case study.</td></tr>
+<tr><td>(not considered)</td><td>ManyAges' production agent rounds run on your Claude subscription.</td><td>New budget line: <b>quota</b>, not only dollars</td></tr>
+</table></div>
+</section>
+
+<!-- ============================================================ VISION -->
+<section id="north-star">
+<h2>North star</h2>
+<p><b>DataMays is my personal data platform.</b> It is a private, running system that operates every product I build, plus an open-source set of tools anyone can pick from. The portfolio is the platform itself: its code, its decision records, and the devlogs that explain them.</p>
+<div class="cards">
+  <div class="card"><h3>For me, first</h3><p>Every tool exists because I use it on my own products every week. Outside adoption follows from enjoying it, not the other way round.</p></div>
+  <div class="card"><h3>Staff-level proof</h3><p>Decisions, migrations done safely, cost discipline, observability, data quality and provenance. 170+ ADRs already exist across the repos. 2027 makes them one coherent body of work.</p></div>
+  <div class="card"><h3>Things people enjoy</h3><p>Puzzles, history, horror, stories. The platform succeeds when the products get better faster.</p></div>
+</div>
+<h3>The career thesis</h3>
+<p>In 2026 AI made building cheap. I shipped dozens of games, a 20k-line cited-history pipeline, a personal-finance data platform and a game engine. In 2027 I show the Staff-level skill that comes after: noticing that the same architecture was invented twice, extracting it into a toolkit with clear contracts, running five products on it under a $200/month ceiling, and writing down how human judgement and AI agents split the work. Each quarter produces at least one public artifact a reviewer can read in 10 minutes: a package release, a case study, or a devlog series.</p>
+</section>
+
+<section id="retro">
+<h2>2026 in review</h2>
+<p>The 2026 roadmap (Dec 2025, in Drive) called DataMays "a solo, Python-first data engineering R&amp;D lab." It optimized for <b>joy, then shipping</b>, with a $75/mo ceiling and 8 hrs/week. Here's how it went.</p>
+<div class="tbl"><table>
+<tr><th>2026 plan</th><th>What happened</th><th>Lesson</th></tr>
+<tr><td><b>datamays.com revamp</b> (Serious)</td><td>Partly done: Tailwind redesign, SEO pass, the UO portfolio page. Most of the effort actually went into the private <i>household</i> and <i>finance</i> apps.</td><td>The site you live in gets the attention. Give the public side a launch date.</td></tr>
+<tr><td><b>Harbor</b>, a personal DataOps platform (Experimental)</td><td>Never built as a standalone thing, and the name now belongs to a work project. Its <i>pieces</i> (CLI, registry, Prefect adapter, health dashboard, freshness) emerged inside ManyAges and UO.</td><td>Good infrastructure grows <i>inside</i> products. Extract it; don't pre-design it.</td></tr>
+<tr><td><b>DreadLog</b>, a horror archive (Maintenance)</td><td>Not started. The 35-task plan for Feb–Mar is still good.</td><td>Promote it to a flagship with a fixed launch date.</td></tr>
+<tr><td>Not planned</td><td>Unnecessary Obstacles (v2.0, 36 games, 105 ADRs, ~3k tests); ManyAges (5,388 cited events, 22 jobs, an agent API); the Phrasewood engine (in 36 hours); Scope Creep; Headway.</td><td>Output far beyond plan. The scarce resource is now <b>attention and maintenance</b>, not code.</td></tr>
+<tr><td>Rule: <b>3 projects, no 4th</b></td><td>Broken several times over.</td><td>Replace it with a rule about <i>focus per quarter</i> (below), not a cap on total projects.</td></tr>
+<tr><td>Rule: <b>monthly shipping</b></td><td>Met many times over.</td><td>Keep it, and keep "a documented failure counts as shipping."</td></tr>
+<tr><td>Rule: <b>useful-if-abandoned in 6 weeks</b></td><td>Mostly true (the Phrasewood engine is playable). But abandonment left <i>unmerged branches</i>, stale checkouts and stale PRs.</td><td>New rule: nothing sits unmerged for more than 30 days</td></tr>
+<tr><td>Budget: <b>$75/mo</b> excluding AI</td><td>About $55–60/mo for hosting (estimate)</td><td>Held. Claude is now the largest line, and agent rounds spend its quota.</td></tr>
+</table></div>
+</section>
+
+<section id="principles">
+<h2>Principles &amp; rules</h2>
+<ol class="plain">
+  <li><b>Share the plumbing, never the product.</b> Shared: docs standards, gates, agent rules, analytics, SEO, health, orchestration, provenance. Separate: data models, design languages, accounts, editorial voice, game engines. Each product keeps its own database and accounts.</li>
+  <li><b>Extract the convergence.</b> A pattern becomes a toolkit package only once it exists in at least 2 repos, or when a second product is about to need it. The first version is a merge of the existing implementations, not a rewrite.</li>
+  <li><b>Weakest adopts first, strongest adopts last.</b> DataMays and Phrasewood have no CI or agent config, so they adopt first (low risk, high gain). ManyAges adopts in Q2–Q3. UO adopts in Q4, after amending its ADR 0001 ("nothing shared with datamays.com").</li>
+  <li><b>Two in focus.</b> Each quarter names at most <b>two focus branches</b>. Everything else is keep-warm: maintenance rounds, bug fixes, nothing new. <i>(Replaces the 2026 "3-project rule.")</i></li>
+  <li><b>Nothing orphaned.</b> No branch unmerged and no PR open for more than 30 days. Local checkouts get pulled at the start of every session. The Console shows drift.</li>
+  <li><b>Cost and quota are both budgets.</b> Ceiling: $200/month all-in, Claude included. Production agent work (rounds) gets its own quota allowance.</li>
+  <li><b>AI acts through doors, not keys.</b> In production, agents use scoped APIs with rate limits and review queues (the ManyAges pattern), never database credentials. Every product has a written AI policy.</li>
+  <li><b>Docs can't drift.</b> Guide chapters are stamped against the code they cover, ADRs are amended and never rewritten, and a commit is blocked while the docs are stale. Both UO and ManyAges already enforce this.</li>
+  <li><b>The kill-switch</b> (from 2026, kept): every new idea must answer: What real problem does it solve? Can a useful version ship in 14 days? Does it strengthen a focus branch or the toolkit? If not, it goes to the backlog.</li>
+</ol>
+</section>
+
+<section id="goals">
+<h2>2027 goals</h2>
+<p>These are ambitious on purpose. Score them honestly in December 2027: hitting 70% is a great year.</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>Goal</th><th>Measured by</th><th>Branch</th></tr>
+<tr><td>G1</td><td><b>DataMays 2.0 is live</b>, and the Console runs every product's DataOps</td><td>Launch Jun 1; 5 products registered; health, runs, analytics and repo drift visible for each</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G2</td><td><b>One workbench, not two</b>: UO's and ManyAges' duplicate ADR checkers, guide stamps, gates and hooks are replaced by the toolkit</td><td>Radicchio, Pluot and Gordal ≥0.3 on PyPI and used by all 5 repos; duplicate scripts deleted</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G3</td><td><b>DreadLog launches April 1</b> and grows into the reference</td><td>On-time launch; by Dec 31: 24 editorial pieces, 300 Field Notes, 1,000 curated film pages, 4 data stories</td><td><span class="tag dl">DreadLog</span></td></tr>
+<tr><td>G4</td><td><b>Phrasewood plays on the web</b>, and two real stories exist in it</td><td>phrasewood.com live by Mar 31; engine ≥0.5 on PyPI under mypy strict; studio alpha; one story by me, one by a loved one</td><td><span class="tag pw">Phrasewood</span></td></tr>
+<tr><td>G5</td><td><b>Inside both budgets</b></td><td>Trailing 3-month spend ≤ $200 all-in; agent rounds within their quota allowance</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G6</td><td><b>UO grows</b>, acquisition first</td><td>Share attribution live by Jan; new accounts per month +50% vs the Jan baseline; D7 retention measured and flat or better</td><td><span class="tag uo">UO</span></td></tr>
+<tr><td>G7</td><td><b>ManyAges picks its primary view</b> and becomes findable</td><td>View ADR by Jun 30; crawlable chronicle pages and a sitemap live; the chosen view ships in Q4</td><td><span class="tag ma">ManyAges</span></td></tr>
+<tr><td>G8</td><td><b>A public record of the year</b></td><td>24 posts (≥12 devlogs, ≥4 case studies), all written by me</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G9</td><td><b>Nothing orphaned</b></td><td>At every monthly review: zero branches or PRs older than 30 days across all repos</td><td>all</td></tr>
+</table></div>
+</section>
+
+<section id="glance">
+<h2>The year at a glance</h2>
+<p>Highlighted milestones are fixed dates. The <b>focus</b> row names the quarter's two focus branches; everything else is keep-warm.</p>
+<div class="tbl"><table class="gantt">
+<tr><th>Branch</th><th>Dec 2026 · Ground</th><th>Q1 · Foundations</th><th>Q2 · Launches</th><th>Q3 · Extraction</th><th>Q4 · Adoption</th></tr>
+<tr><td>Focus</td><td>Hygiene + cost audit</td><td><span class="dl">DreadLog</span> + <span class="dm">toolkit tier 1</span></td><td><span class="dm">DataMays 2.0</span> + <span class="ma">ManyAges spikes</span></td><td><span class="dm">Pawpaw / Truffle</span> + <span class="pw">Phrasewood studio</span></td><td><span class="uo">UO adoption</span> + <span class="dl">31 Nights</span></td></tr>
+<tr class="bar-dm"><td class="dm">Toolkit</td><td><span class="ms">Names locked</span> <span class="ms">Monorepo + uv workspace spike</span></td><td><span class="ms">Radicchio, Pluot, Gordal, Satsuma 0.1</span> <span class="ms key">D-01 ADR · Feb 26</span></td><td><span class="ms">Romanesco, Fig, Garlic 0.2</span> <span class="ms">Mulberry 0.2</span></td><td><span class="ms">Pawpaw 0.2 + Prefect adapter</span> <span class="ms">Truffle, Shallot 0.1</span></td><td><span class="ms">All ≥0.3</span> <span class="ms">Docs site</span></td></tr>
+<tr class="bar-dm"><td class="dm">DataMays app</td><td><span class="ms">New mark + favicon</span> <span class="ms">D-03 private-app split</span> <span class="ms">Blog fixes + RSS</span> <span class="ms">Publish the UO post</span></td><td><span class="ms">Adopts toolkit first</span> <span class="ms">Mulberry MVP</span> <span class="ms">Console v0 (registry, /healthz polling)</span></td><td><span class="ms key">2.0 launch · Jun 1</span> <span class="ms">Console v1</span></td><td><span class="ms">Case studies ×2</span></td><td><span class="ms">Case studies ×2</span> <span class="ms">Year in review</span></td></tr>
+<tr class="bar-uo"><td class="uo">UO</td><td><span class="ms">v2.1 ships</span> <span class="ms">Share UTM + bot filter</span></td><td><span class="ms">Crawlable daily archive</span> <span class="ms">Event rollups/prune</span></td><td><span class="ms">Retention: streak push</span> <span class="ms">v2.x</span></td><td><span class="ms">v3.0 iOS go/no-go</span></td><td><span class="ms">Amends ADR 0001 → adopts toolkit</span></td></tr>
+<tr class="bar-ma"><td class="ma">ManyAges</td><td><span class="ms">Pull local main</span> <span class="ms">Finish rename</span></td><td><span class="ms">S0 modularize template</span> <span class="ms">D-01 pilot (Feb)</span></td><td><span class="ms">Spikes S1–S4</span> <span class="ms key">View ADR · Jun 30</span> <span class="ms">Romanesco + Fig</span></td><td><span class="ms">Donates Pawpaw/Truffle/Shallot</span> <span class="ms">Build view</span></td><td><span class="ms">Ship primary view</span></td></tr>
+<tr class="bar-dl"><td class="dl">DreadLog</td><td><span class="ms">Taxonomy v0 (25 nodes)</span> <span class="ms">Source licenses</span> <span class="ms">Repo on toolkit</span></td><td><span class="ms">Wikidata + TMDB ingest</span> <span class="ms">Reference pages</span> <span class="ms">Field Notes</span> <span class="ms">6 launch pieces</span></td><td><span class="ms key">Launch · Apr 1</span> <span class="ms">2 pieces/month</span></td><td><span class="ms key">1.1 personal logging · Fri Aug 13</span> <span class="ms">Ingest moves to Pawpaw</span></td><td><span class="ms key">31 Nights · Oct</span> <span class="ms">Data stories</span></td></tr>
+<tr class="bar-pw"><td class="pw">Phrasewood</td><td><span class="ms">Merge branches</span> <span class="ms">Fix 4 bugs</span> <span class="ms">CI + mypy</span></td><td><span class="ms">Platform hardening</span> <span class="ms key">phrasewood.com · Mar 31</span> <span class="ms">Engine 0.2 on PyPI</span></td><td><span class="ms">Generics + seeded PRNG</span> <span class="ms">Engine 0.3</span></td><td><span class="ms">AST analysis → reachability</span> <span class="ms">Studio build</span> <span class="ms">0.4</span></td><td><span class="ms key">Studio alpha · 2 stories</span> <span class="ms">0.5</span></td></tr>
+<tr class="bar-sc"><td class="sc">Scope Creep</td><td><span class="ms">Close 24 PRs</span> <span class="ms">Harvest list</span> <span class="ms">Archive 5 repos</span></td><td><span class="ms">Case study post</span></td><td></td><td></td><td></td></tr>
+</table></div>
+</section>
+
+<section id="budgets">
+<h2>Time, money &amp; quota</h2>
+<div class="two">
+<div>
+<h3>Time: about 10 hrs/week, about 480 hrs/year</h3>
+<div class="tbl"><table>
+<tr><th>Branch</th><th class="r">Share</th><th class="r">Hours</th></tr>
+<tr><td class="dm">Toolkit + Console</td><td class="r">30%</td><td class="r">145</td></tr>
+<tr><td class="dm">DataMays app (editor, blog, writing)</td><td class="r">10%</td><td class="r">50</td></tr>
+<tr><td class="dl">DreadLog (build; watching doesn't count)</td><td class="r">25%</td><td class="r">120</td></tr>
+<tr><td class="pw">Phrasewood</td><td class="r">20%</td><td class="r">95</td></tr>
+<tr><td class="uo">Unnecessary Obstacles</td><td class="r">8%</td><td class="r">40</td></tr>
+<tr><td class="ma">ManyAges</td><td class="r">7%</td><td class="r">30</td></tr>
+</table></div>
+<p class="meta">2026 showed that AI bursts deliver far more than the hours suggest. The hours are an <i>attention</i> budget: they are what keeps the year coherent.</p>
+</div>
+<div>
+<h3>Money: $150–$200/month all-in</h3>
+<div class="tbl"><table>
+<tr><th>Line</th><th class="r">Today</th><th class="r">End-2027 plan</th></tr>
+<tr><td>Claude subscription</td><td class="r">100</td><td class="r">100</td></tr>
+<tr><td>UO: Basic web + PG Essential-0</td><td class="r">~12</td><td class="r">~12</td></tr>
+<tr><td>ManyAges: web + worker + PG Essential-1 + S3</td><td class="r">~23</td><td class="r">~16 (worker → scheduled)</td></tr>
+<tr><td>DataMays: web + PG + Scheduler + SimpleFIN + OpenAI</td><td class="r">~14*</td><td class="r">~14</td></tr>
+<tr><td>DreadLog: web + PG + Scheduler</td><td class="r">—</td><td class="r">~13</td></tr>
+<tr><td>Phrasewood: Eco web, no DB</td><td class="r">—</td><td class="r">~5</td></tr>
+<tr><td>Domains (~7)</td><td class="r">~8</td><td class="r">~9</td></tr>
+<tr><td>Apple Developer (only if UO v3.0 iOS)</td><td class="r">—</td><td class="r">(~8)</td></tr>
+<tr><th>Total</th><th class="r">~157</th><th class="r">~169 (~177)</th></tr>
+</table></div>
+<p class="meta">* DataMays' dyno tier isn't recorded in the repo. The UO and ManyAges figures come from their own docs (UO's v3.0 plan; ManyAges ADR 0020). Confirm all of them in the December audit.</p>
+</div>
+</div>
+<div class="note warn"><b>Quota is the hidden budget.</b> ManyAges' daily agent round (the <code>run-round</code> skill, up to 16 agents) runs as a Claude Code cloud routine on your subscription. Your dev sessions use the same quota. It's disabled right now. Before re-enabling it, give rounds an explicit allowance, such as ≤15% of weekly usage. ManyAges already has the knobs: <code>ROUND_MAX_AGENTS</code>, the daily task caps, and <code>AGENT_API_ROUNDS_PER_DAY</code> upstream. The Console should chart each product's share.</div>
+</section>
+
+<!-- ============================================================ WHAT THE CODE SAYS -->
+<section id="inventory">
+<h2>Codebase inventory</h2>
+<p>As of Nov 29, 2026, read from each repo's <code>origin/main</code> where the local checkout was stale.</p>
+<div class="tbl"><table>
+<tr><th></th><th class="uo">UO</th><th class="ma">ManyAges</th><th class="dm">DataMays</th><th class="pw">Phrasewood</th><th class="sc">Scope Creep</th></tr>
+<tr><td>Version</td><td>v2.0.0 (Nov 22); v2.1 open</td><td>content releases</td><td>unversioned</td><td>engine 0.0.1; platform pre-alpha</td><td>v0.2.0</td></tr>
+<tr><td>Stack</td><td>Django 6.0, ASGI+SSE, vanilla JS, Node referees</td><td>Django 6.0, Postgres-only, S3, canvas site</td><td>Django 6.0.0 (unpatched), Tailwind 3, htmx</td><td>Python ≥3.10, hatchling; Django 6.1 platform</td><td>Markdown + TS scripts; Bun/React console</td></tr>
+<tr><td>Size</td><td>36 games</td><td>~20k LOC orchestration; 5,388 events</td><td>~17k LOC (16k private)</td><td>~2.3k engine + 0.4k platform</td><td>127 tickets, 122 ledger entries</td></tr>
+<tr><td>Tests</td><td class="r">~2,959</td><td class="r">499</td><td class="r">966</td><td class="r">176 + 7</td><td class="r">—</td></tr>
+<tr><td>ADRs</td><td class="r">105</td><td class="r">50</td><td class="r">12</td><td>DECISIONS.md</td><td class="r">27</td></tr>
+<tr><td>Gate / CI</td><td>Local gate + receipt; no cloud CI by choice (ADR 0061)</td><td>Gate + receipt + GH Actions</td><td><span class="n">none</span></td><td><span class="n">none</span></td><td>2 workflows</td></tr>
+<tr><td>Linter</td><td><span class="n">none</span></td><td><span class="n">none</span> (stray <code>noqa</code>s)</td><td><span class="n">none</span></td><td><span class="y">ruff</span></td><td>docs-lint</td></tr>
+<tr><td>Agent config</td><td>AGENTS.md 47 KB, hooks, 7 skills, workbench docs</td><td>AGENTS.md 35 KB, hooks, 7 skills</td><td>conventions.md only</td><td><span class="n">none</span></td><td>hooks, agents, loops</td></tr>
+<tr><td>Analytics</td><td>own DB, cookieless; no rollups</td><td><span class="n">none</span></td><td><span class="n">none</span></td><td><span class="n">none</span></td><td>—</td></tr>
+<tr><td>SEO</td><td>JSON-LD, sitemap, IndexNow, GSC/Bing, OG cards</td><td>meta + OG only; canvas is invisible to crawlers</td><td>seo.py, sitemap, BlogPosting; no RSS</td><td><span class="n">none</span></td><td>—</td></tr>
+<tr><td>Health / errors</td><td>no /healthz, no Sentry</td><td>rich /healthz, failure alerts</td><td>Sentry, system checks</td><td><span class="n">none</span></td><td>/healthz (console)</td></tr>
+<tr><td>Local checkout</td><td><span class="n">716 behind</span></td><td><span class="p">12 behind</span></td><td><span class="n">72 behind + uncommitted WIP</span></td><td><span class="p">on unmerged branches</span></td><td>24 open PRs</td></tr>
+</table></div>
+</section>
+
+<section id="convergence">
+<h2>Convergence map</h2>
+<p>These are patterns built independently in more than one repo. Each row is a toolkit package that's already been prototyped twice.</p>
+<div class="tbl"><table>
+<tr><th>Pattern</th><th class="uo">UO</th><th class="ma">ManyAges</th><th class="dm">DataMays</th><th class="sc">Scope Creep</th><th>→ Package</th></tr>
+<tr><td>CLAUDE.md → AGENTS.md front door (path table, numbered rules citing ADRs)</td><td class="c y">✓</td><td class="c y">✓</td><td class="c p">conventions.md</td><td class="c y">✓</td><td>Gordal</td></tr>
+<tr><td>Hook-input parser (so heredocs and quoted text don't trigger hooks)</td><td><code>hook-input.mjs</code></td><td><code>hook_input.py</code></td><td></td><td>guard hooks</td><td>Gordal</td></tr>
+<tr><td>Commit blocked while the guide is stale; PR blocked without a receipt</td><td class="c y">✓</td><td class="c y">✓</td><td></td><td>escalation check</td><td>Gordal + Pluot</td></tr>
+<tr><td>ADR format + checker (numbering, Status line, two-way amends links)</td><td><code>tools/adr/check.mjs</code></td><td><code>scripts/check_adr.py</code></td><td>richer format (Reverse cost, Why not X), no checker</td><td><code>docs-lint.ts</code></td><td>Radicchio</td></tr>
+<tr><td>Guide chapters with <code>covers:</code> globs and stamp hashes</td><td><code>guide/</code> (+ snippet directives, privacy scan, blog/RSS)</td><td><code>guide</code> app + <code>stamps.json</code></td><td>per-app doc sets</td><td></td><td>Radicchio</td></tr>
+<tr><td>Gate with parallel lanes, change-based skipping, receipt tied to the tree</td><td><code>tools/check-pr.mjs</code> (337 lines)</td><td><code>scripts/check_pr.py</code></td><td>manual checklist</td><td></td><td>Pluot</td></tr>
+<tr><td>Release notes from PR blocks, tagging, catch-up</td><td><code>release</code> command (720 lines) + release videos</td><td>publish gates (content)</td><td>runbook</td><td>releases/</td><td>Pluot</td></tr>
+<tr><td>Idempotent maintenance commands + a run ledger</td><td>release-phase commands</td><td><code>run_jobs</code> + FetchRun + RunLog</td><td><code>run_chain</code> + SyncRun</td><td>ledger</td><td>Pawpaw</td></tr>
+<tr><td>Env-gated production-safety settings</td><td class="c y">✓</td><td class="c y">✓ (+ storage switch)</td><td class="c y">✓ (+ Sentry scrubbing, OTP/axes)</td><td></td><td>Satsuma</td></tr>
+<tr><td>SEO head, JSON-LD builders, sitemap, OG cards via headless Chrome</td><td><code>games/seo.py</code>, <code>engines.py</code>, <code>cards.mjs</code></td><td><code>cards.mjs</code></td><td><code>core/seo.py</code>, sitemaps</td><td></td><td>Fig</td></tr>
+<tr><td>Rendered docs inside an ops UI</td><td><code>/guide/</code></td><td><code>opsconsole/docs.py</code></td><td></td><td>console explore pages</td><td>Radicchio → Console</td></tr>
+</table></div>
+<div class="note ok"><b>UO's <code>docs/workbench/</code> is already the spec.</b> It lays out "seven parts" for any project: front door, ADRs, docs that can't drift, one gate, hooks, skills, memory. Gordal + Radicchio + Pluot package exactly those seven parts. Lift that doc as the toolkit's README.</div>
+</section>
+
+<section id="opportunities">
+<h2>Top opportunities</h2>
+<p>Ranked by impact for the effort, from the review.</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>Opportunity</th><th>Where</th><th>Effort</th><th>Why it matters</th></tr>
+<tr><td>1</td><td>Add <code>?utm_source=share</code> to shared results; filter bots out of <code>visit</code> events</td><td><span class="uo">UO</span> <code>brag.js</code>, <code>end.js</code>, <code>analytics/</code></td><td>1 hr</td><td>The viral loop is invisible today. You can't grow what you can't measure.</td></tr>
+<tr><td>2</td><td>Merge the two orphaned Phrasewood branches; fix bud order on save</td><td><span class="pw">PW</span> <code>docs/server-side-play</code>, <code>feat/play-in-browser</code>, <code>pwood/dump.py</code></td><td>2 hrs</td><td>Unblocks phrasewood.com and puts 3 months of finished work on <code>main</code></td></tr>
+<tr><td>3</td><td>Publish the drafted post "Building Unnecessary Obstacles with Claude Code"</td><td><span class="dm">DM</span> seeded in <code>core/migrations/0006_*</code></td><td>2 hrs</td><td>The first public artifact of the year is already written</td></tr>
+<tr><td>4</td><td>Crawlable pages: UO daily archive, ManyAges chronicle per century</td><td><span class="uo">UO</span> <code>puzzles/urls.py</code>; <span class="ma">MA</span> build-time HTML</td><td>days</td><td>Both products' content is invisible to search today (API-only archive; canvas)</td></tr>
+<tr><td>5</td><td>Extract Shallot (the DB-enforced revision trigger) and Truffle (evidence confidence)</td><td><span class="ma">MA</span> <code>revisions/sql.py</code>, <code>evidence/confidence.py</code></td><td>1–2 wks</td><td>The most original ideas in the portfolio, and DreadLog's provenance layer</td></tr>
+<tr><td>6</td><td>Analytics rollups, pruning, retention cohorts</td><td><span class="uo">UO</span> <code>analytics/</code> → Romanesco</td><td>1 wk</td><td>The Event table grows without bound on Essential-0, and there are no D7 numbers. This is what makes UO <i>want</i> to adopt Romanesco.</td></tr>
+<tr><td>7</td><td>Move private apps out of the public repo (D-03)</td><td><span class="dm">DM</span> <code>household/</code>, <code>finance/</code></td><td>2–3 days</td><td>Privacy (household names in public docs) and a clean open-source story</td></tr>
+<tr><td>8</td><td>Automatic job retries; scheduled runs instead of the always-on worker</td><td><span class="ma">MA</span> <code>ingest/jobs.py</code></td><td>2 days</td><td>Reliability, and $7/mo back</td></tr>
+<tr><td>9</td><td>Streak-at-risk / daily push opt-in; server-side streaks for accounts</td><td><span class="uo">UO</span> <code>push/events.py</code>, <code>dailies/stats.py</code></td><td>1 wk</td><td>Retention levers that don't exist yet</td></tr>
+<tr><td>10</td><td>Configure ruff everywhere (Phrasewood's config as the base)</td><td>all</td><td>1 hr each</td><td>Three mature repos have no linter</td></tr>
+<tr><td>11</td><td>DreadLog data stories: subgenre trends, director/era clustering</td><td><span class="dl">DL</span> (from the 2026 plan)</td><td>Q3–Q4</td><td>The most data-engineer-legible portfolio content of the year</td></tr>
+<tr><td>12</td><td>Write up Scope Creep honestly</td><td><span class="sc">SC</span> ledger + ADRs 022–027</td><td>1 post</td><td>"I built an agent company that built nothing" is a rare and valuable AI-era lesson</td></tr>
+</table></div>
+</section>
+
+<section id="ground">
+<h2>December: Ground sprint</h2>
+<p>Nov 30 – Dec 31. Nothing new gets built; everything gets clean. Each item is under 2 hours unless noted.</p>
+<div class="two">
+<div>
+<h4>Hygiene</h4>
+<ul class="check">
+<li><code>git pull</code> every local main (UO −716, DataMays −72, ManyAges −12); commit or stash the DataMays games/prototypes WIP</li>
+<li>Remove stale worktrees: <code>datamays-fix-test-dates</code>, <code>humanitributary-manyages</code>, and the <code>.claude/worktrees</code> detached at old commits</li>
+<li>Merge the Phrasewood branches; fix the 4 confirmed bugs (bud order on save; YAML bools and floats turning into text; Unicode digits escaping the error types)</li>
+<li>Scope Creep: close the 24 stale PRs and the 6 console PRs; write the harvest list; archive the 5 repos</li>
+<li>Delete the 3 unmerged <code>finance/*</code> remote branches, or merge them</li>
+</ul>
+<h4>Security</h4>
+<ul class="check">
+<li>Rotate or remove the unused <code>AWS_*</code> keys in DataMays' local <code>.env</code></li>
+<li>Patch Django 6.0.0 → the latest 6.0.x (DataMays)</li>
+<li>Fix the crash when <code>WORKING_ENV</code> is unset; add a <code>LOGGING</code> config</li>
+<li>Phrasewood platform: make <code>DEBUG</code> off by default; no fallback <code>SECRET_KEY</code></li>
+</ul>
+</div>
+<div>
+<h4>Measurement</h4>
+<ul class="check">
+<li>Pull 3 months of Heroku, AWS and domain invoices into a cost table</li>
+<li>UO: share UTM + bot filter (opportunity #1), then record the baselines (new accounts, DAU, D7 by hand)</li>
+<li>Decide the agent-round quota allowance before re-enabling the ManyAges round</li>
+</ul>
+<h4>Quick wins</h4>
+<ul class="check">
+<li>DataMays blog: install Pygments (code highlighting is silently off); hide posts dated in the future; add RSS; 404 on unknown tags</li>
+<li>Publish the UO devlog post</li>
+<li>Fix the wrong contact docs (submissions aren't stored)</li>
+<li>Names are locked; check PyPI for all eleven <code>datamays-*</code> names</li>
+<li>Swap datamays.com's logo and favicon for the satsuma (files in <code>docs/brand/</code>)</li>
+<li>Decide D-03 (private apps)</li>
+<li>DreadLog: taxonomy v0 on paper (25 nodes); confirm the source licenses</li>
+</ul>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ PLATFORM -->
+<section id="architecture">
+<h2>Architecture</h2>
+<p>There are three layers. <b>Open-source packages</b> live in the public <code>datamays</code> monorepo and are published to PyPI. The <b>DataMays app</b> is the public site (blog, portfolio) plus the owner-only Console. <b>Private apps</b> (household, finance) move to a private repo and are installed into the same deployment (see D-03). <b>Products</b> keep their own repos, databases and accounts, and install packages like any outside user.</p>
+<div class="arch">
+  <div class="label">Products: own repos, own data, own accounts</div>
+  <div class="row">
+    <div class="box bar-uo"><b>Unnecessary Obstacles</b>36 games · dailies · tables</div>
+    <div class="box bar-ma"><b>ManyAges</b>timeline · ingest · agent API</div>
+    <div class="box bar-dl"><b>DreadLog</b>reference · editorial · logs · data</div>
+    <div class="box bar-pw"><b>Phrasewood</b>engine (PyPI) + platform</div>
+  </div>
+  <div class="label">↓ pip install datamays-* · ↑ /healthz polled, release metadata pushed, analytics rollups and run summaries exported</div>
+  <div class="row">
+    <div class="box center"><b>DataMays (public code, private instance)</b>Public: blog (Mulberry), portfolio, résumé · Owner-only: Console (registry, health, runs, analytics, SEO, docs, costs, quota, repo drift)</div>
+    <div class="box private"><b>Personal apps (private, not part of the platform)</b>household · finance. Featured on the blog; how they're deployed is decided by Dec 15 (D-03)</div>
+  </div>
+  <div class="label">DataMays toolkit: <code>datamays/packages/*</code>, each <code>datamays-&lt;name&gt;</code> on PyPI</div>
+  <div class="row">
+    <div class="box"><b>Radicchio</b>docs that can't drift</div>
+    <div class="box"><b>Pluot</b>gates &amp; releases</div>
+    <div class="box"><b>Gordal</b>agent rules &amp; hooks</div>
+    <div class="box"><b>Satsuma</b>settings &amp; logging</div>
+    <div class="box"><b>Romanesco</b>analytics</div>
+    <div class="box"><b>Fig</b>SEO</div>
+    <div class="box"><b>Garlic</b>health &amp; quality</div>
+    <div class="box"><b>Mulberry</b>editor</div>
+    <div class="box"><b>Pawpaw</b>jobs, leases, runs</div>
+    <div class="box"><b>Truffle</b>evidence &amp; provenance</div>
+    <div class="box"><b>Shallot</b>DB-enforced revisions</div>
+  </div>
+  <div class="label">Infrastructure: Heroku (web, scheduler) · Postgres per product · S3 (+ free Cloudflare proxy as the CDN) · Claude Code cloud routines (quota)</div>
+</div>
+<h3>Monorepo shape</h3>
+<pre><code>datamays/                      # public, MIT (confirm)
+  pyproject.toml               # uv workspace root
+  packages/
+    radicchio/ pluot/ gordal/ satsuma/ romanesco/ fig/ garlic/ mulberry/ pawpaw/ truffle/ shallot/
+    # each: src/datamays/&lt;name&gt;/, its own pyproject, CHANGELOG, docs; Node helpers ship as package data
+  apps/site/                   # the Django project: core (blog, portfolio), contact, console
+  docs/                        # Radicchio-standard: adr/, guide/, runbooks/, devlogs/, roadmap-2027.html
+(personal apps)                # private, outside the platform: household, finance. Shape set by D-03 on Dec 15
+</code></pre>
+<div class="note warn"><b>Spikes before the move:</b>
+<ul>
+<li>Heroku + a uv workspace build. It's unverified; the fallback is to publish packages and pin versions.</li>
+<li>Tailwind content globs and the committed CSS (ADR 0007) in a nested layout.</li>
+<li>Repo-root path logic in DataMays' spelling and boundary tests.</li>
+<li>The name clash between <code>core.Project</code> and <code>household.Project</code>.</li>
+</ul></div>
+</section>
+
+<section id="brand">
+<h2>Brand</h2>
+<div class="note ok"><b>Decided (Nov 29, revised):</b> satsuma orange is the <b>platform's</b> color: the whole-satsuma mark and favicon, links and UI accents. Every product and package icon wears the <b>true color of its subject</b>, so they're easy to tell apart at a glance. The style is flat geometry with black and cream for structure. The teal data-flow "D" is retired.</div>
+<h3>Platform colors</h3>
+<div class="tbl"><table>
+<tr><th>Color</th><th>Hex</th><th>Use</th></tr>
+<tr><td><span class="tag" style="color:#F2792B">Satsuma</span></td><td><code>#F2792B</code></td><td>The mark, favicon and UI highlights</td></tr>
+<tr><td><span class="tag" style="color:#C4521C">Peel</span></td><td><code>#C4521C</code></td><td>Links and small orange text (satsuma text on white fails contrast)</td></tr>
+<tr><td><span class="tag" style="color:var(--ink)">Ink / Cream</span></td><td><code>#1A1A1A</code> / <code>#FFF7EE</code></td><td>Structure; icon tiles and light backgrounds</td></tr>
+</table></div>
+<h3>Products</h3>
+<div class="icongrid"><figure><div class="tile"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg></div><b>DataMays</b></figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#E2A21B"/><rect x="15" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="43" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="9" y="23" width="46" height="9" rx="2" fill="#E2A21B"/><rect x="9" y="36" width="46" height="5" rx="2" fill="#B07A0C"/><rect x="10" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/><rect x="38" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/></svg></div><b>Unnecessary Obstacles</b></figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="6" y="12" width="36" height="9" rx="4.5" fill="#2F6FDF"/><rect x="16" y="27.5" width="36" height="9" rx="4.5" fill="#1A1A1A"/><rect x="10" y="43" width="42" height="9" rx="4.5" fill="#9DBBF2"/><rect x="55" y="6" width="3" height="52" rx="1.5" fill="#1F4FA8"/></svg></div><b>ManyAges</b></figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><circle cx="31" cy="34" r="24" fill="#C62828"/><circle cx="38" cy="28" r="22" fill="#1A1A1A"/><circle cx="55" cy="9" r="2.3" fill="#C62828"/><circle cx="8" cy="12" r="1.7" fill="#C62828"/></svg></div><b>DreadLog</b></figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true"><rect x="29" y="22" width="6" height="36" fill="#1A1A1A"/><rect x="22" y="53" width="20" height="5" rx="1" fill="#1A1A1A"/><rect x="22" y="22" width="12" height="5" rx="1" fill="#1A1A1A"/><path d="M32 24 A21 21 0 0 1 57 6 A21 21 0 0 1 32 24 Z" fill="#2E8B57"/></svg></div><b>Phrasewood</b></figure></div>
+<h3>The toolkit</h3>
+<div class="icongrid"><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F2792B"/><path d="M32 32 L32.00 5.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L32.00 59.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#FFF7EE"/></svg></div><b>Satsuma</b><br>Shared base</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><rect x="29" y="54" width="6" height="8" rx="2" fill="#F6E9EE"/><path d="M32 58 C16 54 8 40 10 26 C12 12 22 6 32 6 Z" fill="#A3265C"/><path d="M32 58 C48 54 56 40 54 26 C52 12 42 6 32 6 Z" fill="#741640"/><path d="M32 57 L32 9" stroke="#F6E9EE" stroke-width="3" stroke-linecap="round"/><path d="M32 44 Q24 38 16 36 M32 32 Q25 26 18 22 M32 44 Q40 38 48 36 M32 32 Q39 26 46 22" stroke="#F6E9EE" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg></div><b>Radicchio</b><br>Docs standard</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><defs><clipPath id="pl1"><ellipse cx="32" cy="37" rx="21" ry="22"/></clipPath></defs><g clip-path="url(#pl1)"><rect width="64" height="64" fill="#6B3FA0"/><path d="M0 0 H33 C26 24 38 40 31 64 H0 Z" fill="#F4A23C"/><ellipse cx="21" cy="29" rx="3.5" ry="6" fill="#FFD39A"/></g><rect x="31" y="5" width="2.6" height="10" rx="1.3" transform="rotate(8 32 10)" fill="#1A1A1A"/><path d="M34 11 A11 11 0 0 1 50 5 A11 11 0 0 1 34 11 Z" fill="#3E8E5A"/></svg></div><b>Pluot</b><br>The gate</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><ellipse cx="30" cy="38" rx="15" ry="20" transform="rotate(20 30 38)" fill="#8FA83C"/><ellipse cx="25" cy="31" rx="3.5" ry="6" transform="rotate(20 25 31)" fill="#C9D98A"/><path d="M38 18 A13 13 0 0 1 56 6 A13 13 0 0 1 38 18 Z" fill="#3E6B3A"/></svg></div><b>Gordal</b><br>Agent rules</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><path d="M32 5 C36 16 54 24 54 40 C54 52 44 58 32 58 C20 58 10 52 10 40 C10 24 28 16 32 5 Z" fill="#E6D6E9"/><path d="M32 16 V56 M23 28 Q17 44 24 56 M41 28 Q47 44 40 56" stroke="#9A76A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></div><b>Garlic</b><br>Health &amp; quality</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><path d="M32 61 A22 22 0 0 1 6 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 61 A22 22 0 0 1 58 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 5 C36 16 50 40 53 52 Q53 58 32 58 Q11 58 11 52 C14 40 28 16 32 5 Z" fill="#5E8C22"/><g transform="rotate(0.0 32 24)"><path d="M32.0 5.0 C34.1 12.6 39.0 16.4 39.0 21.7 Q39.0 24.0 32.0 24.0 Q25.0 24.0 25.0 21.7 C25.0 16.4 29.9 12.6 32.0 5.0 Z" fill="#9BC53D"/><path d="M32.0 5.0 C29.9 12.6 25.0 16.4 25.0 21.7 Q25.0 24.0 32.0 24.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 35)"><path d="M25.0 20.0 C27.3 26.0 32.6 29.0 32.6 33.2 Q32.6 35.0 25.0 35.0 Q17.4 35.0 17.4 33.2 C17.4 29.0 22.7 26.0 25.0 20.0 Z" fill="#9BC53D"/><path d="M25.0 20.0 C22.7 26.0 17.4 29.0 17.4 33.2 Q17.4 35.0 25.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 35)"><path d="M39.0 20.0 C41.3 26.0 46.6 29.0 46.6 33.2 Q46.6 35.0 39.0 35.0 Q31.4 35.0 31.4 33.2 C31.4 29.0 36.7 26.0 39.0 20.0 Z" fill="#9BC53D"/><path d="M39.0 20.0 C36.7 26.0 31.4 29.0 31.4 33.2 Q31.4 35.0 39.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(-9.4 18.5 46)"><path d="M18.5 31.0 C20.9 37.0 26.5 40.0 26.5 44.2 Q26.5 46.0 18.5 46.0 Q10.5 46.0 10.5 44.2 C10.5 40.0 16.1 37.0 18.5 31.0 Z" fill="#9BC53D"/><path d="M18.5 31.0 C16.1 37.0 10.5 40.0 10.5 44.2 Q10.5 46.0 18.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(0.0 32 46)"><path d="M32.0 31.0 C34.4 37.0 40.0 40.0 40.0 44.2 Q40.0 46.0 32.0 46.0 Q24.0 46.0 24.0 44.2 C24.0 40.0 29.6 37.0 32.0 31.0 Z" fill="#9BC53D"/><path d="M32.0 31.0 C29.6 37.0 24.0 40.0 24.0 44.2 Q24.0 46.0 32.0 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(9.4 45.5 46)"><path d="M45.5 31.0 C47.9 37.0 53.5 40.0 53.5 44.2 Q53.5 46.0 45.5 46.0 Q37.5 46.0 37.5 44.2 C37.5 40.0 43.1 37.0 45.5 31.0 Z" fill="#9BC53D"/><path d="M45.5 31.0 C43.1 37.0 37.5 40.0 37.5 44.2 Q37.5 46.0 45.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(-13.3 13 57)"><path d="M13.0 42.0 C15.3 48.0 20.8 51.0 20.8 55.2 Q20.8 57.0 13.0 57.0 Q5.2 57.0 5.2 55.2 C5.2 51.0 10.7 48.0 13.0 42.0 Z" fill="#9BC53D"/><path d="M13.0 42.0 C10.7 48.0 5.2 51.0 5.2 55.2 Q5.2 57.0 13.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 57)"><path d="M25.0 42.0 C27.3 48.0 32.8 51.0 32.8 55.2 Q32.8 57.0 25.0 57.0 Q17.2 57.0 17.2 55.2 C17.2 51.0 22.7 48.0 25.0 42.0 Z" fill="#9BC53D"/><path d="M25.0 42.0 C22.7 48.0 17.2 51.0 17.2 55.2 Q17.2 57.0 25.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 57)"><path d="M39.0 42.0 C41.3 48.0 46.8 51.0 46.8 55.2 Q46.8 57.0 39.0 57.0 Q31.2 57.0 31.2 55.2 C31.2 51.0 36.7 48.0 39.0 42.0 Z" fill="#9BC53D"/><path d="M39.0 42.0 C36.7 48.0 31.2 51.0 31.2 55.2 Q31.2 57.0 39.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(13.3 51 57)"><path d="M51.0 42.0 C53.3 48.0 58.8 51.0 58.8 55.2 Q58.8 57.0 51.0 57.0 Q43.2 57.0 43.2 55.2 C43.2 51.0 48.7 48.0 51.0 42.0 Z" fill="#9BC53D"/><path d="M51.0 42.0 C48.7 48.0 43.2 51.0 43.2 55.2 Q43.2 57.0 51.0 57.0 Z" fill="#D2E68E"/></g></svg></div><b>Romanesco</b><br>Analytics</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><path d="M32 4 C38 14 56 26 56 40 A24 24 0 0 1 8 40 C8 26 26 14 32 4 Z" fill="#5B2A6E"/><path d="M32 17 C36 25 48 32 48 42 A16 16 0 0 1 16 42 C16 32 28 25 32 17 Z" fill="#E98A8A"/><circle cx="41.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="51.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="23.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="35.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32" cy="43" r="3" fill="#B83252"/></svg></div><b>Fig</b><br>SEO</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><circle cx="27" cy="18" r="5.8" fill="#4A1F4F"/><circle cx="37" cy="18" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="26" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="35" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="44" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="27" cy="52" r="5.8" fill="#6E2C6E"/><circle cx="37" cy="52" r="5.8" fill="#4A1F4F"/><circle cx="32" cy="58" r="5.8" fill="#6E2C6E"/><rect x="31" y="4" width="2.6" height="9" rx="1.3" fill="#3E8E5A"/></svg></div><b>Mulberry</b><br>Editor</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><ellipse cx="22" cy="36" rx="10" ry="20" transform="rotate(-14 22 36)" fill="#A9C24B"/><ellipse cx="42" cy="36" rx="10" ry="20" transform="rotate(14 42 36)" fill="#748F2B"/><rect x="16" y="9" width="2.6" height="9" rx="1.3" transform="rotate(-14 17.3 16.6)" fill="#1A1A1A"/><rect x="45.5" y="9" width="2.6" height="9" rx="1.3" transform="rotate(14 46.8 16.6)" fill="#1A1A1A"/></svg></div><b>Pawpaw</b><br>Jobs on a tick</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><path d="M18 29 C15 19 25 11 35 13 C45 11 52 20 50 30 C54 38 49 49 39 50 C31 55 19 51 16 43 C12 37 14 33 18 29 Z" fill="#4A3426"/><rect x="22.4" y="19.4" width="3.2" height="3.2" transform="rotate(45 24 21)" fill="#2E2018"/><rect x="30.4" y="16.4" width="3.2" height="3.2" transform="rotate(65 32 18)" fill="#2E2018"/><rect x="39.4" y="18.4" width="3.2" height="3.2" transform="rotate(55 41 20)" fill="#2E2018"/><rect x="20.4" y="29.4" width="3.2" height="3.2" transform="rotate(75 22 31)" fill="#2E2018"/><rect x="28.4" y="24.4" width="3.2" height="3.2" transform="rotate(45 30 26)" fill="#2E2018"/><rect x="36.4" y="26.4" width="3.2" height="3.2" transform="rotate(60 38 28)" fill="#2E2018"/><rect x="44.4" y="26.4" width="3.2" height="3.2" transform="rotate(50 46 28)" fill="#2E2018"/><rect x="24.4" y="38.4" width="3.2" height="3.2" transform="rotate(70 26 40)" fill="#2E2018"/><rect x="32.4" y="34.4" width="3.2" height="3.2" transform="rotate(55 34 36)" fill="#2E2018"/><rect x="41.4" y="36.4" width="3.2" height="3.2" transform="rotate(75 43 38)" fill="#2E2018"/><rect x="18.4" y="36.4" width="3.2" height="3.2" transform="rotate(45 20 38)" fill="#2E2018"/><rect x="30.4" y="43.4" width="3.2" height="3.2" transform="rotate(60 32 45)" fill="#2E2018"/><g transform="rotate(-14 45 50)"><ellipse cx="45" cy="50" rx="14" ry="10" fill="#4A3426"/><ellipse cx="45" cy="50" rx="11.6" ry="7.8" fill="#EAD9C0"/><path d="M35.5 48 Q39 44.5 42 48.5 T49 47.5 T55 46 M36.5 53 Q40.5 50 44 53.5 T52 52.5" stroke="#9C7B5E" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg></div><b>Truffle</b><br>Evidence &amp; provenance</figure><figure><div class="tile"><svg viewBox="0 0 64 64" width="52" height="52" aria-hidden="true"><g transform="rotate(20 32 36)"><path d="M32 13 Q30.5 7 35 3.5" stroke="#8A4425" stroke-width="3.2" fill="none" stroke-linecap="round"/><defs><clipPath id="shb"><path d="M32 11 C35 19 47 25 47 40 C47 51 40 57 32 57 C24 57 17 51 17 40 C17 25 29 19 32 11 Z"/></clipPath></defs><g clip-path="url(#shb)"><rect width="64" height="64" fill="#C8784A"/><path d="M33 0 C30 24 44 40 38 64 H64 V0 Z" fill="#8A4425"/></g><ellipse cx="24.5" cy="36" rx="2.6" ry="6" fill="#EDB08A"/><path d="M28 57 L26.5 61.5 M32 57.5 V62.5 M36 57 L37.5 61.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/></g></svg></div><b>Shallot</b><br>Revision trail</figure></div>
+<details><summary>Icon colors <span class="sub">one hue family per subject</span></summary>
+<div class="tbl"><table><tr><th>Icon</th><th>Hue</th><th>Base</th></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#E2A21B"/><rect x="15" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="43" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="9" y="23" width="46" height="9" rx="2" fill="#E2A21B"/><rect x="9" y="36" width="46" height="5" rx="2" fill="#B07A0C"/><rect x="10" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/><rect x="38" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/></svg></span> Unnecessary Obstacles</td><td><span class="tag" style="color:#E2A21B">Mustard</span></td><td><code>#E2A21B</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><rect x="6" y="12" width="36" height="9" rx="4.5" fill="#2F6FDF"/><rect x="16" y="27.5" width="36" height="9" rx="4.5" fill="#1A1A1A"/><rect x="10" y="43" width="42" height="9" rx="4.5" fill="#9DBBF2"/><rect x="55" y="6" width="3" height="52" rx="1.5" fill="#1F4FA8"/></svg></span> ManyAges</td><td><span class="tag" style="color:#2F6FDF">Cobalt</span></td><td><code>#2F6FDF</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><circle cx="31" cy="34" r="24" fill="#C62828"/><circle cx="38" cy="28" r="22" fill="#1A1A1A"/><circle cx="55" cy="9" r="2.3" fill="#C62828"/><circle cx="8" cy="12" r="1.7" fill="#C62828"/></svg></span> DreadLog</td><td><span class="tag" style="color:#C62828">Blood</span></td><td><code>#C62828</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><rect x="29" y="22" width="6" height="36" fill="#1A1A1A"/><rect x="22" y="53" width="20" height="5" rx="1" fill="#1A1A1A"/><rect x="22" y="22" width="12" height="5" rx="1" fill="#1A1A1A"/><path d="M32 24 A21 21 0 0 1 57 6 A21 21 0 0 1 32 24 Z" fill="#2E8B57"/></svg></span> Phrasewood</td><td><span class="tag" style="color:#2E8B57">Fern</span></td><td><code>#2E8B57</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F2792B"/><path d="M32 32 L32.00 5.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L32.00 59.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#FFF7EE"/></svg></span> Satsuma</td><td><span class="tag" style="color:#F2792B">Satsuma</span></td><td><code>#F2792B</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><rect x="29" y="54" width="6" height="8" rx="2" fill="#F6E9EE"/><path d="M32 58 C16 54 8 40 10 26 C12 12 22 6 32 6 Z" fill="#A3265C"/><path d="M32 58 C48 54 56 40 54 26 C52 12 42 6 32 6 Z" fill="#741640"/><path d="M32 57 L32 9" stroke="#F6E9EE" stroke-width="3" stroke-linecap="round"/><path d="M32 44 Q24 38 16 36 M32 32 Q25 26 18 22 M32 44 Q40 38 48 36 M32 32 Q39 26 46 22" stroke="#F6E9EE" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg></span> Radicchio</td><td><span class="tag" style="color:#A3265C">Radicchio</span></td><td><code>#A3265C</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><defs><clipPath id="pl1"><ellipse cx="32" cy="37" rx="21" ry="22"/></clipPath></defs><g clip-path="url(#pl1)"><rect width="64" height="64" fill="#6B3FA0"/><path d="M0 0 H33 C26 24 38 40 31 64 H0 Z" fill="#F4A23C"/><ellipse cx="21" cy="29" rx="3.5" ry="6" fill="#FFD39A"/></g><rect x="31" y="5" width="2.6" height="10" rx="1.3" transform="rotate(8 32 10)" fill="#1A1A1A"/><path d="M34 11 A11 11 0 0 1 50 5 A11 11 0 0 1 34 11 Z" fill="#3E8E5A"/></svg></span> Pluot</td><td><span class="tag" style="color:#F4A23C">Apricot + plum</span></td><td><code>#F4A23C</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><ellipse cx="30" cy="38" rx="15" ry="20" transform="rotate(20 30 38)" fill="#8FA83C"/><ellipse cx="25" cy="31" rx="3.5" ry="6" transform="rotate(20 25 31)" fill="#C9D98A"/><path d="M38 18 A13 13 0 0 1 56 6 A13 13 0 0 1 38 18 Z" fill="#3E6B3A"/></svg></span> Gordal</td><td><span class="tag" style="color:#8FA83C">Olive</span></td><td><code>#8FA83C</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M32 5 C36 16 54 24 54 40 C54 52 44 58 32 58 C20 58 10 52 10 40 C10 24 28 16 32 5 Z" fill="#E6D6E9"/><path d="M32 16 V56 M23 28 Q17 44 24 56 M41 28 Q47 44 40 56" stroke="#9A76A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span> Garlic</td><td><span class="tag" style="color:#9A76A8">Lilac skin</span></td><td><code>#9A76A8</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M32 61 A22 22 0 0 1 6 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 61 A22 22 0 0 1 58 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 5 C36 16 50 40 53 52 Q53 58 32 58 Q11 58 11 52 C14 40 28 16 32 5 Z" fill="#5E8C22"/><g transform="rotate(0.0 32 24)"><path d="M32.0 5.0 C34.1 12.6 39.0 16.4 39.0 21.7 Q39.0 24.0 32.0 24.0 Q25.0 24.0 25.0 21.7 C25.0 16.4 29.9 12.6 32.0 5.0 Z" fill="#9BC53D"/><path d="M32.0 5.0 C29.9 12.6 25.0 16.4 25.0 21.7 Q25.0 24.0 32.0 24.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 35)"><path d="M25.0 20.0 C27.3 26.0 32.6 29.0 32.6 33.2 Q32.6 35.0 25.0 35.0 Q17.4 35.0 17.4 33.2 C17.4 29.0 22.7 26.0 25.0 20.0 Z" fill="#9BC53D"/><path d="M25.0 20.0 C22.7 26.0 17.4 29.0 17.4 33.2 Q17.4 35.0 25.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 35)"><path d="M39.0 20.0 C41.3 26.0 46.6 29.0 46.6 33.2 Q46.6 35.0 39.0 35.0 Q31.4 35.0 31.4 33.2 C31.4 29.0 36.7 26.0 39.0 20.0 Z" fill="#9BC53D"/><path d="M39.0 20.0 C36.7 26.0 31.4 29.0 31.4 33.2 Q31.4 35.0 39.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(-9.4 18.5 46)"><path d="M18.5 31.0 C20.9 37.0 26.5 40.0 26.5 44.2 Q26.5 46.0 18.5 46.0 Q10.5 46.0 10.5 44.2 C10.5 40.0 16.1 37.0 18.5 31.0 Z" fill="#9BC53D"/><path d="M18.5 31.0 C16.1 37.0 10.5 40.0 10.5 44.2 Q10.5 46.0 18.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(0.0 32 46)"><path d="M32.0 31.0 C34.4 37.0 40.0 40.0 40.0 44.2 Q40.0 46.0 32.0 46.0 Q24.0 46.0 24.0 44.2 C24.0 40.0 29.6 37.0 32.0 31.0 Z" fill="#9BC53D"/><path d="M32.0 31.0 C29.6 37.0 24.0 40.0 24.0 44.2 Q24.0 46.0 32.0 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(9.4 45.5 46)"><path d="M45.5 31.0 C47.9 37.0 53.5 40.0 53.5 44.2 Q53.5 46.0 45.5 46.0 Q37.5 46.0 37.5 44.2 C37.5 40.0 43.1 37.0 45.5 31.0 Z" fill="#9BC53D"/><path d="M45.5 31.0 C43.1 37.0 37.5 40.0 37.5 44.2 Q37.5 46.0 45.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(-13.3 13 57)"><path d="M13.0 42.0 C15.3 48.0 20.8 51.0 20.8 55.2 Q20.8 57.0 13.0 57.0 Q5.2 57.0 5.2 55.2 C5.2 51.0 10.7 48.0 13.0 42.0 Z" fill="#9BC53D"/><path d="M13.0 42.0 C10.7 48.0 5.2 51.0 5.2 55.2 Q5.2 57.0 13.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 57)"><path d="M25.0 42.0 C27.3 48.0 32.8 51.0 32.8 55.2 Q32.8 57.0 25.0 57.0 Q17.2 57.0 17.2 55.2 C17.2 51.0 22.7 48.0 25.0 42.0 Z" fill="#9BC53D"/><path d="M25.0 42.0 C22.7 48.0 17.2 51.0 17.2 55.2 Q17.2 57.0 25.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 57)"><path d="M39.0 42.0 C41.3 48.0 46.8 51.0 46.8 55.2 Q46.8 57.0 39.0 57.0 Q31.2 57.0 31.2 55.2 C31.2 51.0 36.7 48.0 39.0 42.0 Z" fill="#9BC53D"/><path d="M39.0 42.0 C36.7 48.0 31.2 51.0 31.2 55.2 Q31.2 57.0 39.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(13.3 51 57)"><path d="M51.0 42.0 C53.3 48.0 58.8 51.0 58.8 55.2 Q58.8 57.0 51.0 57.0 Q43.2 57.0 43.2 55.2 C43.2 51.0 48.7 48.0 51.0 42.0 Z" fill="#9BC53D"/><path d="M51.0 42.0 C48.7 48.0 43.2 51.0 43.2 55.2 Q43.2 57.0 51.0 57.0 Z" fill="#D2E68E"/></g></svg></span> Romanesco</td><td><span class="tag" style="color:#9BC53D">Chartreuse</span></td><td><code>#9BC53D</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M32 4 C38 14 56 26 56 40 A24 24 0 0 1 8 40 C8 26 26 14 32 4 Z" fill="#5B2A6E"/><path d="M32 17 C36 25 48 32 48 42 A16 16 0 0 1 16 42 C16 32 28 25 32 17 Z" fill="#E98A8A"/><circle cx="41.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="51.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="23.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="35.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32" cy="43" r="3" fill="#B83252"/></svg></span> Fig</td><td><span class="tag" style="color:#5B2A6E">Fig purple</span></td><td><code>#5B2A6E</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><circle cx="27" cy="18" r="5.8" fill="#4A1F4F"/><circle cx="37" cy="18" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="26" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="35" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="44" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="27" cy="52" r="5.8" fill="#6E2C6E"/><circle cx="37" cy="52" r="5.8" fill="#4A1F4F"/><circle cx="32" cy="58" r="5.8" fill="#6E2C6E"/><rect x="31" y="4" width="2.6" height="9" rx="1.3" fill="#3E8E5A"/></svg></span> Mulberry</td><td><span class="tag" style="color:#6E2C6E">Mulberry</span></td><td><code>#6E2C6E</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><ellipse cx="22" cy="36" rx="10" ry="20" transform="rotate(-14 22 36)" fill="#A9C24B"/><ellipse cx="42" cy="36" rx="10" ry="20" transform="rotate(14 42 36)" fill="#748F2B"/><rect x="16" y="9" width="2.6" height="9" rx="1.3" transform="rotate(-14 17.3 16.6)" fill="#1A1A1A"/><rect x="45.5" y="9" width="2.6" height="9" rx="1.3" transform="rotate(14 46.8 16.6)" fill="#1A1A1A"/></svg></span> Pawpaw</td><td><span class="tag" style="color:#A9C24B">Pawpaw green</span></td><td><code>#A9C24B</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><path d="M18 29 C15 19 25 11 35 13 C45 11 52 20 50 30 C54 38 49 49 39 50 C31 55 19 51 16 43 C12 37 14 33 18 29 Z" fill="#4A3426"/><rect x="22.4" y="19.4" width="3.2" height="3.2" transform="rotate(45 24 21)" fill="#2E2018"/><rect x="30.4" y="16.4" width="3.2" height="3.2" transform="rotate(65 32 18)" fill="#2E2018"/><rect x="39.4" y="18.4" width="3.2" height="3.2" transform="rotate(55 41 20)" fill="#2E2018"/><rect x="20.4" y="29.4" width="3.2" height="3.2" transform="rotate(75 22 31)" fill="#2E2018"/><rect x="28.4" y="24.4" width="3.2" height="3.2" transform="rotate(45 30 26)" fill="#2E2018"/><rect x="36.4" y="26.4" width="3.2" height="3.2" transform="rotate(60 38 28)" fill="#2E2018"/><rect x="44.4" y="26.4" width="3.2" height="3.2" transform="rotate(50 46 28)" fill="#2E2018"/><rect x="24.4" y="38.4" width="3.2" height="3.2" transform="rotate(70 26 40)" fill="#2E2018"/><rect x="32.4" y="34.4" width="3.2" height="3.2" transform="rotate(55 34 36)" fill="#2E2018"/><rect x="41.4" y="36.4" width="3.2" height="3.2" transform="rotate(75 43 38)" fill="#2E2018"/><rect x="18.4" y="36.4" width="3.2" height="3.2" transform="rotate(45 20 38)" fill="#2E2018"/><rect x="30.4" y="43.4" width="3.2" height="3.2" transform="rotate(60 32 45)" fill="#2E2018"/><g transform="rotate(-14 45 50)"><ellipse cx="45" cy="50" rx="14" ry="10" fill="#4A3426"/><ellipse cx="45" cy="50" rx="11.6" ry="7.8" fill="#EAD9C0"/><path d="M35.5 48 Q39 44.5 42 48.5 T49 47.5 T55 46 M36.5 53 Q40.5 50 44 53.5 T52 52.5" stroke="#9C7B5E" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg></span> Truffle</td><td><span class="tag" style="color:#4A3426">Truffle brown</span></td><td><code>#4A3426</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="20" height="20" aria-hidden="true"><g transform="rotate(20 32 36)"><path d="M32 13 Q30.5 7 35 3.5" stroke="#8A4425" stroke-width="3.2" fill="none" stroke-linecap="round"/><defs><clipPath id="shb"><path d="M32 11 C35 19 47 25 47 40 C47 51 40 57 32 57 C24 57 17 51 17 40 C17 25 29 19 32 11 Z"/></clipPath></defs><g clip-path="url(#shb)"><rect width="64" height="64" fill="#C8784A"/><path d="M33 0 C30 24 44 40 38 64 H64 V0 Z" fill="#8A4425"/></g><ellipse cx="24.5" cy="36" rx="2.6" ry="6" fill="#EDB08A"/><path d="M28 57 L26.5 61.5 M32 57.5 V62.5 M36 57 L37.5 61.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/></g></svg></span> Shallot</td><td><span class="tag" style="color:#C8784A">Copper</span></td><td><code>#C8784A</code></td></tr></table></div>
+<p class="meta">Each icon uses a base, a darker and a lighter tone of its hue, plus ink and cream. A second color appears only when the subject has one: the pluot's two halves, a green leaf.</p>
+</details>
+<p class="meta">The per-product hues in this doc's tables and timeline match the product icons. Full sheet: <a href="brand/index.html">docs/brand/index.html</a>. Files: <code>docs/brand/icons/*.svg</code> (64×64, one per product and package, plus <code>datamays-favicon.svg</code>) and <code>docs/brand/png/</code> (16 and 32 px favicons, a 180 px Apple touch icon on cream, a 512 px mark). Still open: the wordmark typeface.</p>
+</section>
+
+<section id="toolkit">
+<h2>The DataMays toolkit</h2>
+<p>The naming theme is <b>a market haul</b>: fruits, vegetables and a few pantry staples, each with a short story about its job. Distributions are <code>datamays-&lt;name&gt;</code> with namespace imports (<code>pip install datamays-pawpaw</code>, then <code>from datamays import pawpaw</code>). "Harbor" is retired, and Phrasewood's botany words (bud, bloom, seed, sprig, tree, grove) stay out of the toolkit. Packages ship in three tiers. Code is Python-first; existing Node helpers (Chrome-driven checks, OG cards) ship as package data with no npm dependencies.</p><div class="tbl"><table><tr><th></th><th>Name</th><th>Job</th><th>The story</th></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F2792B"/><path d="M32 32 L32.00 5.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L32.00 59.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#FFF7EE"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F2792B"/><path d="M32 32 L32.00 5.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L32.00 59.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#FFF7EE"/></svg></span> <b>Satsuma</b></td><td>Shared base</td><td>Separate segments, one peel</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect x="29" y="54" width="6" height="8" rx="2" fill="#F6E9EE"/><path d="M32 58 C16 54 8 40 10 26 C12 12 22 6 32 6 Z" fill="#A3265C"/><path d="M32 58 C48 54 56 40 54 26 C52 12 42 6 32 6 Z" fill="#741640"/><path d="M32 57 L32 9" stroke="#F6E9EE" stroke-width="3" stroke-linecap="round"/><path d="M32 44 Q24 38 16 36 M32 32 Q25 26 18 22 M32 44 Q40 38 48 36 M32 32 Q39 26 46 22" stroke="#F6E9EE" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><rect x="29" y="54" width="6" height="8" rx="2" fill="#F6E9EE"/><path d="M32 58 C16 54 8 40 10 26 C12 12 22 6 32 6 Z" fill="#A3265C"/><path d="M32 58 C48 54 56 40 54 26 C52 12 42 6 32 6 Z" fill="#741640"/><path d="M32 57 L32 9" stroke="#F6E9EE" stroke-width="3" stroke-linecap="round"/><path d="M32 44 Q24 38 16 36 M32 32 Q25 26 18 22 M32 44 Q40 38 48 36 M32 32 Q39 26 46 22" stroke="#F6E9EE" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg></span> <b>Radicchio</b></td><td>Docs standard</td><td>Folded leaves, like pages</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><defs><clipPath id="pl1"><ellipse cx="32" cy="37" rx="21" ry="22"/></clipPath></defs><g clip-path="url(#pl1)"><rect width="64" height="64" fill="#6B3FA0"/><path d="M0 0 H33 C26 24 38 40 31 64 H0 Z" fill="#F4A23C"/><ellipse cx="21" cy="29" rx="3.5" ry="6" fill="#FFD39A"/></g><rect x="31" y="5" width="2.6" height="10" rx="1.3" transform="rotate(8 32 10)" fill="#1A1A1A"/><path d="M34 11 A11 11 0 0 1 50 5 A11 11 0 0 1 34 11 Z" fill="#3E8E5A"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><defs><clipPath id="pl1"><ellipse cx="32" cy="37" rx="21" ry="22"/></clipPath></defs><g clip-path="url(#pl1)"><rect width="64" height="64" fill="#6B3FA0"/><path d="M0 0 H33 C26 24 38 40 31 64 H0 Z" fill="#F4A23C"/><ellipse cx="21" cy="29" rx="3.5" ry="6" fill="#FFD39A"/></g><rect x="31" y="5" width="2.6" height="10" rx="1.3" transform="rotate(8 32 10)" fill="#1A1A1A"/><path d="M34 11 A11 11 0 0 1 50 5 A11 11 0 0 1 34 11 Z" fill="#3E8E5A"/></svg></span> <b>Pluot</b></td><td>The gate</td><td>A hybrid: local receipts or cloud CI</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><ellipse cx="30" cy="38" rx="15" ry="20" transform="rotate(20 30 38)" fill="#8FA83C"/><ellipse cx="25" cy="31" rx="3.5" ry="6" transform="rotate(20 25 31)" fill="#C9D98A"/><path d="M38 18 A13 13 0 0 1 56 6 A13 13 0 0 1 38 18 Z" fill="#3E6B3A"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><ellipse cx="30" cy="38" rx="15" ry="20" transform="rotate(20 30 38)" fill="#8FA83C"/><ellipse cx="25" cy="31" rx="3.5" ry="6" transform="rotate(20 25 31)" fill="#C9D98A"/><path d="M38 18 A13 13 0 0 1 56 6 A13 13 0 0 1 38 18 Z" fill="#3E6B3A"/></svg></span> <b>Gordal</b></td><td>Agent rules</td><td>Seville's queen olive: the olive branch, the terms for working with agents</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 5 C36 16 54 24 54 40 C54 52 44 58 32 58 C20 58 10 52 10 40 C10 24 28 16 32 5 Z" fill="#E6D6E9"/><path d="M32 16 V56 M23 28 Q17 44 24 56 M41 28 Q47 44 40 56" stroke="#9A76A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M32 5 C36 16 54 24 54 40 C54 52 44 58 32 58 C20 58 10 52 10 40 C10 24 28 16 32 5 Z" fill="#E6D6E9"/><path d="M32 16 V56 M23 28 Q17 44 24 56 M41 28 Q47 44 40 56" stroke="#9A76A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span> <b>Garlic</b></td><td>Health &amp; quality</td><td>Keeps trouble away</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 61 A22 22 0 0 1 6 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 61 A22 22 0 0 1 58 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 5 C36 16 50 40 53 52 Q53 58 32 58 Q11 58 11 52 C14 40 28 16 32 5 Z" fill="#5E8C22"/><g transform="rotate(0.0 32 24)"><path d="M32.0 5.0 C34.1 12.6 39.0 16.4 39.0 21.7 Q39.0 24.0 32.0 24.0 Q25.0 24.0 25.0 21.7 C25.0 16.4 29.9 12.6 32.0 5.0 Z" fill="#9BC53D"/><path d="M32.0 5.0 C29.9 12.6 25.0 16.4 25.0 21.7 Q25.0 24.0 32.0 24.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 35)"><path d="M25.0 20.0 C27.3 26.0 32.6 29.0 32.6 33.2 Q32.6 35.0 25.0 35.0 Q17.4 35.0 17.4 33.2 C17.4 29.0 22.7 26.0 25.0 20.0 Z" fill="#9BC53D"/><path d="M25.0 20.0 C22.7 26.0 17.4 29.0 17.4 33.2 Q17.4 35.0 25.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 35)"><path d="M39.0 20.0 C41.3 26.0 46.6 29.0 46.6 33.2 Q46.6 35.0 39.0 35.0 Q31.4 35.0 31.4 33.2 C31.4 29.0 36.7 26.0 39.0 20.0 Z" fill="#9BC53D"/><path d="M39.0 20.0 C36.7 26.0 31.4 29.0 31.4 33.2 Q31.4 35.0 39.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(-9.4 18.5 46)"><path d="M18.5 31.0 C20.9 37.0 26.5 40.0 26.5 44.2 Q26.5 46.0 18.5 46.0 Q10.5 46.0 10.5 44.2 C10.5 40.0 16.1 37.0 18.5 31.0 Z" fill="#9BC53D"/><path d="M18.5 31.0 C16.1 37.0 10.5 40.0 10.5 44.2 Q10.5 46.0 18.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(0.0 32 46)"><path d="M32.0 31.0 C34.4 37.0 40.0 40.0 40.0 44.2 Q40.0 46.0 32.0 46.0 Q24.0 46.0 24.0 44.2 C24.0 40.0 29.6 37.0 32.0 31.0 Z" fill="#9BC53D"/><path d="M32.0 31.0 C29.6 37.0 24.0 40.0 24.0 44.2 Q24.0 46.0 32.0 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(9.4 45.5 46)"><path d="M45.5 31.0 C47.9 37.0 53.5 40.0 53.5 44.2 Q53.5 46.0 45.5 46.0 Q37.5 46.0 37.5 44.2 C37.5 40.0 43.1 37.0 45.5 31.0 Z" fill="#9BC53D"/><path d="M45.5 31.0 C43.1 37.0 37.5 40.0 37.5 44.2 Q37.5 46.0 45.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(-13.3 13 57)"><path d="M13.0 42.0 C15.3 48.0 20.8 51.0 20.8 55.2 Q20.8 57.0 13.0 57.0 Q5.2 57.0 5.2 55.2 C5.2 51.0 10.7 48.0 13.0 42.0 Z" fill="#9BC53D"/><path d="M13.0 42.0 C10.7 48.0 5.2 51.0 5.2 55.2 Q5.2 57.0 13.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 57)"><path d="M25.0 42.0 C27.3 48.0 32.8 51.0 32.8 55.2 Q32.8 57.0 25.0 57.0 Q17.2 57.0 17.2 55.2 C17.2 51.0 22.7 48.0 25.0 42.0 Z" fill="#9BC53D"/><path d="M25.0 42.0 C22.7 48.0 17.2 51.0 17.2 55.2 Q17.2 57.0 25.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 57)"><path d="M39.0 42.0 C41.3 48.0 46.8 51.0 46.8 55.2 Q46.8 57.0 39.0 57.0 Q31.2 57.0 31.2 55.2 C31.2 51.0 36.7 48.0 39.0 42.0 Z" fill="#9BC53D"/><path d="M39.0 42.0 C36.7 48.0 31.2 51.0 31.2 55.2 Q31.2 57.0 39.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(13.3 51 57)"><path d="M51.0 42.0 C53.3 48.0 58.8 51.0 58.8 55.2 Q58.8 57.0 51.0 57.0 Q43.2 57.0 43.2 55.2 C43.2 51.0 48.7 48.0 51.0 42.0 Z" fill="#9BC53D"/><path d="M51.0 42.0 C48.7 48.0 43.2 51.0 43.2 55.2 Q43.2 57.0 51.0 57.0 Z" fill="#D2E68E"/></g></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M32 61 A22 22 0 0 1 6 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 61 A22 22 0 0 1 58 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 5 C36 16 50 40 53 52 Q53 58 32 58 Q11 58 11 52 C14 40 28 16 32 5 Z" fill="#5E8C22"/><g transform="rotate(0.0 32 24)"><path d="M32.0 5.0 C34.1 12.6 39.0 16.4 39.0 21.7 Q39.0 24.0 32.0 24.0 Q25.0 24.0 25.0 21.7 C25.0 16.4 29.9 12.6 32.0 5.0 Z" fill="#9BC53D"/><path d="M32.0 5.0 C29.9 12.6 25.0 16.4 25.0 21.7 Q25.0 24.0 32.0 24.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 35)"><path d="M25.0 20.0 C27.3 26.0 32.6 29.0 32.6 33.2 Q32.6 35.0 25.0 35.0 Q17.4 35.0 17.4 33.2 C17.4 29.0 22.7 26.0 25.0 20.0 Z" fill="#9BC53D"/><path d="M25.0 20.0 C22.7 26.0 17.4 29.0 17.4 33.2 Q17.4 35.0 25.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 35)"><path d="M39.0 20.0 C41.3 26.0 46.6 29.0 46.6 33.2 Q46.6 35.0 39.0 35.0 Q31.4 35.0 31.4 33.2 C31.4 29.0 36.7 26.0 39.0 20.0 Z" fill="#9BC53D"/><path d="M39.0 20.0 C36.7 26.0 31.4 29.0 31.4 33.2 Q31.4 35.0 39.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(-9.4 18.5 46)"><path d="M18.5 31.0 C20.9 37.0 26.5 40.0 26.5 44.2 Q26.5 46.0 18.5 46.0 Q10.5 46.0 10.5 44.2 C10.5 40.0 16.1 37.0 18.5 31.0 Z" fill="#9BC53D"/><path d="M18.5 31.0 C16.1 37.0 10.5 40.0 10.5 44.2 Q10.5 46.0 18.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(0.0 32 46)"><path d="M32.0 31.0 C34.4 37.0 40.0 40.0 40.0 44.2 Q40.0 46.0 32.0 46.0 Q24.0 46.0 24.0 44.2 C24.0 40.0 29.6 37.0 32.0 31.0 Z" fill="#9BC53D"/><path d="M32.0 31.0 C29.6 37.0 24.0 40.0 24.0 44.2 Q24.0 46.0 32.0 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(9.4 45.5 46)"><path d="M45.5 31.0 C47.9 37.0 53.5 40.0 53.5 44.2 Q53.5 46.0 45.5 46.0 Q37.5 46.0 37.5 44.2 C37.5 40.0 43.1 37.0 45.5 31.0 Z" fill="#9BC53D"/><path d="M45.5 31.0 C43.1 37.0 37.5 40.0 37.5 44.2 Q37.5 46.0 45.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(-13.3 13 57)"><path d="M13.0 42.0 C15.3 48.0 20.8 51.0 20.8 55.2 Q20.8 57.0 13.0 57.0 Q5.2 57.0 5.2 55.2 C5.2 51.0 10.7 48.0 13.0 42.0 Z" fill="#9BC53D"/><path d="M13.0 42.0 C10.7 48.0 5.2 51.0 5.2 55.2 Q5.2 57.0 13.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 57)"><path d="M25.0 42.0 C27.3 48.0 32.8 51.0 32.8 55.2 Q32.8 57.0 25.0 57.0 Q17.2 57.0 17.2 55.2 C17.2 51.0 22.7 48.0 25.0 42.0 Z" fill="#9BC53D"/><path d="M25.0 42.0 C22.7 48.0 17.2 51.0 17.2 55.2 Q17.2 57.0 25.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 57)"><path d="M39.0 42.0 C41.3 48.0 46.8 51.0 46.8 55.2 Q46.8 57.0 39.0 57.0 Q31.2 57.0 31.2 55.2 C31.2 51.0 36.7 48.0 39.0 42.0 Z" fill="#9BC53D"/><path d="M39.0 42.0 C36.7 48.0 31.2 51.0 31.2 55.2 Q31.2 57.0 39.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(13.3 51 57)"><path d="M51.0 42.0 C53.3 48.0 58.8 51.0 58.8 55.2 Q58.8 57.0 51.0 57.0 Q43.2 57.0 43.2 55.2 C43.2 51.0 48.7 48.0 51.0 42.0 Z" fill="#9BC53D"/><path d="M51.0 42.0 C48.7 48.0 43.2 51.0 43.2 55.2 Q43.2 57.0 51.0 57.0 Z" fill="#D2E68E"/></g></svg></span> <b>Romanesco</b></td><td>Analytics</td><td>The same spiral at every scale, like numbers that read the same from a day to a year</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M32 4 C38 14 56 26 56 40 A24 24 0 0 1 8 40 C8 26 26 14 32 4 Z" fill="#5B2A6E"/><path d="M32 17 C36 25 48 32 48 42 A16 16 0 0 1 16 42 C16 32 28 25 32 17 Z" fill="#E98A8A"/><circle cx="41.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="51.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="23.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="35.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32" cy="43" r="3" fill="#B83252"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M32 4 C38 14 56 26 56 40 A24 24 0 0 1 8 40 C8 26 26 14 32 4 Z" fill="#5B2A6E"/><path d="M32 17 C36 25 48 32 48 42 A16 16 0 0 1 16 42 C16 32 28 25 32 17 Z" fill="#E98A8A"/><circle cx="41.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="51.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="23.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="35.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32" cy="43" r="3" fill="#B83252"/></svg></span> <b>Fig</b></td><td>SEO</td><td>The fig wasp finds its fig by scent, the way the right visitors find your pages</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><circle cx="27" cy="18" r="5.8" fill="#4A1F4F"/><circle cx="37" cy="18" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="26" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="35" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="44" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="27" cy="52" r="5.8" fill="#6E2C6E"/><circle cx="37" cy="52" r="5.8" fill="#4A1F4F"/><circle cx="32" cy="58" r="5.8" fill="#6E2C6E"/><rect x="31" y="4" width="2.6" height="9" rx="1.3" fill="#3E8E5A"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><circle cx="27" cy="18" r="5.8" fill="#4A1F4F"/><circle cx="37" cy="18" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="26" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="35" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="44" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="27" cy="52" r="5.8" fill="#6E2C6E"/><circle cx="37" cy="52" r="5.8" fill="#4A1F4F"/><circle cx="32" cy="58" r="5.8" fill="#6E2C6E"/><rect x="31" y="4" width="2.6" height="9" rx="1.3" fill="#3E8E5A"/></svg></span> <b>Mulberry</b></td><td>Editor</td><td>Early paper was made from its bark</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><ellipse cx="22" cy="36" rx="10" ry="20" transform="rotate(-14 22 36)" fill="#A9C24B"/><ellipse cx="42" cy="36" rx="10" ry="20" transform="rotate(14 42 36)" fill="#748F2B"/><rect x="16" y="9" width="2.6" height="9" rx="1.3" transform="rotate(-14 17.3 16.6)" fill="#1A1A1A"/><rect x="45.5" y="9" width="2.6" height="9" rx="1.3" transform="rotate(14 46.8 16.6)" fill="#1A1A1A"/></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><ellipse cx="22" cy="36" rx="10" ry="20" transform="rotate(-14 22 36)" fill="#A9C24B"/><ellipse cx="42" cy="36" rx="10" ry="20" transform="rotate(14 42 36)" fill="#748F2B"/><rect x="16" y="9" width="2.6" height="9" rx="1.3" transform="rotate(-14 17.3 16.6)" fill="#1A1A1A"/><rect x="45.5" y="9" width="2.6" height="9" rx="1.3" transform="rotate(14 46.8 16.6)" fill="#1A1A1A"/></svg></span> <b>Pawpaw</b></td><td>Jobs on a tick</td><td>The doubled syllable sounds like a tick</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><path d="M18 29 C15 19 25 11 35 13 C45 11 52 20 50 30 C54 38 49 49 39 50 C31 55 19 51 16 43 C12 37 14 33 18 29 Z" fill="#4A3426"/><rect x="22.4" y="19.4" width="3.2" height="3.2" transform="rotate(45 24 21)" fill="#2E2018"/><rect x="30.4" y="16.4" width="3.2" height="3.2" transform="rotate(65 32 18)" fill="#2E2018"/><rect x="39.4" y="18.4" width="3.2" height="3.2" transform="rotate(55 41 20)" fill="#2E2018"/><rect x="20.4" y="29.4" width="3.2" height="3.2" transform="rotate(75 22 31)" fill="#2E2018"/><rect x="28.4" y="24.4" width="3.2" height="3.2" transform="rotate(45 30 26)" fill="#2E2018"/><rect x="36.4" y="26.4" width="3.2" height="3.2" transform="rotate(60 38 28)" fill="#2E2018"/><rect x="44.4" y="26.4" width="3.2" height="3.2" transform="rotate(50 46 28)" fill="#2E2018"/><rect x="24.4" y="38.4" width="3.2" height="3.2" transform="rotate(70 26 40)" fill="#2E2018"/><rect x="32.4" y="34.4" width="3.2" height="3.2" transform="rotate(55 34 36)" fill="#2E2018"/><rect x="41.4" y="36.4" width="3.2" height="3.2" transform="rotate(75 43 38)" fill="#2E2018"/><rect x="18.4" y="36.4" width="3.2" height="3.2" transform="rotate(45 20 38)" fill="#2E2018"/><rect x="30.4" y="43.4" width="3.2" height="3.2" transform="rotate(60 32 45)" fill="#2E2018"/><g transform="rotate(-14 45 50)"><ellipse cx="45" cy="50" rx="14" ry="10" fill="#4A3426"/><ellipse cx="45" cy="50" rx="11.6" ry="7.8" fill="#EAD9C0"/><path d="M35.5 48 Q39 44.5 42 48.5 T49 47.5 T55 46 M36.5 53 Q40.5 50 44 53.5 T52 52.5" stroke="#9C7B5E" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M18 29 C15 19 25 11 35 13 C45 11 52 20 50 30 C54 38 49 49 39 50 C31 55 19 51 16 43 C12 37 14 33 18 29 Z" fill="#4A3426"/><rect x="22.4" y="19.4" width="3.2" height="3.2" transform="rotate(45 24 21)" fill="#2E2018"/><rect x="30.4" y="16.4" width="3.2" height="3.2" transform="rotate(65 32 18)" fill="#2E2018"/><rect x="39.4" y="18.4" width="3.2" height="3.2" transform="rotate(55 41 20)" fill="#2E2018"/><rect x="20.4" y="29.4" width="3.2" height="3.2" transform="rotate(75 22 31)" fill="#2E2018"/><rect x="28.4" y="24.4" width="3.2" height="3.2" transform="rotate(45 30 26)" fill="#2E2018"/><rect x="36.4" y="26.4" width="3.2" height="3.2" transform="rotate(60 38 28)" fill="#2E2018"/><rect x="44.4" y="26.4" width="3.2" height="3.2" transform="rotate(50 46 28)" fill="#2E2018"/><rect x="24.4" y="38.4" width="3.2" height="3.2" transform="rotate(70 26 40)" fill="#2E2018"/><rect x="32.4" y="34.4" width="3.2" height="3.2" transform="rotate(55 34 36)" fill="#2E2018"/><rect x="41.4" y="36.4" width="3.2" height="3.2" transform="rotate(75 43 38)" fill="#2E2018"/><rect x="18.4" y="36.4" width="3.2" height="3.2" transform="rotate(45 20 38)" fill="#2E2018"/><rect x="30.4" y="43.4" width="3.2" height="3.2" transform="rotate(60 32 45)" fill="#2E2018"/><g transform="rotate(-14 45 50)"><ellipse cx="45" cy="50" rx="14" ry="10" fill="#4A3426"/><ellipse cx="45" cy="50" rx="11.6" ry="7.8" fill="#EAD9C0"/><path d="M35.5 48 Q39 44.5 42 48.5 T49 47.5 T55 46 M36.5 53 Q40.5 50 44 53.5 T52 52.5" stroke="#9C7B5E" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg></span> <b>Truffle</b></td><td>Evidence &amp; provenance</td><td>Sniffed out in the wild, then checked for authenticity</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><g transform="rotate(20 32 36)"><path d="M32 13 Q30.5 7 35 3.5" stroke="#8A4425" stroke-width="3.2" fill="none" stroke-linecap="round"/><defs><clipPath id="shb"><path d="M32 11 C35 19 47 25 47 40 C47 51 40 57 32 57 C24 57 17 51 17 40 C17 25 29 19 32 11 Z"/></clipPath></defs><g clip-path="url(#shb)"><rect width="64" height="64" fill="#C8784A"/><path d="M33 0 C30 24 44 40 38 64 H64 V0 Z" fill="#8A4425"/></g><ellipse cx="24.5" cy="36" rx="2.6" ry="6" fill="#EDB08A"/><path d="M28 57 L26.5 61.5 M32 57.5 V62.5 M36 57 L37.5 61.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/></g></svg></span></td><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><g transform="rotate(20 32 36)"><path d="M32 13 Q30.5 7 35 3.5" stroke="#8A4425" stroke-width="3.2" fill="none" stroke-linecap="round"/><defs><clipPath id="shb"><path d="M32 11 C35 19 47 25 47 40 C47 51 40 57 32 57 C24 57 17 51 17 40 C17 25 29 19 32 11 Z"/></clipPath></defs><g clip-path="url(#shb)"><rect width="64" height="64" fill="#C8784A"/><path d="M33 0 C30 24 44 40 38 64 H64 V0 Z" fill="#8A4425"/></g><ellipse cx="24.5" cy="36" rx="2.6" ry="6" fill="#EDB08A"/><path d="M28 57 L26.5 61.5 M32 57.5 V62.5 M36 57 L37.5 61.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/></g></svg></span> <b>Shallot</b></td><td>Revision trail</td><td>Peel back a layer to see the last version</td></tr></table></div><p class="meta">Known clashes: Pluot is, as far as I know, the breeder's trademark (generic: plumcot), which is low risk for a hobby package. Fig was a developer terminal tool, now discontinued. Check PyPI for all eleven <code>datamays-*</code> names before the first release.</p>
+<div class="tbl"><table>
+<tr><th>Tier</th><th>Name</th><th>What it does</th><th>Donors (merge, don't rewrite)</th><th>v0.1</th><th>Adopters, in order</th></tr>
+<tr><td rowspan="4">1</td><td><b>Radicchio</b></td><td>ADR standard + checker; guide chapters with coverage stamps and snippet directives; privacy scanner; docs index for the Console</td><td>UO <code>guide/</code> + <code>tools/adr</code>; MA <code>guide</code> app + <code>check_adr.py</code> + <code>check_ste.py</code>; DM ADR format; SC doc front matter</td><td>Jan</td><td>DM, PW, DL → MA → UO</td></tr>
+<tr><td><b>Pluot</b></td><td>The gate: parallel lanes from config, change-based skipping, machine lock, timeouts, receipt tied to the tree. Optional GH Actions wrapper. Release notes, tagging, catch-up.</td><td>UO <code>check-pr.mjs</code> + <code>release</code>; MA <code>check_pr.py</code> + <code>check.yml</code></td><td>Jan</td><td>DM, PW, DL → MA → UO</td></tr>
+<tr><td><b>Gordal</b></td><td>AGENTS.md rule packs + sync; hook scripts and the shared input parser; skill templates; AI-policy files; propose-only maintenance rounds</td><td>UO + MA <code>.claude/</code> + <code>docs/workbench/</code>; SC guard hooks, escalation check, propose-only rule (ADR-026)</td><td>Feb</td><td>DM, PW, DL → MA → UO</td></tr>
+<tr><td><b>Satsuma</b></td><td>Env-gated production settings; storage switch; structured logging; canonical-host middleware; release reporting to the Console</td><td>UO / MA / DM settings; MA <code>infra/storage.py</code>; DM Sentry scrubbing</td><td>Feb</td><td>DL, PW → DM → MA → UO</td></tr>
+<tr><td rowspan="4">2</td><td><b>Romanesco</b></td><td>Cookieless events, fig endpoint, arrivals/referrer classifier (search vs AI assistants), <i>daily rollups, pruning, cohorts</i>, SVG dashboards</td><td>UO <code>analytics/</code> (models, <code>came_from</code>, <code>search.py</code>); rollups are new</td><td>Apr</td><td>DL, MA, DM → UO (Q4)</td></tr>
+<tr><td><b>Fig</b></td><td>SEO head tag, JSON-LD builders, sitemap with stamp-dated lastmod, noindex middleware, IndexNow, GSC/Bing pulls, OG cards</td><td>DM <code>core/seo.py</code> (nearly drop-in); UO <code>games/seo.py</code>, <code>engines.py</code>, <code>cards.mjs</code></td><td>Apr</td><td>DL, MA → DM → UO</td></tr>
+<tr><td><b>Garlic</b></td><td><code>/healthz</code> contract; "Nth consecutive failure" alerts; link health; test helpers for query budgets, a private-route access walk, and import boundaries</td><td>MA <code>infra/health.py</code>, <code>alerts.py</code>, <code>linkhealth.py</code>; DM <code>test_query_budgets</code>, <code>test_access</code>, <code>test_boundaries</code></td><td>May</td><td>all</td></tr>
+<tr><td><b>Mulberry</b></td><td>TipTap editor bundle, <code>QuillField</code> (ProseMirror JSON), HTML/Markdown/plain-text renderers, nh3 sanitizing, S3 image upload</td><td>Greenfield (no repo has rich text)</td><td>Mar</td><td>DM blog → DL editorial</td></tr>
+<tr><td rowspan="3">3</td><td><b>Pawpaw</b></td><td>Job registry, interval and per-source scheduling, run ledger + captured logs, advisory-lock single runner, safe-point stop, agent task leases (SKIP LOCKED), scoped agent tokens, <i>automatic retries</i>, Prefect adapter</td><td>MA <code>ingest/jobs.py</code>, <code>runlog.py</code>, <code>work/queue.py</code>, <code>agentapi/auth.py</code> (~1.6k generic lines); DM <code>run_chain</code> + SyncRun</td><td>Jul</td><td>DL → MA → DM</td></tr>
+<tr><td><b>Truffle</b> <span class="new">new</span></td><td>Publishers with tiers and fetch policies; polite fetcher (robots, per-host delays, conditional GET); evidence confidence (a pure function); independence; excerpt verification</td><td>MA <code>evidence/</code>, <code>ingest/http.py</code>, <code>independence.py</code></td><td>Jul</td><td>DL → MA</td></tr>
+<tr><td><b>Shallot</b> <span class="new">new</span></td><td>A Postgres trigger that refuses canonical writes outside <code>revising(actor, reason)</code>; append-only revisions; a test asserting every canonical table is covered</td><td>MA <code>revisions/</code> (254 LOC + SQL)</td><td>Jun</td><td>DL → MA</td></tr>
+</table></div>
+<p class="meta">Kept inside their products, and publishable later if wanted: UO's Weng–Lin ratings (<code>ratings/skill.py</code>), the feedback sheet, the playtest server, the table service and room kit. These are good code, but there's no second consumer.</p>
+
+<details id="spec-radicchio"><summary>Radicchio <span class="sub">docs that can't drift</span></summary>
+<h4>Problem</h4><p>There are two guide-stamp systems, two ADR checkers, three ADR formats and 170+ ADRs, and nothing connects them.</p>
+<h4>v0.1 scope (merge UO + MA)</h4><ul>
+<li><b>ADR standard</b>, merging the best of each:
+  <ul>
+  <li><code># NNNN — Title</code> and a <code>**Status:**</code> line (UO/MA)</li>
+  <li><code>Reverse cost</code> and <code>Why not X</code> (DataMays)</li>
+  <li>Context / Decision / Consequences</li>
+  <li>Amended-by links in both directions</li>
+  </ul></li>
+<li><code>radicchio adr check|index|new</code> (port of <code>check_adr.py</code> / <code>check.mjs</code>).</li>
+<li><b>Guide</b>: chapters with <code>covers:</code> globs; <code>radicchio guide check|stamp|status</code> hashing covered blobs (MA <code>stamps.json</code> model); snippet/value directives (UO <code>directives.py</code>), but with product-specific figures left as plugins.</li>
+<li><b>Privacy scanner</b> for public pages (UO <code>guide/privacy.py</code>). DataMays needs it for D-03.</li>
+<li><code>radicchio index</code> → JSON for the Console's cross-repo search.</li>
+</ul>
+<h4>v0.3</h4><p>STE checker as an opt-in profile (MA manual). Devlog drafts can go from the repo to the blog as <i>drafts</i>.</p>
+<h4>Done when</h4><p>UO's and MA's own scripts are deleted, and both run <code>radicchio</code> in their gates.</p>
+</details>
+
+<details id="spec-pluot"><summary>Pluot <span class="sub">the gate &amp; releases</span></summary>
+<h4>Problem</h4><p>UO deliberately has no cloud CI: an 8 GB laptop, local receipts (ADR 0061). MA runs the same gate locally <i>and</i> in GH Actions. DataMays and Phrasewood have nothing.</p>
+<h4>v0.1 scope</h4><ul>
+<li><code>pluot check</code>: lanes declared in <code>pyproject</code> (<code>[tool.pluot.lanes]</code>), run in parallel, skipped when their inputs didn't change, under a machine-wide lock with per-lane timeouts. It writes <code>var/gate-receipt.json</code> tied to the git tree hash.</li>
+<li>Built-in lanes: ruff, Django check, <code>makemigrations --check</code>, tests, radicchio, plus custom commands (Node referees, release gates).</li>
+<li><code>pluot ci</code>: a reusable GH Actions workflow that runs the same lanes. Repos choose between local receipt and cloud CI; UO keeps local.</li>
+<li><code>pluot release start|notes|tag|catch-up</code>: notes gathered from a PR-template block (UO's "For the family" pattern), with YAML front matter per release.</li>
+</ul>
+<h4>Later</h4><p>Release videos stay UO's own: brand and music.</p>
+</details>
+
+<details id="spec-gordal"><summary>Gordal <span class="sub">agent rules, hooks, rounds</span></summary>
+<h4>v0.1 scope</h4><ul>
+<li><b>Front door</b>: a <code>CLAUDE.md</code> pointer plus an <code>AGENTS.md</code> skeleton (path table, numbered rules each citing an ADR, Working / Deploying / Style), with shared rule packs synced between markers by <code>gordal sync</code>.</li>
+<li><b>Hooks</b>: commit-blocked-while-guide-stale, PR-blocked-without-receipt, a Stop reminder, guard-writes, and one shared input parser (merging <code>hook_input.py</code> and <code>hook-input.mjs</code>).</li>
+<li><b>Skill templates</b>: release, plan-release, playtest-round, design-audit, accessibility-audit (from UO), run-round (from MA).</li>
+<li><b>AI policy files</b> rendered from a per-repo YAML (see <a href="#ai">AI policies</a>); a PR-template involvement field that Pluot checks.</li>
+<li><b>Worktree protocol</b>: one port per session, <code>&lt;slug&gt;.localhost</code> hosts, a database per worktree (UO).</li>
+</ul>
+<h4>v0.3: Rounds</h4><p>Propose-only maintenance sweeps that open PRs and never merge: dependency bumps, docs drift, ADR status hygiene (MA has many core ADRs still "proposed"), stale-branch report. Each has a quota ceiling. These are what Scope Creep's board-hygiene and work-sweep routines were meant to be, minus the org chart.</p>
+</details>
+
+<details id="spec-satsuma"><summary>Satsuma <span class="sub">settings, storage, logging</span></summary>
+<ul>
+<li><code>satsuma.settings</code>: an <code>ENVIRONMENT</code> gate that turns on SSL DB, HSTS, secure cookies, and a required SECRET_KEY outside dev (MA/UO); a pool sized to the plan (UO <code>DB_POOL_MAX</code>); fail-loud env readers (fixes DataMays' <code>WORKING_ENV</code> crash).</li>
+<li><code>satsuma.storage</code>: named S3/local stores, with write-once keys plus a movable pointer (MA <code>infra/storage.py</code>).</li>
+<li><code>satsuma.logging</code>: JSON logs, secret masking (MA <code>mask_secrets</code>), Sentry <code>before_send</code> scrubbing (DM).</li>
+<li><code>satsuma.middleware</code>: canonical host / www redirect (UO, MA), compression that leaves SSE alone (UO).</li>
+<li><code>satsuma.release</code>: a release-phase POST of version and package versions to the Console.</li>
+</ul>
+</details>
+
+<details id="spec-romanesco"><summary>Romanesco <span class="sub">analytics</span></summary>
+<h4>From UO, generalized</h4><ul>
+<li><code>Event</code> with generic dimensions (a JSON <code>dims</code> in place of game/mode/difficulty), a random visitor id kept in localStorage, and a source.</li>
+<li><code>ArrivalsMiddleware</code> keeps only the referrer host or <code>utm_source</code>; a referrer classifier sorts search engines from AI assistants (UO <code>search.py</code>).</li>
+<li>A sendBeacon endpoint with validation and a <b>shared-cache</b> rate limit (UO's LocMem limit is per worker).</li>
+</ul>
+<h4>New</h4><ul>
+<li>A user-agent bot filter.</li>
+<li><b>Daily rollups</b> plus raw-event pruning (90 days) to stay inside Essential-0 storage.</li>
+<li>D1/D7/D30 cohorts, new vs returning, and acquisition by source.</li>
+<li>A nightly rollup export to the Console (aggregates only).</li>
+</ul>
+<h4>Privacy default</h4><p>No cookies, no consent banner, no third-party scripts (UO ADR 0005), and the package docs say so.</p>
+</details>
+
+<details id="spec-fig"><summary>Fig <span class="sub">SEO</span></summary>
+<ul>
+<li>The head tag (canonical, OG/Twitter, description), from DM <code>core/templatetags/seo.py</code>.</li>
+<li>JSON-LD builders with escaping: <code>BlogPosting</code>, <code>VideoGame</code>, <code>WebSite</code> (exist), plus <code>Movie</code>, <code>Person</code>, <code>Event</code> (new, for DreadLog and ManyAges).</li>
+<li>A sitemap builder with stamp-dated lastmod (UO), the noindex middleware and <code>UNLISTED</code> pattern, and robots.txt.</li>
+<li>IndexNow with an HMAC-derived key and a key-is-live guard; Google Search Console and Bing Webmaster clients and the <code>seo status|submit</code> command (UO <code>engines.py</code>).</li>
+<li>OG card rendering via headless Chrome (UO and MA <code>cards.mjs</code> → one helper).</li>
+<li>An <code>llms.txt</code> generator (UO gap).</li>
+</ul>
+</details>
+
+<details id="spec-garlic"><summary>Garlic <span class="sub">health &amp; quality</span></summary>
+<ul>
+<li><code>/healthz</code> contract (from MA): 200 or 503, with checks for db, storage, latest release, per-job state and queue counts. The Console polls it.</li>
+<li>Alerts: one email on exactly the Nth consecutive failure (MA <code>infra/alerts.py</code>).</li>
+<li>Link health with Wayback fallback (MA <code>linkhealth.py</code>).</li>
+<li>Test helpers: per-page query budgets, a walk of every private route as a stranger, an AST import-boundary test (all DM). DreadLog accounts and the Console need exactly these.</li>
+<li>Error tracking: Sentry's free tier, scrubbed through Satsuma. UO and MA have none today.</li>
+</ul>
+</details>
+
+<details id="spec-mulberry"><summary>Mulberry <span class="sub">the editor core</span></summary>
+<p>Requirements live in the <a href="#spec-editor">writing desk PRD</a>. The package: a TipTap/ProseMirror bundle, <code>QuillField</code> storing JSON, server renderers (HTML via nh3 sanitizing, Markdown export, plain text for search and reading time), and an S3 image endpoint via <code>satsuma.storage</code> (DataMays has no media storage today).</p>
+<p class="meta">Frontend is D-level AI work. The storage format, renderers and sanitizer are R-level: that's the data part.</p>
+</details>
+
+<details id="spec-pawpaw"><summary>Pawpaw <span class="sub">jobs on a tick (D-01)</span></summary>
+<h4>What it is</h4><p>Scheduled batch work with <b>no broker and no always-on process</b>: time budgets, safe-point stops, a run ledger, retries, and agent task leases with human-review routing, all inside the product's own Postgres. It has two deliberate dependencies, <b>Postgres and Django</b>; everything else is an adapter.</p>
+<h4>Generic core extracted from ManyAges (~1.6k lines)</h4><ul>
+<li><code>@job(name, interval, tags, not_idempotent)</code> registry; <code>run_one(job, ctx)</code>; interval-since-last-start plus per-source <code>next_run_at</code>.</li>
+<li>Run ledger (trigger, counts JSON, masked error, <code>retry_of</code>) with captured INFO+ logs, head and tail capped, kept 30 days.</li>
+<li>Advisory locks: one runner, one active scheduler with standby; a shutdown signal finishes the current job; crashed runs are closed as failed.</li>
+<li><code>ctx.check_stop()</code> safe points for budget, pause and archive.</li>
+<li>Agent work queue: tasks with a <code>dedupe_key</code>, leases via <code>FOR UPDATE SKIP LOCKED</code>, max attempts, deferral, and <code>needs: owner</code> routing to a review queue.</li>
+<li>Scoped bearer tokens (stored hashed) with per-operation fixed-window rate limits.</li>
+</ul>
+<h4>New</h4><ul>
+<li><code>tick</code> as the main command; <code>--loop</code> kept for laptops and boxes where always-on costs nothing extra.</li>
+<li>A required time budget; automatic retries with backoff.</li>
+<li>A per-tick record ("ran 3 jobs in 41 s, skipped 2 for the budget") so the Console can show the beat is healthy.</li>
+<li>Trigger adapters with setup docs: Heroku Scheduler, cron/systemd, launchd, EventBridge, GitHub Actions cron, Prefect.</li>
+<li>"Run now" launchers: inline, subprocess, Heroku one-off dyno, ECS RunTask.</li>
+</ul>
+<h4>Where the coupling is today</h4>
+<div class="tbl"><table>
+<tr><th>Layer</th><th>Today in ManyAges</th><th>In the package</th></tr>
+<tr><td>Trigger</td><td>Heroku Scheduler, configured in the dashboard</td><td>Declared once in code (<code>[tool.pawpaw] beat = "10m"</code>); config generated per platform</td></tr>
+<tr><td>Coordination</td><td>Postgres advisory locks + <code>SKIP LOCKED</code></td><td>Postgres required; a single-process SQLite mode for local dev (UO and DataMays develop on SQLite)</td></tr>
+<tr><td>Framework</td><td>Django models and commands</td><td>Django adapter; scheduling logic in plain, testable Python</td></tr>
+<tr><td>Runtime</td><td>Shutdown signals, a throwaway disk, env config</td><td>Configurable budget per trigger; logs to the database or S3, never local disk</td></tr>
+<tr><td>"Run now"</td><td>Runs inside the always-on worker</td><td>Launcher adapters</td></tr>
+<tr><td><b>Domain models</b></td><td>Runs point at ManyAges' feeds; tasks point at timeline, evidence and ingest tables</td><td><b>The real work:</b> generic run and task models with a generic target; apps register their own job types; feeds become a plugin</td></tr>
+</table></div>
+<h4>Package shape</h4>
+<pre><code>datamays.pawpaw.core       # plain Python: job specs, due logic, retry/backoff, budgets, the Context protocol
+datamays.pawpaw.django     # models (Run, RunLog, JobState), tick / loop / list / run / retry, lock backends
+datamays.pawpaw.agents     # optional: task queue with leases, scoped tokens, rate limits
+datamays.pawpaw.console    # optional: Jobs, Runs, Work pages + a JSON summary for the DataMays Console
+datamays.pawpaw.triggers   # config generators: Heroku Scheduler, cron, systemd, launchd, EventBridge, Prefect
+datamays.pawpaw.launchers  # "run now": inline, subprocess, Heroku API, ECS RunTask
+</code></pre>
+<h4>Moving between hosts</h4>
+<div class="tbl"><table>
+<tr><th>Target</th><th>What changes</th></tr>
+<tr><td>Heroku (today)</td><td>A Scheduler entry every 10 min; Heroku API launcher</td></tr>
+<tr><td>A box (Dokku or systemd)</td><td>A systemd timer or cron line; subprocess launcher; a generous budget</td></tr>
+<tr><td>AWS ECS + EventBridge</td><td>An EventBridge schedule that starts a task; ECS launcher</td></tr>
+<tr><td>AWS Lambda</td><td>EventBridge invokes it; a 15-min budget cap; cold starts</td></tr>
+<tr><td>Laptop</td><td>A launchd plist (ManyAges already has one)</td></tr>
+<tr><td>Prefect (work, or later)</td><td>A Prefect deployment runs <code>tick</code>, or the adapter wraps each job as a flow</td></tr>
+</table></div>
+<h4>Rules that keep it portable</h4><ul>
+<li>No Heroku-specific environment variables or log formats.</li>
+<li>Recurring maintenance runs as ticked jobs, not in the release phase (UO does this today).</li>
+<li><code>LISTEN/NOTIFY</code> only as an optional "wake up sooner" signal.</li>
+<li>Job code never relies on in-memory caches surviving between ticks.</li>
+</ul>
+<h4>Prior art</h4><p><b>Procrastinate</b> is a Postgres-only Python task queue that also uses <code>SKIP LOCKED</code> and has Django integration: the closest neighbor. <b>Django 6.0's Tasks framework</b> (<code>django.tasks</code>) standardizes declaring and enqueueing background work, with backends supplied separately. Making Pawpaw's queue a <code>django.tasks</code> backend would let job code use Django's standard interface (check the API). Celery beat, Django-Q2 and APScheduler need a broker, an always-on process, or both. Pawpaw's niche is the combination none of them offer: budgeted batch ticks, a run ledger, and agent leases with human review, with no broker and nothing always on.</p>
+<h4>Effort and order (30–50 hours)</h4><ol class="plain">
+<li>Extract into the package while ManyAges' 499 tests keep passing; ManyAges switches to ticks in the same step.</li>
+<li>DreadLog's ingest becomes the second user, proving "apps register their own targets."</li>
+<li>DataMays' finance chain becomes the third, replacing its own runner.</li>
+<li>Prove portability with two triggers in real use: Heroku Scheduler (ManyAges) and systemd on the Q3 box, or launchd.</li>
+</ol>
+</details>
+<details id="spec-truffle"><summary>Truffle <span class="sub">evidence &amp; provenance</span> <span class="new">new</span></summary>
+<h4>Why</h4><p>ManyAges' evidence model is the most distinctive data-engineering idea in the portfolio, and DreadLog needs provenance for every fact (release dates, runtimes, credits).</p>
+<ul>
+<li><b>Publishers</b>: domain, tier 1–4, license, <code>fetch_policy</code> (allowed / api_only / browser_only / citation_only / forbidden), <code>api_key_setting</code>. TMDB fits as <code>api_only</code> as-is.</li>
+<li><b>Polite fetcher</b>: never-fetch hosts, robots.txt, per-host delays, conditional GET, CAPTCHA detection, safe-point stop.</li>
+<li><b>Confidence</b>: a pure function. Each witness's weight is tier × stance × method × freshness; support and conflict are each 1 − Π(1 − w); confidence = support × (1 − conflict) × agreement. Statuses: unverified / contested / stale / corroborated / single_source. Thresholds come from settings.</li>
+<li><b>Independence</b>: registrable organization, with whole platforms (all of Wikipedia) counted as one witness.</li>
+<li><b>Excerpt check</b>: verbatim, ≤ 25 words, against stored text.</li>
+</ul>
+<h4>Decoupling work</h4><p><code>Claim.entry</code> becomes a swappable subject; field enums and recheck bands become pluggable; Wikidata property sets become per-app (films need P57 director, P577 publication date, P2047 duration…).</p>
+</details>
+
+<details id="spec-shallot"><summary>Shallot <span class="sub">DB-enforced revision trail</span> <span class="new">new</span></summary>
+<p>A plpgsql trigger refuses any write to registered canonical tables unless <code>with revising(actor, reason, task):</code> set transaction-local GUCs. Every change records before, after and changed keys in an append-only Revision table. A test fails if a canonical table lacks the trigger. It's small, sharp and Postgres-specific: a great first package to publish, and DreadLog's editorial pages want exactly this.</p>
+</details>
+</section>
+
+<section id="contract">
+<h2>Product contract &amp; dependencies</h2>
+<p>Packages fall into two groups: <b>dev-time tools</b> (Radicchio, Pluot, Gordal) that never ship to production, and <b>runtime packages</b> the deployed app imports. Only two runtime packages are required; the rest are opt-in.</p>
+<h3>The minimum contract</h3>
+<div class="tbl"><table>
+<tr><th>Requirement</th><th>Supplied by</th><th>Kind</th></tr>
+<tr><td>Django 6.x on Python 3.12, Postgres 16+ (psycopg 3), uv</td><td>third-party</td><td>foundation</td></tr>
+<tr><td>Env-driven production-safe settings, structured logs, release report to the Console</td><td><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F2792B"/><path d="M32 32 L32.00 5.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L32.00 59.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#FFF7EE"/></svg></span> Satsuma</td><td>runtime</td></tr>
+<tr><td>A <code>/healthz</code> the Console can poll</td><td><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><path d="M32 5 C36 16 54 24 54 40 C54 52 44 58 32 58 C20 58 10 52 10 40 C10 24 28 16 32 5 Z" fill="#E6D6E9"/><path d="M32 16 V56 M23 28 Q17 44 24 56 M41 28 Q47 44 40 56" stroke="#9A76A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span> Garlic</td><td>runtime</td></tr>
+<tr><td>ADRs and guide chapters that can't drift</td><td><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="29" y="54" width="6" height="8" rx="2" fill="#F6E9EE"/><path d="M32 58 C16 54 8 40 10 26 C12 12 22 6 32 6 Z" fill="#A3265C"/><path d="M32 58 C48 54 56 40 54 26 C52 12 42 6 32 6 Z" fill="#741640"/><path d="M32 57 L32 9" stroke="#F6E9EE" stroke-width="3" stroke-linecap="round"/><path d="M32 44 Q24 38 16 36 M32 32 Q25 26 18 22 M32 44 Q40 38 48 36 M32 32 Q39 26 46 22" stroke="#F6E9EE" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg></span> Radicchio</td><td>dev</td></tr>
+<tr><td>One gate (local receipt or cloud CI)</td><td><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><defs><clipPath id="pl1"><ellipse cx="32" cy="37" rx="21" ry="22"/></clipPath></defs><g clip-path="url(#pl1)"><rect width="64" height="64" fill="#6B3FA0"/><path d="M0 0 H33 C26 24 38 40 31 64 H0 Z" fill="#F4A23C"/><ellipse cx="21" cy="29" rx="3.5" ry="6" fill="#FFD39A"/></g><rect x="31" y="5" width="2.6" height="10" rx="1.3" transform="rotate(8 32 10)" fill="#1A1A1A"/><path d="M34 11 A11 11 0 0 1 50 5 A11 11 0 0 1 34 11 Z" fill="#3E8E5A"/></svg></span> Pluot</td><td>dev</td></tr>
+<tr><td>AGENTS.md front door, hooks, a written AI policy</td><td><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><ellipse cx="30" cy="38" rx="15" ry="20" transform="rotate(20 30 38)" fill="#8FA83C"/><ellipse cx="25" cy="31" rx="3.5" ry="6" transform="rotate(20 25 31)" fill="#C9D98A"/><path d="M38 18 A13 13 0 0 1 56 6 A13 13 0 0 1 38 18 Z" fill="#3E6B3A"/></svg></span> Gordal</td><td>dev</td></tr>
+</table></div>
+<p class="meta">Meet these five and a product can be registered in the Console. The Phrasewood <b>engine</b> is the exception: a standalone library with the dev tools only and <b>zero runtime dependencies</b> on DataMays. Only the Phrasewood platform is a DataMays product.</p>
+<h3>What each product uses each package for</h3>
+<div class="tbl"><table>
+<tr><th>Package</th><th><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#E2A21B"/><rect x="15" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="43" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="9" y="23" width="46" height="9" rx="2" fill="#E2A21B"/><rect x="9" y="36" width="46" height="5" rx="2" fill="#B07A0C"/><rect x="10" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/><rect x="38" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/></svg></span> UO</th><th><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="6" y="12" width="36" height="9" rx="4.5" fill="#2F6FDF"/><rect x="16" y="27.5" width="36" height="9" rx="4.5" fill="#1A1A1A"/><rect x="10" y="43" width="42" height="9" rx="4.5" fill="#9DBBF2"/><rect x="55" y="6" width="3" height="52" rx="1.5" fill="#1F4FA8"/></svg></span> ManyAges</th><th><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span> DataMays</th><th><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="31" cy="34" r="24" fill="#C62828"/><circle cx="38" cy="28" r="22" fill="#1A1A1A"/><circle cx="55" cy="9" r="2.3" fill="#C62828"/><circle cx="8" cy="12" r="1.7" fill="#C62828"/></svg></span> DreadLog</th><th><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="29" y="22" width="6" height="36" fill="#1A1A1A"/><rect x="22" y="53" width="20" height="5" rx="1" fill="#1A1A1A"/><rect x="22" y="22" width="12" height="5" rx="1" fill="#1A1A1A"/><path d="M32 24 A21 21 0 0 1 57 6 A21 21 0 0 1 32 24 Z" fill="#2E8B57"/></svg></span> Phrasewood platform</th></tr>
+<tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><circle cx="32" cy="32" r="27" fill="#F2792B"/><path d="M32 32 L32.00 5.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L57.68 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L47.87 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L32.00 59.00" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 53.84" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 40.34" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L6.32 23.66" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><path d="M32 32 L16.13 10.16" stroke="#FFF7EE" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="32" r="4.5" fill="#FFF7EE"/></svg></span> <b>Satsuma</b></td><td>Production-safety block, DB pool sizing, canonical host, SSE-safe compression, release report (Q4)</td><td>Env gate, <code>raw</code>/<code>releases</code> storages, secret masking, www redirect</td><td>Split settings, Sentry scrubbing, fixes the <code>WORKING_ENV</code> crash</td><td>Born on it</td><td>DEBUG off, a real SECRET_KEY, whitenoise (its deploy blockers)</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><rect x="29" y="54" width="6" height="8" rx="2" fill="#F6E9EE"/><path d="M32 58 C16 54 8 40 10 26 C12 12 22 6 32 6 Z" fill="#A3265C"/><path d="M32 58 C48 54 56 40 54 26 C52 12 42 6 32 6 Z" fill="#741640"/><path d="M32 57 L32 9" stroke="#F6E9EE" stroke-width="3" stroke-linecap="round"/><path d="M32 44 Q24 38 16 36 M32 32 Q25 26 18 22 M32 44 Q40 38 48 36 M32 32 Q39 26 46 22" stroke="#F6E9EE" stroke-width="2" fill="none" stroke-linecap="round" opacity=".85"/></svg></span> <b>Radicchio</b></td><td>Replaces <code>tools/adr</code> and the core of <code>guide/</code>; game directives become plugins</td><td>Replaces <code>check_adr.py</code> and the <code>guide</code> app; STE profile for the manual</td><td>Merged ADR format; privacy scanner for public docs and Built for one posts</td><td>ADRs, guide, editorial style guide</td><td>Platform guide; renders the engine's DECISIONS.md</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><defs><clipPath id="pl1"><ellipse cx="32" cy="37" rx="21" ry="22"/></clipPath></defs><g clip-path="url(#pl1)"><rect width="64" height="64" fill="#6B3FA0"/><path d="M0 0 H33 C26 24 38 40 31 64 H0 Z" fill="#F4A23C"/><ellipse cx="21" cy="29" rx="3.5" ry="6" fill="#FFD39A"/></g><rect x="31" y="5" width="2.6" height="10" rx="1.3" transform="rotate(8 32 10)" fill="#1A1A1A"/><path d="M34 11 A11 11 0 0 1 50 5 A11 11 0 0 1 34 11 Z" fill="#3E8E5A"/></svg></span> <b>Pluot</b></td><td>Local-receipt gate with Node referee lanes; release notes from PR blocks</td><td>Gate + GH Actions + publish-gates lane</td><td>First CI ever: 966 tests, spelling, query budgets</td><td>Gate from day one</td><td>Engine: ruff, pytest, mypy, PyPI release; platform gate</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><ellipse cx="30" cy="38" rx="15" ry="20" transform="rotate(20 30 38)" fill="#8FA83C"/><ellipse cx="25" cy="31" rx="3.5" ry="6" transform="rotate(20 25 31)" fill="#C9D98A"/><path d="M38 18 A13 13 0 0 1 56 6 A13 13 0 0 1 38 18 Z" fill="#3E6B3A"/></svg></span> <b>Gordal</b></td><td>Rule packs, hooks, release and playtest skills</td><td>Rule packs, hooks, <code>run-round</code>, agent-API rules</td><td>First AGENTS.md (from <code>conventions.md</code>)</td><td>Blocks AI-written changes under editorial paths</td><td>Explain-back section on engine PRs</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M32 5 C36 16 54 24 54 40 C54 52 44 58 32 58 C20 58 10 52 10 40 C10 24 28 16 32 5 Z" fill="#E6D6E9"/><path d="M32 16 V56 M23 28 Q17 44 24 56 M41 28 Q47 44 40 56" stroke="#9A76A8" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg></span> <b>Garlic</b></td><td>First <code>/healthz</code>, Sentry</td><td>Its origin: rich <code>/healthz</code>, alerts, link health</td><td>Query budgets, private-route walk, boundary tests</td><td><code>/healthz</code>, access walk for accounts, source link health</td><td><code>/healthz</code></td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M32 61 A22 22 0 0 1 6 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 61 A22 22 0 0 1 58 48 A22 22 0 0 1 32 61 Z" fill="#3E7A3A"/><path d="M32 5 C36 16 50 40 53 52 Q53 58 32 58 Q11 58 11 52 C14 40 28 16 32 5 Z" fill="#5E8C22"/><g transform="rotate(0.0 32 24)"><path d="M32.0 5.0 C34.1 12.6 39.0 16.4 39.0 21.7 Q39.0 24.0 32.0 24.0 Q25.0 24.0 25.0 21.7 C25.0 16.4 29.9 12.6 32.0 5.0 Z" fill="#9BC53D"/><path d="M32.0 5.0 C29.9 12.6 25.0 16.4 25.0 21.7 Q25.0 24.0 32.0 24.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 35)"><path d="M25.0 20.0 C27.3 26.0 32.6 29.0 32.6 33.2 Q32.6 35.0 25.0 35.0 Q17.4 35.0 17.4 33.2 C17.4 29.0 22.7 26.0 25.0 20.0 Z" fill="#9BC53D"/><path d="M25.0 20.0 C22.7 26.0 17.4 29.0 17.4 33.2 Q17.4 35.0 25.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 35)"><path d="M39.0 20.0 C41.3 26.0 46.6 29.0 46.6 33.2 Q46.6 35.0 39.0 35.0 Q31.4 35.0 31.4 33.2 C31.4 29.0 36.7 26.0 39.0 20.0 Z" fill="#9BC53D"/><path d="M39.0 20.0 C36.7 26.0 31.4 29.0 31.4 33.2 Q31.4 35.0 39.0 35.0 Z" fill="#D2E68E"/></g><g transform="rotate(-9.4 18.5 46)"><path d="M18.5 31.0 C20.9 37.0 26.5 40.0 26.5 44.2 Q26.5 46.0 18.5 46.0 Q10.5 46.0 10.5 44.2 C10.5 40.0 16.1 37.0 18.5 31.0 Z" fill="#9BC53D"/><path d="M18.5 31.0 C16.1 37.0 10.5 40.0 10.5 44.2 Q10.5 46.0 18.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(0.0 32 46)"><path d="M32.0 31.0 C34.4 37.0 40.0 40.0 40.0 44.2 Q40.0 46.0 32.0 46.0 Q24.0 46.0 24.0 44.2 C24.0 40.0 29.6 37.0 32.0 31.0 Z" fill="#9BC53D"/><path d="M32.0 31.0 C29.6 37.0 24.0 40.0 24.0 44.2 Q24.0 46.0 32.0 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(9.4 45.5 46)"><path d="M45.5 31.0 C47.9 37.0 53.5 40.0 53.5 44.2 Q53.5 46.0 45.5 46.0 Q37.5 46.0 37.5 44.2 C37.5 40.0 43.1 37.0 45.5 31.0 Z" fill="#9BC53D"/><path d="M45.5 31.0 C43.1 37.0 37.5 40.0 37.5 44.2 Q37.5 46.0 45.5 46.0 Z" fill="#D2E68E"/></g><g transform="rotate(-13.3 13 57)"><path d="M13.0 42.0 C15.3 48.0 20.8 51.0 20.8 55.2 Q20.8 57.0 13.0 57.0 Q5.2 57.0 5.2 55.2 C5.2 51.0 10.7 48.0 13.0 42.0 Z" fill="#9BC53D"/><path d="M13.0 42.0 C10.7 48.0 5.2 51.0 5.2 55.2 Q5.2 57.0 13.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(-4.9 25 57)"><path d="M25.0 42.0 C27.3 48.0 32.8 51.0 32.8 55.2 Q32.8 57.0 25.0 57.0 Q17.2 57.0 17.2 55.2 C17.2 51.0 22.7 48.0 25.0 42.0 Z" fill="#9BC53D"/><path d="M25.0 42.0 C22.7 48.0 17.2 51.0 17.2 55.2 Q17.2 57.0 25.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(4.9 39 57)"><path d="M39.0 42.0 C41.3 48.0 46.8 51.0 46.8 55.2 Q46.8 57.0 39.0 57.0 Q31.2 57.0 31.2 55.2 C31.2 51.0 36.7 48.0 39.0 42.0 Z" fill="#9BC53D"/><path d="M39.0 42.0 C36.7 48.0 31.2 51.0 31.2 55.2 Q31.2 57.0 39.0 57.0 Z" fill="#D2E68E"/></g><g transform="rotate(13.3 51 57)"><path d="M51.0 42.0 C53.3 48.0 58.8 51.0 58.8 55.2 Q58.8 57.0 51.0 57.0 Q43.2 57.0 43.2 55.2 C43.2 51.0 48.7 48.0 51.0 42.0 Z" fill="#9BC53D"/><path d="M51.0 42.0 C48.7 48.0 43.2 51.0 43.2 55.2 Q43.2 57.0 51.0 57.0 Z" fill="#D2E68E"/></g></svg></span> <b>Romanesco</b></td><td>Events, arrivals, rollups and cohorts (Q4: its reason to switch)</td><td>First analytics: time in timeline, view modes used</td><td>Blog reads, referrers, search vs AI assistants</td><td>Page analytics, search queries, logger cohorts</td><td>Plays started vs finished</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M32 4 C38 14 56 26 56 40 A24 24 0 0 1 8 40 C8 26 26 14 32 4 Z" fill="#5B2A6E"/><path d="M32 17 C36 25 48 32 48 42 A16 16 0 0 1 16 42 C16 32 28 25 32 17 Z" fill="#E98A8A"/><circle cx="41.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="51.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="48.7" r="1.4" fill="#FFF1D6"/><circle cx="23.0" cy="43.0" r="1.4" fill="#FFF1D6"/><circle cx="25.6" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32.0" cy="35.0" r="1.4" fill="#FFF1D6"/><circle cx="38.4" cy="37.3" r="1.4" fill="#FFF1D6"/><circle cx="32" cy="43" r="3" fill="#B83252"/></svg></span> <b>Fig</b></td><td>Its origin: JSON-LD, sitemap, IndexNow, Google/Bing, OG cards; adds <code>llms.txt</code></td><td>Sitemap, robots, <code>Event</code> JSON-LD for chronicle pages</td><td>Its origin (<code>core/seo.py</code>), BlogPosting, RSS</td><td><code>Movie</code>/<code>Person</code> JSON-LD, sitemaps for thousands of films</td><td>Game pages, share cards</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><circle cx="27" cy="18" r="5.8" fill="#4A1F4F"/><circle cx="37" cy="18" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="26" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="26" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="35" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="35" r="5.8" fill="#6E2C6E"/><circle cx="22" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="32" cy="44" r="5.8" fill="#4A1F4F"/><circle cx="42" cy="44" r="5.8" fill="#6E2C6E"/><circle cx="27" cy="52" r="5.8" fill="#6E2C6E"/><circle cx="37" cy="52" r="5.8" fill="#4A1F4F"/><circle cx="32" cy="58" r="5.8" fill="#6E2C6E"/><rect x="31" y="4" width="2.6" height="9" rx="1.3" fill="#3E8E5A"/></svg></span> <b>Mulberry</b></td><td>—</td><td>—</td><td>The writing desk</td><td>Editorial and Field Notes</td><td>Maybe bud prose in the studio (Q4)</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><ellipse cx="22" cy="36" rx="10" ry="20" transform="rotate(-14 22 36)" fill="#A9C24B"/><ellipse cx="42" cy="36" rx="10" ry="20" transform="rotate(14 42 36)" fill="#748F2B"/><rect x="16" y="9" width="2.6" height="9" rx="1.3" transform="rotate(-14 17.3 16.6)" fill="#1A1A1A"/><rect x="45.5" y="9" width="2.6" height="9" rx="1.3" transform="rotate(14 46.8 16.6)" fill="#1A1A1A"/></svg></span> <b>Pawpaw</b></td><td>Release-phase maintenance becomes ticked jobs</td><td>Its origin: 22 jobs, agent queue, rounds</td><td>The Console's own ticks: health polling, GitHub drift, cost and quota pulls</td><td>Ingest: Wikidata, TMDB, now playing, rollups</td><td>—</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><path d="M18 29 C15 19 25 11 35 13 C45 11 52 20 50 30 C54 38 49 49 39 50 C31 55 19 51 16 43 C12 37 14 33 18 29 Z" fill="#4A3426"/><rect x="22.4" y="19.4" width="3.2" height="3.2" transform="rotate(45 24 21)" fill="#2E2018"/><rect x="30.4" y="16.4" width="3.2" height="3.2" transform="rotate(65 32 18)" fill="#2E2018"/><rect x="39.4" y="18.4" width="3.2" height="3.2" transform="rotate(55 41 20)" fill="#2E2018"/><rect x="20.4" y="29.4" width="3.2" height="3.2" transform="rotate(75 22 31)" fill="#2E2018"/><rect x="28.4" y="24.4" width="3.2" height="3.2" transform="rotate(45 30 26)" fill="#2E2018"/><rect x="36.4" y="26.4" width="3.2" height="3.2" transform="rotate(60 38 28)" fill="#2E2018"/><rect x="44.4" y="26.4" width="3.2" height="3.2" transform="rotate(50 46 28)" fill="#2E2018"/><rect x="24.4" y="38.4" width="3.2" height="3.2" transform="rotate(70 26 40)" fill="#2E2018"/><rect x="32.4" y="34.4" width="3.2" height="3.2" transform="rotate(55 34 36)" fill="#2E2018"/><rect x="41.4" y="36.4" width="3.2" height="3.2" transform="rotate(75 43 38)" fill="#2E2018"/><rect x="18.4" y="36.4" width="3.2" height="3.2" transform="rotate(45 20 38)" fill="#2E2018"/><rect x="30.4" y="43.4" width="3.2" height="3.2" transform="rotate(60 32 45)" fill="#2E2018"/><g transform="rotate(-14 45 50)"><ellipse cx="45" cy="50" rx="14" ry="10" fill="#4A3426"/><ellipse cx="45" cy="50" rx="11.6" ry="7.8" fill="#EAD9C0"/><path d="M35.5 48 Q39 44.5 42 48.5 T49 47.5 T55 46 M36.5 53 Q40.5 50 44 53.5 T52 52.5" stroke="#9C7B5E" stroke-width="1.5" fill="none" stroke-linecap="round"/></g></svg></span> <b>Truffle</b></td><td>—</td><td>Its origin: publishers, polite fetcher, confidence</td><td>—</td><td>Provenance per fact; TMDB as <code>api_only</code>; confidence on suggested tags</td><td>—</td></tr><tr><td><span class="ico"><svg viewBox="0 0 64 64" width="18" height="18" aria-hidden="true"><g transform="rotate(20 32 36)"><path d="M32 13 Q30.5 7 35 3.5" stroke="#8A4425" stroke-width="3.2" fill="none" stroke-linecap="round"/><defs><clipPath id="shb"><path d="M32 11 C35 19 47 25 47 40 C47 51 40 57 32 57 C24 57 17 51 17 40 C17 25 29 19 32 11 Z"/></clipPath></defs><g clip-path="url(#shb)"><rect width="64" height="64" fill="#C8784A"/><path d="M33 0 C30 24 44 40 38 64 H64 V0 Z" fill="#8A4425"/></g><ellipse cx="24.5" cy="36" rx="2.6" ry="6" fill="#EDB08A"/><path d="M28 57 L26.5 61.5 M32 57.5 V62.5 M36 57 L37.5 61.5" stroke="#1A1A1A" stroke-width="2" stroke-linecap="round"/></g></svg></span> <b>Shallot</b></td><td>—</td><td>Its origin: revision trigger</td><td>Blog post revisions (writing desk E3)</td><td>Editorial and reference page history</td><td>—</td></tr>
+<tr><th>Total</th><th>8 (4 runtime)</th><th>10 (7 runtime)</th><th>10 (7 runtime)</th><th>11 (8 runtime)</th><th>7 (4 runtime)</th></tr>
+</table></div>
+<p class="meta">DreadLog uses everything, so it's the toolkit's best proving ground. UO uses the least and adopts last. ManyAges donates the most.</p>
+<h3>How packages depend on each other</h3>
+<pre><code>Django + Postgres
+ ├─ Satsuma                      ← the only package others may hard-depend on
+ ├─ Garlic, Romanesco, Shallot           (no package dependencies)
+ ├─ Fig         [extra: romanesco]       pulls Google/Bing data into Romanesco if installed
+ ├─ Mulberry    → Satsuma (image storage)
+ ├─ Pawpaw      → Satsuma (log masking)  [extras: garlic, agents, console]
+ └─ Truffle     → Satsuma                its fetcher calls a check_stop() protocol, so it runs under Pawpaw without importing it
+
+dev-only CLIs:  Radicchio   Pluot (runs a Radicchio lane, checks Gordal's policy)   Gordal
+</code></pre>
+<ol class="plain">
+<li><b>Satsuma is the only hard dependency</b> between runtime packages.</li>
+<li><b>Integrations are optional extras and protocols</b>, never imports.</li>
+<li><b>Products pin compatible versions</b> (<code>datamays-romanesco ~= 0.3</code>); the Console shows what each runs.</li>
+<li><b>Node helpers ship as package files</b> with no npm installs, as UO and ManyAges do today.</li>
+</ol>
+<p><b>In practice:</b> a new product starts with five packages (Satsuma, Garlic, Radicchio, Pluot, Gordal), and DreadLog is the test that this takes under 10 minutes to register. Every other package earns its place by doing a job the product actually has. Nothing forces a host: the only assumptions are Postgres and something that can start a command on a schedule.</p>
+</section>
+
+<section id="d01">
+<h2>D-01 Orchestration: scheduled ticks</h2>
+<div class="note ok"><b>Decided (Nov 29):</b> recurring work runs as <b>scheduled ticks</b> through <b>Pawpaw</b>, extracted from ManyAges' engine. No always-on workers and no self-hosted Prefect server; Prefect becomes one optional trigger through an adapter. The February pilot validates the design rather than choosing between options. ADR due <b>Feb 26</b>.</div>
+<h3>Why it fits</h3>
+<p>Everything recurring in the ecosystem is async batch work: ingest, rollups, link checks, SEO pulls, digests, maintenance. It tolerates minutes of delay. Anything that needs an answer within seconds (UO's live tables, the agent API) is request-driven and already runs in the web process.</p>
+<h3>How a tick works</h3>
+<p><b>The schedule lives in the database, not in the trigger.</b> Something outside the app (Heroku Scheduler, cron, launchd, EventBridge) only says "wake up" on a fixed beat. The tick reads each job's stored state (interval, last start, paused or archived, a feed's <code>next_run_at</code>), runs what's due within a time budget, records each run, and exits. ManyAges already has the pieces: <code>run_jobs</code> without <code>--loop</code>, a launchd fallback (<code>make schedule-install</code>), and advisory locks that make worker and scheduler interchangeable (ADR 0020).</p>
+<pre><code># A job declares how often it should run. That's state, not a cron line.
+@job("rss", interval=60)                 # minutes
+def rss(ctx):
+    for feed in Feed.objects.due(ctx.now):
+        ctx.check_stop()                 # safe point: time budget, pause, archive
+        fetch(feed)                      # cursor and next_run_at are saved as it goes
+
+# manage.py pawpaw tick --budget 8m
+def tick(budget):
+    with advisory_lock("pawpaw:scheduler", wait=False) as got:
+        if not got:
+            return                       # the previous tick is still running
+        deadline = now() + budget
+        for job in registry.due(now()):
+            if now() &gt; deadline:
+                break                    # leave it for the next beat
+            run_one(job, Context(deadline=deadline))   # writes a Run row
+</code></pre>
+<div class="tbl"><table>
+<tr><th>Problem</th><th>Why ticks don't care</th></tr>
+<tr><td>A tick is skipped (Heroku Scheduler is best-effort)</td><td>The next tick sees the job is overdue and runs it.</td></tr>
+<tr><td>Two ticks overlap</td><td>The advisory lock lets only one through.</td></tr>
+<tr><td>A job needs longer than one tick</td><td>Safe-point stops plus cursors spread the work over several ticks. A Scheduler dyno is stopped once it runs past its interval (as I recall Heroku's docs), so the budget is required.</td></tr>
+<tr><td>A job fails</td><td>It's marked failed with a retry time, and a later tick retries it (new: ManyAges has only manual retries).</td></tr>
+<tr><td>The trigger changes</td><td>The same command runs from any scheduler. That's what makes D-02 portable.</td></tr>
+</table></div>
+<h3>Loop vs tick</h3>
+<div class="tbl"><table>
+<tr><th></th><th>Loop (always-on worker)</th><th>Tick (scheduled)</th></tr>
+<tr><td>Cost per product</td><td>~$7/mo</td><td>~$1/mo (one-off dynos billed by the second)</td></tr>
+<tr><td>How soon due work starts</td><td>≤ 60 s</td><td>≤ 10 min (Heroku Scheduler's shortest interval)</td></tr>
+<tr><td>Overhead</td><td>none</td><td>~10–20 s to start a dyno and load Django</td></tr>
+<tr><td>Console "Run now"</td><td>the worker runs it between jobs</td><td>waits for the next tick, or the web process starts a one-off dyno, or small actions run inline</td></tr>
+</table></div>
+<p class="meta">Every interval in ManyAges' 22-job registry is 15 minutes or more, so a 10-minute beat loses nothing.</p>
+<h3>What it costs</h3>
+<div class="tbl"><table>
+<tr><th>Setup</th><th class="r">ManyAges only</th><th class="r">MA + DreadLog + DataMays</th></tr>
+<tr><td>Today: always-on worker</td><td class="r">$7</td><td class="r">$21</td></tr>
+<tr><td><b>Pawpaw on Scheduler ticks</b></td><td class="r"><b>~$1</b></td><td class="r"><b>~$3</b></td></tr>
+<tr><td>Self-hosted Prefect (server + its own Postgres + a worker per product)</td><td class="r">~$19</td><td class="r">~$33</td></tr>
+<tr><td>Same, if the server needs a 1 GB dyno</td><td class="r">~$62</td><td class="r">~$76</td></tr>
+<tr><td>Prefect Cloud free tier + a worker per product</td><td class="r">$7</td><td class="r">$21</td></tr>
+</table></div>
+<p class="meta">Prefect the library is free, but scheduled runs need a server (one always-on dyno, which may not fit a Basic dyno's 512 MB) and its own Postgres ($5, with a retention policy), plus a polling worker per product. That's a fixed ~$12/mo before any product, and it rules out ticks. Prices are Heroku list prices; check Prefect Cloud's free-tier limits before relying on it.</p>
+<h3>Pilot (2 weeks in February)</h3>
+<ul class="check">
+<li>Move ManyAges from loop to tick: scale <code>worker</code> to 0, one Scheduler entry every 10 min, an 8-minute budget</li>
+<li>Watch a week of runs: missed ticks, budget overruns, latency, cost</li>
+<li>Add automatic retries with backoff</li>
+<li>Prove the Prefect adapter: wrap the <code>rss</code> job as a flow, run it under Prefect locally, record it in the run ledger</li>
+<li>Test Prefect without a server (its in-process mode against Postgres, viewing history in a local UI). Unverified and unusual, so treat it as a curiosity.</li>
+<li>Write the ADR and a devlog: "Why my orchestrator has no always-on process"</li>
+</ul>
+</section>
+
+<section id="d02">
+<h2>D-02 Hosting &amp; cost</h2>
+<p><b>Driver: lowest cost and least effort, with nothing tied to Heroku.</b> Stay on Heroku through H1, keep everything portable, and move only when a written trigger fires.</p>
+<h3>Where the money goes</h3>
+<p>Heroku charges a <b>floor per app</b>: a web process (~$7) plus a database ($5–9), whether or not anyone visits. Five products put you at roughly $55–65/mo in floors. Only consolidation cuts that; switching vendors alone doesn't.</p>
+<h3>Options for five products</h3>
+<div class="tbl"><table>
+<tr><th>Option</th><th class="r">~$/mo</th><th>Simpler</th><th>Harder</th></tr>
+<tr><td><b>A. Heroku as planned</b> (per app, scheduled ticks)</td><td class="r"><b>~60</b></td><td>Nothing changes; managed Postgres backups, <code>git push</code> deploys</td><td>Per-app floors; expensive first step up</td></tr>
+<tr><td>B. AWS managed, one stack per product (Fargate + RDS each + load balancer)</td><td class="r">~120+</td><td>One account, cost tags per product, one infrastructure-as-code repo</td><td>RDS ≈ $12+ per database, load balancer ≈ $16–18 fixed</td></tr>
+<tr><td>C. AWS managed, shared (one RDS, a database per product, Fargate, one load balancer)</td><td class="r">~80–90</td><td>As B</td><td>Still above Heroku; you run VPC, IAM and the load balancer</td></tr>
+<tr><td>D. AWS serverless (S3 + CloudFront, Django on Lambda, one small RDS, EventBridge)</td><td class="r">~15–25</td><td>Near-zero idle cost; nearly free scheduling</td><td>UO's server-sent events can't run on Lambda; a NAT gateway (~$32) for ingest; Aurora DSQL lacks triggers and <code>pg_trgm</code></td></tr>
+<tr><td><b>E. One box</b> (Lightsail/EC2, ~4 GB, every app, one Postgres with a database per product, systemd timers, Caddy)</td><td class="r"><b>~25–30</b></td><td>One machine, one bill; per-product databases keep the boundary</td><td>You own patches, Postgres upgrades and backups; one box down means everything down</td></tr>
+<tr><td>E′. Same box, outside AWS (e.g. Hetzner ARM, 4 GB)</td><td class="r">~6–10</td><td>As E</td><td>As E</td></tr>
+</table></div>
+<p class="meta"><b>Dokku</b> (an open-source Heroku clone on your own box) keeps Procfiles, buildpacks, the <code>release:</code> phase, <code>git push</code> deploys and Let's Encrypt, with per-app Postgres and S3 backups. It makes E and E′ a small migration. Prices are from memory; check before deciding.</p>
+<h3>What AWS would and wouldn't simplify</h3>
+<ul>
+<li><b>The toolkit:</b> no difference. Packages are hosting-neutral by design (Satsuma's storage switch, Garlic's <code>/healthz</code>, <code>pawpaw tick</code> from any trigger).</li>
+<li><b>Vendors:</b> somewhat. Heroku, AWS, Cloudflare, Namecheap, Resend and Sentry would shrink by one; SES could replace Resend.</li>
+<li><b>Per-product cost tracking:</b> yes with B or C (cost tags feeding the Console); not on a single box.</li>
+<li><b>Infrastructure as code:</b> yes (CDK or Terraform), strong portfolio material.</li>
+<li><b>Day-to-day ops:</b> no. You trade managed operations for IAM, VPCs and patching.</li>
+</ul>
+<h3>Where a box wins: scaling</h3>
+<p>Heroku is cheap at the floor and expensive at the first step up. UO's own v3.0 plan already writes down a <b>$55 → $100 → $150</b> ladder (the next dyno tiers at about $25 and $50 each, and a larger Postgres at about $50). On a box, doubling memory roughly doubles a much smaller number. The day UO, or a successful DreadLog, outgrows a Basic dyno is when a box clearly wins.</p>
+<h3>Per-workload plan for 2027</h3>
+<div class="tbl"><table>
+<tr><th>Workload</th><th>Today</th><th>2027</th></tr>
+<tr><td>UO</td><td>Basic web, PG Essential-0, maintenance in the release phase</td><td>Same, plus <code>pawpaw tick</code> for dailies, prunes and <code>seo status</code> (Q4 adoption)</td></tr>
+<tr><td>ManyAges</td><td>Web + 24/7 worker + PG Essential-1; web serves <code>/</code> from S3; no CDN</td><td>Worker becomes ticks (−$6); free Cloudflare proxy as the CDN</td></tr>
+<tr><td>DataMays</td><td>Web + PG + Scheduler</td><td>Same; Console probes run as ticks; fix the auto-deploy race</td></tr>
+<tr><td>DreadLog</td><td>—</td><td>Basic web + PG Essential-0 + Scheduler ticks for ingest</td></tr>
+<tr><td>Phrasewood</td><td>not deployed</td><td>Eco dyno, no database (stateless replay)</td></tr>
+<tr><td>Agent rounds</td><td>Claude Code cloud routine (disabled)</td><td>Re-enable with a quota allowance; usage shown in the Console</td></tr>
+</table></div>
+<div class="note warn"><b>Watch ADR 0020:</b> ManyAges' "staging" app does production's job today, and the ADR plans a separate production app and database at launch, roughly doubling it to ~$46/mo. Decide whether one environment is enough.</div>
+<h3>Decision</h3>
+<ul class="check">
+<li><b>Stay on Heroku through H1.</b> Planned hosting is ~$60/mo (~$170 with Claude), inside the ceiling.</li>
+<li><b>Stay portable:</b> Procfiles, settings from the environment, <code>pawpaw tick</code> instead of always-on workers, files in S3. Nothing reads Heroku-specific variables.</li>
+<li><b>Trigger:</b> move to one consolidated box when Heroku hosting passes <b>~$90/mo</b>, or when any product needs more than a Basic dyno or an Essential database, whichever comes first.</li>
+<li><b>Q3 spike:</b> Dokku on a small box (Lightsail to stay in AWS, Hetzner for cheapest). Phrasewood goes first: stateless, low-stakes, no database. Run it a month, then write the ADR.</li>
+<li><b>No long-lived hybrid.</b> Two platforms at once is the most complex outcome; if the spike wins, move everything within a quarter.</li>
+</ul>
+</section>
+
+<section id="d03">
+<h2>D-03 Public repo, private apps <span class="new">new</span></h2>
+<div class="note bad"><b>Finding.</b> <code>dimays/datamays</code> is public ("fork and use as a foundation"). It contains <code>household/</code> (5.8k LOC) and <code>finance/</code> (10.4k LOC): chores, budgets, SimpleFIN connections, paychecks. Its public docs name household members and their financial institutions. No secrets are committed (checked), but the docs are personal.</div>
+<div class="tbl"><table>
+<tr><td colspan="3"><div class="note ok" style="margin:0"><b>Decided (Nov 29):</b> personal apps are <b>not bundled into the data platform</b>. They belong to my personal life, and they appear on the professional site as <i>stories</i> in the "Built for one" blog series (see the <a href="#spec-blog">blog PRD</a>). <b>Still open until Dec 15:</b> how they're split out and deployed (options below).</div></td></tr>
+<tr><th>Option</th><th>Cost</th><th>Notes</th></tr>
+<tr><td><b>A. Private <code>datamays-home</code> repo installed as a private package into the same deploy</b> <span class="tag dm">recommended</span></td><td>$0 extra</td><td>Heroku installs it with a deploy key or token. Move <code>household/</code> and <code>finance/</code> together: finance imports the household shell, and settings, the 403 handler and Sentry prefixes are household-aware. Leave the toolkit-shaped pieces (<code>run_chain</code>, SyncRun, test helpers) public, in Pawpaw and Garlic.</td></tr>
+<tr><td>B. A separate private Heroku app (<code>home.datamays.com</code>)</td><td>+$12/mo</td><td>Cleanest isolation; costs a web dyno and a DB</td></tr>
+<tr><td>C. Make the whole repo private</td><td>$0</td><td>Kills the open-source showcase. Not recommended.</td></tr>
+</table></div>
+<p><b>Then:</b> run Radicchio's privacy scanner over public docs; decide whether to rewrite git history (heavy) or accept that past commits are public. The finance pipeline (sync → transfers → rules → merchant memo → LLM → review queue → budgets → alerts) becomes a <b>Built for one</b> post with no real data. It's one of the best data-engineering stories you have.</p>
+</section>
+
+<section id="ai">
+<h2>AI policies</h2>
+<p>Every product carries a <code>docs/ai-policy.md</code> rendered by Gordal. Every PR declares an <b>involvement level</b>, and Pluot fails a PR whose level isn't allowed for the paths it touches.</p>
+<div class="tbl"><table>
+<tr><th>Level</th><th>Meaning</th></tr>
+<tr><td><b>H</b> Human</td><td>I wrote it. AI may have answered questions.</td></tr>
+<tr><td><b>A</b> Assisted</td><td>AI suggested; I edited every line.</td></tr>
+<tr><td><b>R</b> Reviewed</td><td>AI wrote it; I read and understood every line before merge.</td></tr>
+<tr><td><b>D</b> Delegated</td><td>AI wrote it; I reviewed behavior and tests, not every line.</td></tr>
+</table></div>
+<h3>Ecosystem-wide rules (from what already works)</h3>
+<ul>
+<li><b>Agents are users, not code.</b> Production AI goes through scoped tokens, rate limits and review queues, never DB credentials (MA AGENTS rules 3–4).</li>
+<li><b>Jobs are deterministic.</b> No LLM calls inside scheduled jobs; AI work is a separate, budgeted round (MA rule 3).</li>
+<li><b>AI output lands in review.</b> Agent content always arrives in a <code>review</code> status (MA agentapi); finance's LLM categorizations land in a review queue (DM ADR 0005).</li>
+<li><b>Bounded spend.</b> Every round and every LLM call path has a ceiling (MA round caps; DM gpt-4o-mini about $0.10–0.50/mo).</li>
+</ul>
+<details id="ai-dm"><summary><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span> DataMays &amp; toolkit</summary>
+<ul>
+<li><b>Blog prose: H only.</b> AI may generate pre-interview questions, outline prompts, fact-check lists and copy-edit <i>flags</i>, shown as comments. Mulberry has no "insert AI text" action.</li>
+<li><b>Toolkit packages: R</b> for logic, D for frontend bundles.</li>
+<li><b>Private finance:</b> LLM categorization only as the last step after rules and memo, always into review (ADR 0005). Quarterly report narration is labelled as AI-written.</li>
+<li><b>ADRs and case studies: H or A.</b></li>
+</ul></details>
+<details><summary><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#E2A21B"/><rect x="15" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="43" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="9" y="23" width="46" height="9" rx="2" fill="#E2A21B"/><rect x="9" y="36" width="46" height="5" rx="2" fill="#B07A0C"/><rect x="10" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/><rect x="38" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/></svg></span> Unnecessary Obstacles</summary>
+<ul>
+<li><b>Game code: D allowed</b>, behind the gate, playtests and receipts. Engine determinism and <code>ENGINE_VERSION</code> bumps are R.</li>
+<li><b>Puzzle content:</b> AI-written generators and solvers are R; every daily passes the solver's uniqueness check.</li>
+<li><b>Never:</b> AI-written copy presented as my own family notes or release voice.</li>
+</ul></details>
+<details><summary><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="6" y="12" width="36" height="9" rx="4.5" fill="#2F6FDF"/><rect x="16" y="27.5" width="36" height="9" rx="4.5" fill="#1A1A1A"/><rect x="10" y="43" width="42" height="9" rx="4.5" fill="#9DBBF2"/><rect x="55" y="6" width="3" height="52" rx="1.5" fill="#1F4FA8"/></svg></span> ManyAges</summary>
+<ul>
+<li><b>Synthesis is AI-heavy by design</b>, bounded by evidence: rated publishers, verbatim excerpts ≤ 25 words, <code>fetch_policy</code> obeyed, and nothing published that the gates contest.</li>
+<li><b>Code: D</b>, except the evidence, revisions and publish-gates core (R).</li>
+<li><b>Rounds:</b> a quota allowance, and the round stops early when fewer than 3 tasks are queued.</li>
+</ul></details>
+<details><summary><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><circle cx="31" cy="34" r="24" fill="#C62828"/><circle cx="38" cy="28" r="22" fill="#1A1A1A"/><circle cx="55" cy="9" r="2.3" fill="#C62828"/><circle cx="8" cy="12" r="1.7" fill="#C62828"/></svg></span> DreadLog</summary>
+<ul>
+<li><b>Editorial, reviews, essays, taxonomy definitions, Field Notes: H only.</b> No AI-drafted sentences, and no "smoothing."</li>
+<li><b>Allowed:</b> research logistics (watch queues, reading lists, release calendars); metadata ingest and normalization; fact-check lists; transcribing my own voice notes; <i>candidate</i> tags and themes with an Truffle confidence score, each accepted or rejected by me.</li>
+<li><b>Data stories:</b> analysis code can be R; the written interpretation is H.</li>
+<li><b>Guest contributors</b> sign the same policy. A public "How DreadLog is made" page makes being human-written a selling point.</li>
+</ul></details>
+<details><summary><span class="ico"><svg viewBox="0 0 64 64" width="16" height="16" aria-hidden="true"><rect x="29" y="22" width="6" height="36" fill="#1A1A1A"/><rect x="22" y="53" width="20" height="5" rx="1" fill="#1A1A1A"/><rect x="22" y="22" width="12" height="5" rx="1" fill="#1A1A1A"/><path d="M32 24 A21 21 0 0 1 57 6 A21 21 0 0 1 32 24 Z" fill="#2E8B57"/></svg></span> Phrasewood</summary>
+<ul>
+<li><b>Engine code: R required</b>, with a written <b>explain-back</b> in every PR (what changed, why, one thing learned). Pluot checks the section exists.</li>
+<li><b>Monthly kata:</b> one engine feature a month at level H.</li>
+<li><b>Platform frontend: D.</b></li>
+<li><b>In the product</b> (DECISIONS.md, locked): AI is a muse and a bounded mechanic, never the author.</li>
+</ul></details>
+</section>
+
+<!-- ============================================================ PRODUCTS -->
+<section id="datamays">
+<h2><span class="ico"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="37" r="23" fill="#F2792B"/><circle cx="32" cy="16" r="2.2" fill="#C4521C"/><rect x="31" y="8" width="2.6" height="8" rx="1.3" fill="#1A1A1A"/><path d="M33 12 A13 13 0 0 1 52 6 A13 13 0 0 1 33 12 Z" fill="#3E8E5A"/><path d="M20 30 A14 14 0 0 1 26 22" stroke="#FFB877" stroke-width="3" stroke-linecap="round" fill="none"/></svg></span> DataMays <span class="meta">datamays.com · 2.0 on June 1, 2027</span></h2>
+<div class="cards">
+  <div class="card bar-dm"><span class="big">966</span><p>tests, but no CI and no linter</p></div>
+  <div class="card bar-dm"><span class="big">1</span><p>portfolio project page (UO), plus 1 drafted post</p></div>
+  <div class="card bar-dm"><span class="big">16k</span><p>LOC of private household and finance code in a public repo</p></div>
+  <div class="card bar-dm"><span class="big">0</span><p>RSS feeds, analytics, media storage</p></div>
+</div>
+
+<details id="spec-console"><summary>PRD: the Console <span class="sub">registry + DataOps for every app</span></summary>
+<h4>Seed</h4><p>Port the patterns of ManyAges' opsconsole (dashboard status line, run graph, needs-attention, Jobs/Runs/Work pages, an OpsAction confirm → reason → execute flow, docs renderer). It's already modeled on Prefect Cloud. Scope Creep's console explore pages are design reference only.</p>
+<h4>Requirements</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Pri</th><th>When</th></tr>
+<tr><td>C1</td><td>App registry: repo, domains, Heroku app, DB tier, buckets, toolkit packages and versions (pushed by Satsuma), AI policy level map</td><td>Must</td><td>Q1</td></tr>
+<tr><td>C2</td><td>Health board: polls every app's <code>/healthz</code> (Garlic contract) every 5 min from the Scheduler; history; "is everything OK?" in under 5 s</td><td>Must</td><td>Q1</td></tr>
+<tr><td>C3</td><td><b>Repo drift</b> via the GitHub API: open PRs and their age, unmerged branches over 30 days, last release, local-vs-origin reminder (G9)</td><td>Must</td><td>Q1</td></tr>
+<tr><td>C4</td><td>Costs: monthly line items per app plus shared lines vs the $200 ceiling; <b>quota</b>: agent-round usage per product</td><td>Must</td><td>Dec/Q1</td></tr>
+<tr><td>C5</td><td>Per-app tabs: Analytics (Romanesco rollups), SEO (Fig GSC/Bing), Runs (Pawpaw), Docs (Radicchio index), Releases (Pluot)</td><td>Must</td><td>Q2</td></tr>
+<tr><td>C6</td><td>Cross-repo knowledge search over ADRs, guides and runbooks</td><td>Should</td><td>Q2</td></tr>
+<tr><td>C7</td><td>Register a new app in under 10 minutes (the DreadLog test)</td><td>Must</td><td>Q1</td></tr>
+<tr><td>C8</td><td>Config viewer: env var <i>names</i> and flags per app, never values</td><td>Could</td><td>Q3</td></tr>
+</table></div>
+<h4>Data contract</h4><p>Pull <code>/healthz</code>; products push release metadata and nightly aggregates. The Console never reads a product database.</p>
+<h4>Access</h4><p>Owner only, reusing household's gate pattern: authenticated → group → TOTP verified → 403. Covered by Garlic's private-route walk test.</p>
+</details>
+
+<details id="spec-editor"><summary>PRD: the writing desk (Mulberry) <span class="sub">for me only</span></summary>
+<h4>Today</h4><p><code>core.Post</code> has <code>content</code> (Markdown) rendered to <code>content_html</code> on save. It's authored in the Django admin with publish/unpublish actions. There's no sanitizer; codehilite is on but Pygments isn't installed; future-dated posts go live immediately. <code>Project</code> has six Markdown/HTML field pairs.</p>
+<h4>Requirements</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Pri</th></tr>
+<tr><td>E1</td><td>Distraction-free editor: headings, emphasis, links, lists, quotes, highlighted code, tables, images by drag-drop (needs media storage via Satsuma)</td><td>Must</td></tr>
+<tr><td>E2</td><td>Footnotes as sidenotes, pull quotes, callouts</td><td>Must</td></tr>
+<tr><td>E3</td><td>Autosave drafts and revision history with diff. Shallot can back this.</td><td>Must</td></tr>
+<tr><td>E4</td><td>Pipeline board: Idea → Interview → Drafting → Editing → Scheduled → Published; scheduling respects <code>published_at</code></td><td>Must</td></tr>
+<tr><td>E5</td><td><b>Interview-prep panel</b>: AI proposes 8–12 questions for a post idea; my answers sit in a side pane, never auto-inserted</td><td>Must</td></tr>
+<tr><td>E6</td><td>SEO fields and share-card preview (Fig); series; <code>blog_post_slug</code> becomes a real FK</td><td>Should</td></tr>
+<tr><td>E7</td><td>Embeds: a ManyAges timeline slice, a UO puzzle, a Phrasewood sprig, a chart from JSON</td><td>Could</td></tr>
+</table></div>
+<h4>Migration</h4><p>Convert existing Markdown posts to ProseMirror JSON once; keep Markdown export; reading time from the plain-text renderer; keep <code>markdown</code> as a dependency because migration 0006 imports it.</p>
+</details>
+
+<details id="spec-blog"><summary>PRD: blog &amp; portfolio</summary>
+<ul>
+<li><b>Fix first (Dec):</b> Pygments, the future-date filter, RSS/Atom (UO's <code>guide/blog.py</code> already has a feed), a 404 for unknown tags.</li>
+<li><b>Reading:</b> excellent typography, sidenotes, light and dark, reading time, code that reads well on phones.</li>
+<li><b>Discovery:</b> series (Devlog: DataMays 2.0 · DreadLog build notes · Phrasewood engine notes; <b>Built for one</b>; Essays; Case studies), topic pages, search, related posts.</li>
+<li><b>Built for one</b> <span class="new">new</span>: how I use software in my personal life and how I use AI to build apps just for myself.
+  <ul>
+  <li><b>Possible posts:</b> the household app (chores, upkeep, projects); the personal-finance pipeline; why TOTP and a 403 gate for an audience of two; letting an LLM categorize transactions without trusting it (rules → memo → model → review queue); what "done" means for an app with two users.</li>
+  <li><b>Privacy rules:</b> no real data, screenshots made from demo data only (<code>db.local.sqlite3</code>), no family names, no institutions. Radicchio's privacy scanner runs on each post before publishing.</li>
+  </ul></li>
+<li><b>Portfolio:</b> pages for UO (exists), ManyAges, DreadLog, Phrasewood and the DataMays toolkit. Personal apps appear through the Built for one posts, not as portfolio products. Each has a pitch, an architecture diagram, key ADRs, live metrics (Romanesco) and the AI policy.</li>
+<li><b>Case studies (4):</b>
+  <ol class="plain">
+  <li>Evidence and revisions: how ManyAges makes every fact citable</li>
+  <li>D-01: why I didn't adopt Prefect at home (or why I did)</li>
+  <li>The finance pipeline, without the data</li>
+  <li>Same architecture, invented twice: extracting the toolkit</li>
+  </ol></li>
+<li><b>Devlog series ideas:</b> the 2023 Phrasewood devblog plan (15 engine articles) maps neatly onto the 2027 engine work; "The agent company that built nothing" (Scope Creep).</li>
+</ul>
+</details>
+</section>
+
+<section id="uo">
+<h2><span class="ico"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="32" cy="11" r="6" fill="#E2A21B"/><rect x="15" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="43" y="27" width="6" height="29" fill="#1A1A1A"/><rect x="9" y="23" width="46" height="9" rx="2" fill="#E2A21B"/><rect x="9" y="36" width="46" height="5" rx="2" fill="#B07A0C"/><rect x="10" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/><rect x="38" y="54" width="16" height="4" rx="2" fill="#1A1A1A"/></svg></span> Unnecessary Obstacles <span class="meta">unnecessaryobstacles.com · v2.0.0 → v2.1 (in flight) → v2.x · v3.0 iOS (decision)</span></h2>
+<div class="cards">
+  <div class="card bar-uo"><span class="big">36</span><p>games, ~2,959 tests, 105 ADRs</p></div>
+  <div class="card bar-uo"><span class="big">~$12</span><p>a month: Basic dyno + Essential-0</p></div>
+  <div class="card bar-uo"><span class="big">0</span><p>share attribution, retention metrics, player emails</p></div>
+</div>
+<p><b>2027 stance:</b> grow with acquisition first; donate patterns; adopt the toolkit last (Q4), after amending ADR 0001 and AGENTS rule 5 so that "nothing shared with datamays.com" still holds for the <i>site</i> while packages are allowed.</p>
+<details open><summary>Direction spec</summary>
+<h4>Acquisition (in order)</h4><ol class="plain">
+<li><b>Measure the loop</b> (Dec): add <code>?utm_source=share</code> to <code>brag.js</code>/<code>end.js</code> results (<code>came_from</code> already reads it); filter bot user agents out of <code>visit</code> events.</li>
+<li><b>Crawlable archive</b> (Q1): a page per past daily with a spoiler-safe summary, in the sitemap. Today the archive is API-only.</li>
+<li><b>Search ops</b>: <code>seo status</code> on the daily Scheduler (ADR 0083 notes trends only move at releases), <code>llms.txt</code>, and the AI-assistant referrer class already in <code>search.py</code>.</li>
+<li><b>Cross-promotion</b>: a horror puzzle week in October (DreadLog × UO); ecosystem footers.</li>
+<li><b>v3.0 iOS</b> (go/no-go in Q3): the Capacitor shell, universal links and APNs plan exists. The App Store is the biggest acquisition lever available and costs ~$99/yr.</li>
+</ol>
+<h4>Retention</h4><ul>
+<li>An opt-in daily-puzzle push and a streak-at-risk push (<code>push/</code> covers only table turns today).</li>
+<li>Server-side streaks for signed-in players (guest streaks die with the device; guest-to-account merge already exists).</li>
+<li>A welcome email via Resend, then a light weekly digest (opt-in).</li>
+<li>Cohorts: D1/D7/D30 through Romanesco, which is UO's reason to adopt it.</li>
+</ul>
+<h4>Polish &amp; debt</h4><ul>
+<li><code>pyproject</code> version 0.1.0 vs VERSION 2.0.0 (use one source).</li>
+<li>Duplicate tool folders (<code>on_a_roll</code>/<code>on-a-roll</code>, <code>wall_to_wall</code>/<code>wall-to-wall</code>).</li>
+<li>No linter.</li>
+<li>Docs mention "CI" that doesn't exist, and ADR 0035 vs 0061 citations disagree.</li>
+<li>Oversized: <code>tables/service.py</code> (1,485 lines), <code>contract-rummy/table.js</code> (169 KB), AGENTS.md (47 KB). Split by section when next touched.</li>
+<li>Unbounded <code>analytics.Event</code>; LocMem rate limit per worker.</li>
+<li>Quarterly audit sweep (<code>docs/audits/</code>) continues. <span class="note q" style="display:inline-block;padding:2px 8px;margin:0">Add your known annoyances here.</span></li>
+</ul>
+<h4>Keep UO-only</h4><p>Game engines and referees, the table service and room kit, house and pencil-puzzle kits, the design system's content, trophies, ratings sources, dailies and the week curve, content banks, the release-video brand, and the privacy promise (rule 6).</p>
+</details>
+</section>
+
+<section id="manyages">
+<h2><span class="ico"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect x="6" y="12" width="36" height="9" rx="4.5" fill="#2F6FDF"/><rect x="16" y="27.5" width="36" height="9" rx="4.5" fill="#1A1A1A"/><rect x="10" y="43" width="42" height="9" rx="4.5" fill="#9DBBF2"/><rect x="55" y="6" width="3" height="52" rx="1.5" fill="#1F4FA8"/></svg></span> ManyAges <span class="meta">manyages.com · R&amp;D year + the toolkit's biggest donor</span></h2>
+<div class="cards">
+  <div class="card bar-ma"><span class="big">5,388</span><p>events and 386 branches, <b>100% with geo</b> (place, region, global, cosmic)</p></div>
+  <div class="card bar-ma"><span class="big">22</span><p>jobs, 8 agent task kinds, scoped agent API</p></div>
+  <div class="card bar-ma"><span class="big">0</span><p>analytics, sitemap, robots.txt or crawlable pages</p></div>
+</div>
+<details open><summary>Direction spec: spikes, platform, donation</summary>
+<h4>What the data already supports</h4><p>Every event and branch has <code>geo {scope, lat, lon, r, label}</code>. Cliopatria polity outlines by year (<code>site/outlines.js</code>, CC BY), PALEOMAP textures, a working globe (detail pane only), and paleo pins all exist. <code>ERAS</code> is 9 hard-coded zoom presets, not data. <code>REGIONS</code> is defined three times. The site is one 139 KB IIFE with no view-mode state.</p>
+<div class="tbl"><table>
+<tr><th>Spike</th><th>Question</th><th>Prototype</th><th>When</th></tr>
+<tr><td><b>S0</b> Modularize</td><td>(prerequisite)</td><td>Split <code>template.html</code> into ES modules; one source for regions and eras inside the snapshot (<code>canonical.mjs</code> + <code>publish/content.py</code> change together, per rule 8); a view-mode state in the URL hash</td><td>Q1, 2 wks</td></tr>
+<tr><td><b>S1</b> Layers</td><td>Do toggleable layers beat the branch sprawl?</td><td>Layer switcher by branch kind and region over existing lanes</td><td>Q2</td></tr>
+<tr><td><b>S2</b> Geography</td><td>Should branches snap to place?</td><td>A map view reusing the globe code and outlines by year: "the world in 1200"</td><td>Q2</td></tr>
+<tr><td><b>S3</b> Chronicle</td><td>Does a list view serve readers better?</td><td><b>Build-time static HTML</b> per century, which doubles as the SEO surface (sitemap via Fig)</td><td>Q2</td></tr>
+<tr><td><b>S4</b> Eras</td><td>Do era overlays help orientation?</td><td>Eras as sourced snapshot data (with confidence), drawn as bands; test for Eurocentrism</td><td>Q2</td></tr>
+</table></div>
+<p><b>Decision memo by Jun 30</b>: criteria are orientation ("what else happened in 1200?" in under 30 s), scale to 10× the branches, citation integrity, mobile, build cost. The chosen view ships in Q4. S3 ships regardless, because it's the SEO fix.</p>
+<h4>Platform work</h4><ul>
+<li>Pull local main (12 behind); finish the rename (<code>hta_</code> prefix, <code>humanitributary_audit</code>, <code>HUMANITRIBUTARY_*</code> env fallback already in flight).</li>
+<li>Configure ruff; promote the core ADRs still marked "proposed" (0010, 0014–0026) or reject them.</li>
+<li>Automatic job retries; the worker becomes scheduled ticks; the Cloudflare proxy as the CDN (deferred "to launch" in ADR 0024).</li>
+<li>Romanesco and Fig in Q2 (it has none).</li>
+<li>The D-01 pilot in February.</li>
+</ul>
+<h4>Donations (Q3)</h4><p>Pawpaw (jobs, runs, leases, tokens), Truffle (evidence, fetcher), Shallot (revisions), Garlic (healthz, alerts, link health), and the opsconsole patterns for the Console. ManyAges then re-adopts them as packages, and the deleted code is the measure of success.</p>
+</details>
+</section>
+
+<section id="dreadlog">
+<h2><span class="ico"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><circle cx="31" cy="34" r="24" fill="#C62828"/><circle cx="38" cy="28" r="22" fill="#1A1A1A"/><circle cx="55" cy="9" r="2.3" fill="#C62828"/><circle cx="8" cy="12" r="1.7" fill="#C62828"/></svg></span> DreadLog <span class="meta">new · launch April 1, 2027 · the first product born on the toolkit</span></h2>
+<p><b>Vision:</b> <i>the</i> place horror fans go to learn about directors, subgenres, trends, films and franchises, and to read compelling writing about new and old horror. It's authoritative, beautiful, human-written, and backed by real data work.</p>
+<div class="cards">
+  <div class="card bar-dl"><h3>Reference</h3><p>Films, people, subgenres, franchises, eras: structured, cross-linked, every fact with provenance (Truffle).</p></div>
+  <div class="card bar-dl"><h3>Editorial</h3><p>Reviews, retrospectives, primers, essays. Human-written. Shallot keeps each page's history.</p></div>
+  <div class="card bar-dl"><h3>Field Notes</h3><p>My watch journal: private notes that grow into public writing.</p></div>
+  <div class="card bar-dl"><h3>Your Log</h3><p>Goodreads-style watchlist, diary, ratings, lists. Private by default (1.1).</p></div>
+  <div class="card bar-dl"><h3>Data <span class="new">new</span></h3><p>Subgenre trends, director and era clustering, box office vs budget: data journalism, the data-engineer showcase.</p></div>
+</div>
+
+<details open><summary>PRD: DreadLog 1.0 → 1.2</summary>
+<h4>Built on</h4><p>Satsuma, Radicchio, Pluot and Gordal from day one; Romanesco, Fig and Garlic at launch; Mulberry for editorial; Shallot from Q2; Truffle and Pawpaw from Q3. Until then, ingest runs as thin management commands over services on the Heroku Scheduler (DataMays ADR 0006: "thin commands so an orchestrator can wrap them later") with provenance columns that migrate into Truffle.</p>
+<h4>Sources (from the 2026 plan; confirm licenses in December)</h4>
+<div class="tbl"><table>
+<tr><th>Source</th><th>Role</th><th>Truffle policy</th><th>Watch out</th></tr>
+<tr><td>Wikidata (SPARQL)</td><td><b>ID authority</b>: films, people, franchises, P57/P577/P2047/P136</td><td>allowed, tier 2</td><td>CC0</td></tr>
+<tr><td>TMDB API</td><td>Metadata, posters, "now playing"</td><td>api_only</td><td>Attribution required; check the commercial-use terms</td></tr>
+<tr><td>IMDb TSV datasets</td><td>Ratings, alternate titles</td><td>citation_only?</td><td><b>Non-commercial licence</b>; maybe skip for a public site</td></tr>
+<tr><td>Wikipedia</td><td>Subgenre ontology <i>seeds</i>, financials</td><td>allowed, tier 3, one witness</td><td>CC BY-SA, so no verbatim reuse beyond excerpts</td></tr>
+<tr><td>Kaggle / box-office sets</td><td>Budget vs gross for data stories</td><td>per dataset</td><td>License per dataset</td></tr>
+</table></div>
+<h4>The moat: a hand-curated taxonomy</h4><p>Subgenre and movement nodes with my own definitions; edges <i>descends from</i> / <i>overlaps</i> / <i>regional variant of</i>; key films, an era span and a "start here" path for each. Ingest and AI may only <i>suggest</i> candidate tags with a confidence score, and I accept them one at a time.</p>
+<h4>1.0, April 1</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Pri</th></tr>
+<tr><td>D1</td><td>Film pages: credits, runtime, release history, subgenres, franchise, "if you liked this," my rating and notes, JSON-LD <code>Movie</code>, a sources footer</td><td>Must</td></tr>
+<tr><td>D2</td><td>Person pages (directors first): curated filmography, an essay slot</td><td>Must</td></tr>
+<tr><td>D3</td><td>Subgenre and movement pages from the taxonomy graph</td><td>Must</td></tr>
+<tr><td>D4</td><td>Franchise pages with watch orders</td><td>Should</td></tr>
+<tr><td>D5</td><td>Editorial in Mulberry with series, tags and bylines (contributor-ready)</td><td>Must</td></tr>
+<tr><td>D6</td><td>Field Notes: log a watch (date, format, rating, notes, tags, "write about this?"), public or private per entry</td><td>Must</td></tr>
+<tr><td>D7</td><td>Ingest: Wikidata + TMDB on Scheduler ticks, with provenance per field and a "now playing" sync</td><td>Must</td></tr>
+<tr><td>D8</td><td>Search across films, people, subgenres and articles (pg_trgm, as in ManyAges)</td><td>Must</td></tr>
+<tr><td>D9</td><td>Romanesco, Fig, Garlic; registered in the Console</td><td>Must</td></tr>
+</table></div>
+<h4>1.1, Friday Aug 13</h4><p>Accounts (own DB, own auth; axes and access-walk tests from DataMays). Your Log: watchlist, diary, half-star ratings, private notes, lists, Letterboxd CSV import. Ingest moves to Pawpaw; facts get Truffle confidence.</p>
+<h4>1.2, October</h4><p><b>31 Nights</b> (a short piece every night through Sunday Oct 31). The first <b>data stories</b>: the rise and fall of subgenres by decade; director/era clustering; budget vs gross; "your year in horror" for loggers.</p>
+<h4>The nerd curriculum</h4><p>About 300 watches in 2027, organized as tracks (10–20 films per subgenre). One criticism or film-history book a month. Each finished track becomes a subgenre page and a primer.</p>
+<h4>Launch plan</h4><ul class="check">
+<li>Dec: taxonomy v0 (25 nodes), source licenses, repo scaffolded with the tier-1 toolkit (it's Radicchio's and Pluot's first green-field user)</li>
+<li>Jan: models, Wikidata ingest, film/person/subgenre pages, the Console C7 test</li>
+<li>Feb: TMDB, Mulberry editorial, Field Notes, design pass</li>
+<li>Mar: 6 launch pieces; 200 curated film pages; SEO and health checks</li>
+<li><b>Apr 1: launch</b></li>
+</ul>
+<h4>Success (Dec 31)</h4><p>24 pieces · 300 Field Notes · 1,000 curated film pages · 4 data stories · organic search as the top referrer · 500 loggers (stretch).</p>
+</details>
+</section>
+
+<section id="phrasewood">
+<h2><span class="ico"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><rect x="29" y="22" width="6" height="36" fill="#1A1A1A"/><rect x="22" y="53" width="20" height="5" rx="1" fill="#1A1A1A"/><rect x="22" y="22" width="12" height="5" rx="1" fill="#1A1A1A"/><path d="M32 24 A21 21 0 0 1 57 6 A21 21 0 0 1 32 24 Z" fill="#2E8B57"/></svg></span> Phrasewood <span class="meta">engine 0.0.1 (pre-alpha, playable) · platform pre-alpha · my Python-mastery track</span></h2>
+<div class="cards">
+  <div class="card bar-pw"><span class="big">36 hrs</span><p>Aug 23–24 built Phases 0–2. Nothing since.</p></div>
+  <div class="card bar-pw"><span class="big">176</span><p>engine tests in 0.2 s; ruff clean; ~60 <code>Any</code>s; no mypy</p></div>
+  <div class="card bar-pw"><span class="big">2</span><p>branches pushed but never merged (the server-side-play decision; the whole platform MVP)</p></div>
+</div>
+<div class="note ok"><b>Locked in DECISIONS.md, not re-opened:</b> the vocabulary; buds and features over branching; server-side stateless replay; the <code>.pwood</code> format with schema coercion; seeded, specified randomness; the phrase-line cascade; AI as muse, never author.</div>
+<details open><summary>PRD: Phrasewood in 2027</summary>
+<div class="tbl"><table>
+<tr><th>When</th><th>Deliverable</th><th>Engine</th><th>Python mastery focus (from the code)</th></tr>
+<tr><td>Dec</td><td>Merge both branches. Fix: bud order lost on save (a manifest <code>order:</code> list); <code>as_str</code> turning YAML bools and floats into text (reject them; make authors quote); Unicode digits escaping <code>ExpressionError</code>; <code>LoadError</code> not exported; zipfile left open; unknown keys silently dropped. Refresh the stale docstrings and <code>pwood-format.md</code>. Add AGENTS.md (Gordal) and CI (Pluot).</td><td>0.1</td><td>Reading your own code critically; <code>hypothesis</code> round-trip tests (they would have caught the bud-order bug)</td></tr>
+<tr><td>Q1</td><td><b>phrasewood.com live by Mar 31.</b> Platform hardening:
+  <ul>
+  <li>A signed replay token carrying the tree hash and seed</li>
+  <li>GET URLs, so Back, refresh and share work</li>
+  <li>Bud bodies rendered as sanitized Markdown</li>
+  <li><code>EvaluationError</code> shown as a friendly page</li>
+  <li>Cached tree loads</li>
+  <li>One copy of the example game, shipped in the wheel</li>
+  <li>Satsuma settings (DEBUG off, a real SECRET_KEY, whitenoise, Procfile)</li>
+  <li>The engine from PyPI instead of <code>../phrasewood</code></li>
+  </ul></td><td>0.2 on PyPI</td><td>Packaging (one version source via <code>importlib.metadata</code>), API design and semver, HMAC signing</td></tr>
+<tr><td>Q2</td><td>Typing and randomness: <code>FeatureType[T]</code> generics with <code>Any</code> removed; mypy <code>--strict</code>; <code>Environment</code>/<code>Selector</code> as <code>Protocol</code>s; a specified PCG/xorshift PRNG as a frozen, serializable dataclass; <code>WeightedSelector</code>; unary minus; <code>bloomed()</code>/<code>visits()</code>; <code>View.kind</code> as a <code>StrEnum</code>; <code>slots=True</code></td><td>0.3</td><td>Generics and variance, Protocols vs ABCs, exhaustive <code>match</code> with <code>assert_never</code>, determinism testing</td></tr>
+<tr><td>Q3</td><td>Static analysis: an AST visitor collecting each <code>when</code>'s reads and each <code>do</code>'s writes; unknown names fail at <b>load</b>, not mid-play; a reachability graph (feature dependencies + <code>goto</code> edges) to find dead and unreachable buds; snapshot/restore replacing closure-based <code>_moves</code>; benchmark the O(n²) replay</td><td>0.4</td><td>Visitors, graph algorithms, profiling, an AST-to-source printer (round-trip property tests)</td></tr>
+<tr><td>Q4</td><td><b>Make studio alpha</b> (invite-only): bud list and editor with live syntax checks; features panel; the computed map with unreachable buds highlighted; playtest from any state; one-click <code>.pwood</code> export</td><td>0.5</td><td>Incremental compilation, performance, API boundaries between engine and app</td></tr>
+</table></div>
+<h4>2027 success</h4><p>Two finished stories on phrasewood.com (mine and a loved one's), engine 0.5 under mypy strict, studio alpha, CONTRIBUTING and good-first-issues, and a stretch goal of the first external PR. The public commons (accounts, publishing, Trust &amp; Safety) stays Phase 5 in 2028.</p>
+<h4>Devlog series</h4><p>The 2023 devblog plan's engine arc (15 articles) is a ready outline, rewritten for buds and features. Publish one per engine release.</p>
+<h4>Open</h4><p>Is <code>datamays/prototypes/lantern-grove.html</code> (untracked style directions) a Phrasewood visual direction? If so, move it to the platform repo.</p>
+</details>
+</section>
+
+<section id="scopecreep">
+<h2><span class="sc">●</span> Scope Creep <span class="meta">retire and harvest</span></h2>
+<p>A self-generating "personal software suite" run by an agent org (CEO, Chief of Staff, CTO…). It had 276 commits from Sep 4, and <b>produced zero personal apps</b>: the only registered app is its own console, which was never deployed. Since late September its commits have been automated board-hygiene and "Nth consecutive hold" runs, and it has 24 stale open PRs. <b>All 6 of its cloud routines are disabled</b> (confirmed Nov 29), so there's no ongoing quota cost.</p>
+<div class="two">
+<div><h4>Harvest into Gordal / Radicchio / Pluot</h4><ul>
+<li>The propose-only rule for automated PRs (ADR-026)</li>
+<li><code>escalation-check.sh</code>: approval gating by path</li>
+<li>Guard hooks (writes, gates) and the human-input log</li>
+<li>Doc front-matter standard plus <code>docs-lint.ts</code> ideas</li>
+<li>Templates for ledger, ADR, release and roadmap entries</li>
+<li>The lessons on agent identity and merge safety (ADRs 022, 023, 026, 027)</li>
+</ul></div>
+<div><h4>Then</h4><ul class="check">
+<li>Close the 24 scope-creep PRs and 6 console PRs</li>
+<li>Archive scope-creep, -console, -design, -ext-chatbot and -ext-feedback</li>
+<li>Write "The agent company that built nothing", an honest AI-era case study</li>
+</ul></div>
+</div>
+</section>
+
+<!-- ============================================================ KEEPING IT ALIVE -->
+<section id="versions">
+<h2>Release &amp; version plan</h2>
+<div class="tbl"><table>
+<tr><th>System</th><th>Now</th><th>Dec</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+<tr><td class="dm">DataMays app</td><td>unversioned</td><td>1.9 (hygiene)</td><td>2.0-beta</td><td><b>2.0 · Jun 1</b></td><td>2.1</td><td>2.2</td></tr>
+<tr><td class="dm">Tier 1 (Radicchio, Pluot, Gordal, Satsuma)</td><td>—</td><td>—</td><td>0.1–0.2</td><td>0.2</td><td>0.3</td><td>0.3+</td></tr>
+<tr><td class="dm">Tier 2 (Romanesco, Fig, Garlic, Mulberry)</td><td>—</td><td>—</td><td>Mulberry 0.1</td><td>0.2</td><td>0.2</td><td>0.3</td></tr>
+<tr><td class="dm">Tier 3 (Pawpaw, Truffle, Shallot)</td><td>—</td><td>—</td><td>pilot</td><td>Shallot 0.1</td><td>0.1–0.2</td><td>0.3</td></tr>
+<tr><td class="uo">UO</td><td>v2.0.0</td><td>v2.1</td><td>v2.2</td><td>v2.3</td><td>v3.0 decision</td><td>v2.x + toolkit</td></tr>
+<tr><td class="ma">ManyAges</td><td>content releases</td><td>—</td><td>S0</td><td>view ADR</td><td>packages adopted</td><td>primary view</td></tr>
+<tr><td class="dl">DreadLog</td><td>—</td><td>scaffold</td><td>0.x</td><td><b>1.0 · Apr 1</b></td><td><b>1.1 · Aug 13</b></td><td>1.2 (31 Nights)</td></tr>
+<tr><td class="pw">Phrasewood engine</td><td>0.0.1</td><td>0.1</td><td>0.2 (PyPI)</td><td>0.3</td><td>0.4</td><td>0.5</td></tr>
+</table></div>
+<p class="meta">Packages follow semver. Below 1.0, minor versions may break, and the changelog says so. UO's rebase-merge, one-commit-per-version flow stays.</p>
+</section>
+
+<section id="decisions">
+<h2>Decisions log</h2>
+<div class="tbl"><table>
+<tr><th>Topic</th><th>Resolution</th><th>Status</th></tr>
+<tr><td>Open source vs private platform</td><td>Toolkit and site code public; instance, data and private apps private (see D-03)</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Orchestration (D-01)</td><td>Scheduled ticks through Pawpaw; no always-on workers; Prefect only as an adapter. Pilot validates in Feb</td><td><span class="tag" style="color:var(--ok)">resolved · ADR Feb 26</span></td></tr>
+<tr><td>Package names</td><td>Satsuma, Radicchio, Pluot, Gordal, Garlic, Romanesco, Fig, Mulberry, Pawpaw, Truffle, Shallot</td><td><span class="tag" style="color:var(--ok)">resolved · Nov 29</span></td></tr>
+<tr><td>Brand</td><td>Whole-satsuma mark and favicon; orange is the platform color; every icon uses its subject's true color; flat geometry (<a href="brand/index.html">brand sheet</a>)</td><td><span class="tag" style="color:var(--ok)">resolved · Nov 29</span></td></tr>
+<tr><td>Hosting (D-02)</td><td>Heroku through H1, everything portable; move to one box (Dokku) when hosting passes ~$90/mo or a product outgrows Basic; Q3 spike</td><td><span class="tag" style="color:var(--ok)">resolved (direction)</span></td></tr>
+<tr><td>Personal apps vs the platform</td><td>Household and finance are <b>not</b> part of the data platform; they appear on the blog as the "Built for one" series</td><td><span class="tag" style="color:var(--ok)">resolved · Nov 29</span></td></tr>
+<tr><td>Personal apps: how to split (D-03)</td><td>Recommend a private <code>datamays-home</code> package; separate app or other shapes still on the table</td><td><span class="tag" style="color:var(--q)">open · Dec 15</span></td></tr>
+<tr><td>AI involvement</td><td>Per-product policies with H/A/R/D levels plus four ecosystem rules</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>DreadLog scale vs a solo writer</td><td>Platform and ingest early; editorial slow; contributors later</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>UO and shared code</td><td>Donate first, adopt in Q4, after amending ADR 0001</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>UO cloud CI</td><td>Not imposed: Pluot supports local receipts (ADR 0061) <i>or</i> cloud CI</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>One editor core</td><td>Mulberry: blog first, DreadLog second, maybe the Phrasewood studio</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Scope Creep</td><td>Retire and harvest</td><td><span class="tag" style="color:var(--q)">proposed: confirm</span></td></tr>
+<tr><td>3-project rule</td><td>Replaced by "two in focus per quarter" plus "nothing orphaned"</td><td><span class="tag" style="color:var(--q)">proposed: confirm</span></td></tr>
+<tr><td>Headway</td><td>Separate side project</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Humanitributary</td><td>Became ManyAges (Nov 2026); finish the internal rename</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Phrasewood and UO status</td><td>Corrected from the code (Phase 2 done; UO at v2.0)</td><td><span class="tag" style="color:var(--ok)">corrected</span></td></tr>
+</table></div>
+</section>
+
+<section id="open">
+<h2>Open questions</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>Question</th><th>By</th></tr>
+<tr><td>Q1</td><td>D-03: a private package (A), a separate app (B), or something else? And rewrite git history to remove household details from public docs, or accept it?</td><td>Dec 15</td></tr>
+<tr><td>Q2</td><td>Confirm Scope Creep is retired, and the new focus rule.</td><td>Dec 15</td></tr>
+<tr><td>Q3</td><td>A collective name for the toolkit ("the DataMays toolkit" for now, or e.g. "the Market"), the wordmark typeface, and a PyPI check for all eleven <code>datamays-*</code> names.</td><td>Jan 15</td></tr>
+<tr><td>Q4</td><td>The agent-round quota allowance (suggested ≤15% of weekly usage), and whether to re-enable the ManyAges daily round.</td><td>Dec 31</td></tr>
+<tr><td>Q5</td><td>DreadLog: is the domain registered? TMDB terms, and the IMDb non-commercial licence: use it, or skip it?</td><td>Dec 31</td></tr>
+<tr><td>Q6</td><td>UO v3.0 iOS in 2027: go or no-go?</td><td>Jul 1</td></tr>
+<tr><td>Q7</td><td>Packages' license (MIT like the DataMays README?) and docs-site host.</td><td>Jan 15</td></tr>
+<tr><td>Q8</td><td>Newsletter for the blog and DreadLog, or RSS only?</td><td>Mar 1</td></tr>
+<tr><td>Q9</td><td>Is "Lantern Grove" (untracked prototypes in DataMays) Phrasewood's visual direction?</td><td>Jan 15</td></tr>
+<tr><td>Q10</td><td>DreadLog contributor economics; a public status page for the Console.</td><td>Q3</td></tr>
+<tr><td>Q11</td><td>Your known UO polish items and the Dec baselines.</td><td>Dec 15</td></tr>
+</table></div>
+</section>
+
+<section id="cadence">
+<h2>How to use this doc</h2>
+<div class="cards">
+  <div class="card"><h3>Every session · 1 min</h3><p>Pull the repo's main. Glance at the Console's drift board (once it exists).</p></div>
+  <div class="card"><h3>Weekly · 10 min</h3><p>Pick 1–2 items from the current quarter, only from the two focus branches.</p></div>
+  <div class="card"><h3>Monthly · 45 min</h3><p>Score G1–G9, update costs and quota, close stale branches and PRs (G9), write a devlog.</p></div>
+  <div class="card"><h3>Quarterly · half day</h3><p>Name next quarter's two focus branches, edit the PRDs, add to the decisions log, bump this doc's draft number.</p></div>
+</div>
+<h3>This week (Nov 30 – Dec 6)</h3>
+<ul class="check">
+<li>Answer Q1, Q2 and Q11</li>
+<li>Pull all local mains; commit or stash the DataMays WIP; remove stale worktrees</li>
+<li>Merge the Phrasewood branches; fix bud order on save</li>
+<li>UO: share UTM + bot filter</li>
+<li>Rotate the unused AWS keys; patch Django on DataMays</li>
+<li>Close Scope Creep's PRs</li>
+</ul>
+<p class="meta"><b>Before committing this file:</b> the DataMays repo is public. This doc names repos, costs and plans but no household details. Re-read it with that in mind, and commit it from a branch off a fresh <code>origin/main</code> (the local checkout is 72 commits behind).</p>
+<p class="meta">Changelog: draft 1 (2026-11-29, from the planning interview) · <b>draft 2 (2026-11-29, grounded in reviews of every repo, the 2026 roadmap and the routines list)</b> · draft 2.1 (personal apps kept out of the platform, "Built for one" series added; D-03 deployment shape still due Dec 15) · <b>draft 3</b> (package names locked; satsuma brand and icons; D-01 decided as scheduled ticks; D-02 hosting comparison and migration trigger; Pawpaw portability plan; product contract and dependency matrix).</p>
+</section>
+</main>
+</div>
+</body>
+</html>

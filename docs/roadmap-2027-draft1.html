@@ -1,0 +1,722 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataMays 2027 Roadmap</title>
+<style>
+:root{
+  --bg:#fbfaf7;--panel:#ffffff;--ink:#1d1f22;--muted:#5d636b;--line:#e3e0d8;--soft:#f3f1ec;
+  --accent:#0f766e;--accent-ink:#ffffff;
+  --dm:#0f766e;--uo:#b45309;--ma:#1d4ed8;--dl:#b91c1c;--pw:#15803d;
+  --warn:#92400e;--warn-bg:#fef3c7;--ok:#166534;--ok-bg:#dcfce7;--q:#6d28d9;--q-bg:#ede9fe;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141518;--panel:#1b1d21;--ink:#e8e6e1;--muted:#a2a7ae;--line:#2e3137;--soft:#22252a;
+  --accent:#2dd4bf;--accent-ink:#0b1514;
+  --dm:#2dd4bf;--uo:#f59e0b;--ma:#60a5fa;--dl:#f87171;--pw:#4ade80;
+  --warn:#fcd34d;--warn-bg:#3a2e10;--ok:#86efac;--ok-bg:#12301d;--q:#c4b5fd;--q-bg:#2a2140;
+}}
+:root[data-theme="dark"]{
+  --bg:#141518;--panel:#1b1d21;--ink:#e8e6e1;--muted:#a2a7ae;--line:#2e3137;--soft:#22252a;
+  --accent:#2dd4bf;--accent-ink:#0b1514;
+  --dm:#2dd4bf;--uo:#f59e0b;--ma:#60a5fa;--dl:#f87171;--pw:#4ade80;
+  --warn:#fcd34d;--warn-bg:#3a2e10;--ok:#86efac;--ok-bg:#12301d;--q:#c4b5fd;--q-bg:#2a2140;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--accent)}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:28px 18px;border-right:1px solid var(--line);font-size:14px}
+nav .brand{font-weight:700;font-size:15px;margin-bottom:4px}
+nav .ver{color:var(--muted);font-size:12px;margin-bottom:18px}
+nav ol{list-style:none;padding:0;margin:0}
+nav li{margin:2px 0}
+nav li.sub a{padding-left:22px;font-size:13px}
+nav a{display:block;padding:4px 8px;border-radius:6px;color:var(--ink);text-decoration:none}
+nav a:hover{background:var(--soft)}
+nav .group{margin:16px 0 4px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding-left:8px}
+main{padding:32px 40px 120px;min-width:0}
+header.hero{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:8px}
+h1{font-size:34px;line-height:1.15;margin:0 0 8px;letter-spacing:-.01em}
+h2{font-size:24px;margin:56px 0 12px;padding-top:8px;letter-spacing:-.01em}
+h3{font-size:18px;margin:28px 0 8px}
+h4{font-size:15px;margin:18px 0 6px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+p{margin:8px 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:70ch}
+.meta{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:14px;color:var(--muted)}
+.card .big{font-size:22px;font-weight:700;color:var(--ink)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid currentColor;margin-right:4px;white-space:nowrap}
+.dm{color:var(--dm)}.uo{color:var(--uo)}.ma{color:var(--ma)}.dl{color:var(--dl)}.pw{color:var(--pw)}
+.bar-dm{border-left:4px solid var(--dm)}.bar-uo{border-left:4px solid var(--uo)}.bar-ma{border-left:4px solid var(--ma)}.bar-dl{border-left:4px solid var(--dl)}.bar-pw{border-left:4px solid var(--pw)}
+.note{border-radius:8px;padding:10px 14px;margin:12px 0;font-size:14px}
+.note.warn{background:var(--warn-bg);color:var(--warn)}
+.note.ok{background:var(--ok-bg);color:var(--ok)}
+.note.q{background:var(--q-bg);color:var(--q)}
+.note b{color:inherit}
+.tbl{overflow-x:auto;margin:12px 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--soft);font-weight:600;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums}
+.gantt td{min-width:150px}
+.gantt td:first-child{min-width:120px;font-weight:600}
+.ms{display:inline-block;background:var(--soft);border-radius:4px;padding:0 5px;margin:1px 0;font-size:12.5px}
+.ms.key{background:var(--accent);color:var(--accent-ink);font-weight:600}
+details{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin:10px 0;padding:0 16px}
+details[open]{padding-bottom:12px}
+summary{cursor:pointer;padding:12px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";display:inline-block;width:18px;color:var(--muted);transition:transform .15s}
+details[open]>summary::before{transform:rotate(90deg)}
+summary .sub{font-weight:400;color:var(--muted);font-size:14px;margin-left:6px}
+ul,ol.plain{padding-left:22px;margin:6px 0 12px}
+li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.arch{display:grid;gap:10px;margin:14px 0}
+.arch .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.arch .box{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--panel);font-size:13px}
+.arch .box b{display:block;font-size:14px}
+.arch .label{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.arch .center{border:2px solid var(--accent)}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);padding:1px 5px;border-radius:4px}
+.toolbar{display:flex;gap:8px;margin:14px 0 0;flex-wrap:wrap}
+button{font:inherit;font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{background:var(--soft)}
+.check{list-style:none;padding-left:0}
+.check li::before{content:"☐ ";color:var(--muted)}
+@media (max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  nav{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px}
+  nav ol{columns:2;column-gap:12px}
+  main{padding:20px 16px 80px}
+  .two{grid-template-columns:1fr}
+  h1{font-size:28px}
+}
+@media print{nav,.toolbar{display:none}.wrap{display:block}details{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav aria-label="Contents">
+  <div class="brand">DataMays 2027</div>
+  <div class="ver">Roadmap &amp; vision · v1.0 · drafted 2026-11-29</div>
+  <ol>
+    <li class="group">Vision</li>
+    <li><a href="#north-star">North star</a></li>
+    <li><a href="#principles">Principles</a></li>
+    <li><a href="#goals">2027 goals</a></li>
+    <li><a href="#glance">The year at a glance</a></li>
+    <li><a href="#budgets">Time &amp; money</a></li>
+    <li class="group">Platform</li>
+    <li><a href="#architecture">Architecture</a></li>
+    <li><a href="#toolkit">The Instruments toolkit</a></li>
+    <li><a href="#d01">D-01 Orchestration</a></li>
+    <li><a href="#d02">D-02 Hosting &amp; cost</a></li>
+    <li><a href="#ai">AI policies</a></li>
+    <li class="group">Products</li>
+    <li><a href="#datamays"><span class="dm">●</span> DataMays</a></li>
+    <li><a href="#uo"><span class="uo">●</span> Unnecessary Obstacles</a></li>
+    <li><a href="#manyages"><span class="ma">●</span> ManyAges</a></li>
+    <li><a href="#dreadlog"><span class="dl">●</span> DreadLog</a></li>
+    <li><a href="#phrasewood"><span class="pw">●</span> Phrasewood</a></li>
+    <li class="group">Keeping it alive</li>
+    <li><a href="#versions">Release &amp; version plan</a></li>
+    <li><a href="#decisions">Decisions &amp; tensions log</a></li>
+    <li><a href="#open">Open questions</a></li>
+    <li><a href="#cadence">How to use this doc</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>DataMays 2.0: one platform, five products, one year</h1>
+  <p class="lede">Gather what I've learned building Unnecessary Obstacles, ManyAges and DataMays into one open-source toolkit and one private platform. Keep what makes each product itself. Use the whole thing as the record of becoming a Staff-level data architect in the AI-first era.</p>
+  <p class="meta">Owner: David Mays · Horizon: Dec 2026 – Dec 2027 · Lives at <code>datamays/docs/roadmap-2027.html</code> · Review monthly, re-plan quarterly (<a href="#cadence">how</a>)</p>
+  <div class="toolbar"><button type="button" onclick="document.querySelectorAll('details').forEach(d=>d.open=true)">Expand all specs</button><button type="button" onclick="document.querySelectorAll('details').forEach(d=>d.open=false)">Collapse all</button></div>
+</header>
+
+<!-- ============================================================ VISION -->
+<section id="north-star">
+<h2>North star</h2>
+<p><b>DataMays is my personal data platform.</b> It is a private, running system that operates every product I build, plus a public, open-source set of tools anyone can pick from. The portfolio is the platform itself: its code, its docs, its decision records, and the devlogs that explain them.</p>
+<div class="cards">
+  <div class="card"><h3>For me, first</h3><p>Every tool exists because I use it on my own products every week. Outside adoption is a consequence of building things I actually enjoy using, not a goal in itself.</p></div>
+  <div class="card"><h3>Staff-level proof</h3><p>The evidence is the decisions: ADRs, cost tradeoffs, migrations done safely, observability, data quality. The code is secondary. Hiring managers and peers can read every bit of it.</p></div>
+  <div class="card"><h3>Things people enjoy</h3><p>The products (puzzles, history, horror, stories) are why the platform exists. The platform succeeds when the products get better faster.</p></div>
+</div>
+<h3>The career thesis, in one paragraph</h3>
+<p>I started as an individual developer who liked architecture. In 2027 I'll show that I can run a multi-product data ecosystem like a Staff engineer runs a platform team: shared infrastructure with clear contracts, independent products, cost discipline, and an explicit, written policy for how AI takes part in the work. That policy is human judgement where it matters and AI leverage where it doesn't. Each quarter produces at least one public artifact (a package release, a case study, a devlog series) that a reviewer can read in 10 minutes and come away convinced.</p>
+</section>
+
+<section id="principles">
+<h2>Principles</h2>
+<ol class="plain">
+  <li><b>Share the plumbing, never the product.</b> CI, docs standards, AI rules, analytics, health checks, SEO and orchestration get shared. Data models, design languages, accounts and editorial voice stay inside each product. Each product keeps its own database and its own accounts, as UO's README already promises.</li>
+  <li><b>Donors before recipients.</b> Tools get <i>extracted</i> from products where they've already proven themselves: UO's analytics, ADR habit and release cycles; ManyAges' work queue, ingest and publish gates. Products adopt a shared package only after DataMays has run it for at least a month.</li>
+  <li><b>UO adopts last.</b> It's the success story. Nothing on this roadmap may cost UO a regression.</li>
+  <li><b>Cost is a soft ceiling that learning can't ignore.</b> Target $150–$200/month all-in, including the $100 Claude subscription. Every new process (a dyno, a worker, a server) needs a line in the cost table.</li>
+  <li><b>Every product has a written AI policy.</b> The policy is enforced by the PR template and CI, not by memory. See <a href="#ai">AI policies</a>.</li>
+  <li><b>Docs are a product.</b> Every repo has <code>AGENTS.md</code>, ADRs and runbooks to one standard (Almanac). A decision that isn't written down hasn't been made.</li>
+  <li><b>Time-box the R&amp;D.</b> Exploration (ManyAges views, the orchestration choice) runs as spikes with an end date and a written decision memo, never as open-ended wandering.</li>
+</ol>
+</section>
+
+<section id="goals">
+<h2>2027 goals</h2>
+<p>These are ambitious on purpose. Score them honestly in December 2027: hitting 70% is a great year.</p>
+<div class="tbl"><table>
+<tr><th>#</th><th>Goal</th><th>Measured by</th><th>Owner branch</th></tr>
+<tr><td>G1</td><td><b>DataMays 2.0 is live</b>, with the Console running every product's DataOps from one place</td><td>All 5 products registered in the Console; health, analytics and job runs visible for each</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G2</td><td><b>The Instruments toolkit ships on PyPI</b></td><td>≥5 packages published at ≥0.3; each used by ≥2 of my products; docs site live</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G3</td><td><b>DreadLog launches on April 1, 2027</b> and keeps growing</td><td>Launch on time; 24 editorial pieces, 300 watch-journal entries and 1,000 curated film pages by Dec 31</td><td><span class="tag dl">DreadLog</span></td></tr>
+<tr><td>G4</td><td><b>Phrasewood plays in the browser</b>, and two real stories are finished in it</td><td>Engine ≥0.5 on PyPI; phrasewood.com plays .pwood games; one story by me, one by a loved one; Make studio alpha</td><td><span class="tag pw">Phrasewood</span></td></tr>
+<tr><td>G5</td><td><b>Monthly spend inside the ceiling</b></td><td>The trailing-3-month average is ≤ $200, Claude included, tracked in the Console</td><td><span class="tag dm">DataMays</span></td></tr>
+<tr><td>G6</td><td><b>UO grows</b>, with acquisition first</td><td>New accounts per month +50% vs the Dec 2026 baseline; D7 retention flat or better</td><td><span class="tag uo">UO</span></td></tr>
+<tr><td>G7</td><td><b>ManyAges commits to its primary view</b></td><td>Four spikes done, decision memo written by Jun 30, the chosen view shipped by Q4</td><td><span class="tag ma">ManyAges</span></td></tr>
+<tr><td>G8</td><td><b>A public record of the year</b></td><td>24 posts on the redesigned blog (≥12 devlogs, ≥4 architecture case studies), all written by me</td><td><span class="tag dm">DataMays</span></td></tr>
+</table></div>
+</section>
+
+<section id="glance">
+<h2>The year at a glance</h2>
+<p>Highlighted milestones are fixed dates; the rest can float within their quarter.</p>
+<div class="tbl"><table class="gantt">
+<tr><th>Branch</th><th>Dec 2026 · Ground</th><th>Q1 · Foundations</th><th>Q2 · Launches</th><th>Q3 · Migrations</th><th>Q4 · Adoption</th></tr>
+<tr class="bar-dm"><td class="dm">DataMays platform</td><td><span class="ms">Cost audit</span> <span class="ms">Monorepo skeleton</span> <span class="ms">Pick tool names</span></td><td><span class="ms">Compass, Plumb, Almanac 0.1</span> <span class="ms">Console v0 (registry)</span> <span class="ms key">D-01 decided · Feb 26</span></td><td><span class="ms">Sextant + Beacon 0.2</span> <span class="ms">Barometer 0.1</span> <span class="ms key">DataMays 2.0 launch · Jun 1</span></td><td><span class="ms">Metronome 0.2 on ManyAges</span> <span class="ms">D-02 hosting moves</span></td><td><span class="ms">All tools ≥0.3</span> <span class="ms">Docs site</span> <span class="ms">Year-in-review</span></td></tr>
+<tr class="bar-dm"><td class="dm">DataMays app</td><td><span class="ms">Editor spike (TipTap)</span></td><td><span class="ms">Quill MVP</span> <span class="ms">Blog redesign build</span></td><td><span class="ms">New blog live</span> <span class="ms">Interview-prep panel</span></td><td><span class="ms">Case studies ×2</span></td><td><span class="ms">Case studies ×2</span></td></tr>
+<tr class="bar-uo"><td class="uo">Unnecessary Obstacles</td><td><span class="ms">Baseline metrics</span> <span class="ms">Polish backlog</span></td><td><span class="ms">Donates analytics, ADRs, CI</span> <span class="ms">Acquisition push 1 (SEO)</span></td><td><span class="ms">Share cards</span> <span class="ms">v1.5</span></td><td><span class="ms">Polish sweep</span> <span class="ms">v1.6</span></td><td><span class="ms">Adopts toolkit</span> <span class="ms key">v2.0 · Dec</span></td></tr>
+<tr class="bar-ma"><td class="ma">ManyAges</td><td><span class="ms">Spike plan</span></td><td><span class="ms">Spike S1 Layers</span> <span class="ms">Spike S2 Geography</span> <span class="ms">Pilot for D-01</span></td><td><span class="ms">Spike S3 List</span> <span class="ms">Spike S4 Eras</span> <span class="ms key">View decision · Jun 30</span></td><td><span class="ms">Build the chosen view</span> <span class="ms">Moves to Metronome</span></td><td><span class="ms">Ship primary view</span></td></tr>
+<tr class="bar-dl"><td class="dl">DreadLog</td><td><span class="ms">Data model + taxonomy v0</span> <span class="ms">Ingest prototype</span></td><td><span class="ms">Reference pages</span> <span class="ms">Watch journal (private)</span> <span class="ms">6 launch pieces</span></td><td><span class="ms key">Launch · Apr 1</span> <span class="ms">2 pieces/month</span></td><td><span class="ms key">Personal logging · Fri Aug 13</span></td><td><span class="ms key">31 Nights of October</span> <span class="ms">Contributor plan</span></td></tr>
+<tr class="bar-pw"><td class="pw">Phrasewood</td><td><span class="ms">Phase 2 start (.pwood)</span></td><td><span class="ms">Phase 2 done · engine 0.2</span> <span class="ms">Story #1 drafting</span></td><td><span class="ms">Phase 3 browser play live</span> <span class="ms">Engine 0.3</span></td><td><span class="ms">Phase 4 studio build</span> <span class="ms">Selectors + PRNG</span></td><td><span class="ms key">Studio alpha · 2 stories live</span> <span class="ms">Engine 0.5</span></td></tr>
+</table></div>
+</section>
+
+<section id="budgets">
+<h2>Time &amp; money</h2>
+<div class="two">
+<div>
+<h3>Time: about 10 hrs/week, about 480 hrs/year</h3>
+<div class="tbl"><table>
+<tr><th>Branch</th><th class="r">Share</th><th class="r">Hours</th></tr>
+<tr><td class="dm">DataMays platform + toolkit</td><td class="r">30%</td><td class="r">145</td></tr>
+<tr><td class="dm">DataMays app (editor, blog, writing)</td><td class="r">10%</td><td class="r">50</td></tr>
+<tr><td class="dl">DreadLog (build; watching doesn't count)</td><td class="r">25%</td><td class="r">120</td></tr>
+<tr><td class="pw">Phrasewood</td><td class="r">20%</td><td class="r">95</td></tr>
+<tr><td class="uo">Unnecessary Obstacles</td><td class="r">8%</td><td class="r">40</td></tr>
+<tr><td class="ma">ManyAges</td><td class="r">7%</td><td class="r">30</td></tr>
+</table></div>
+<p class="meta">Plan 2–3 deep-work bursts (holiday week, a summer week, early October). Q1 is the heaviest quarter because of DreadLog's launch, so Phrasewood runs light until April.</p>
+</div>
+<div>
+<h3>Money: $150–$200/month all-in</h3>
+<div class="tbl"><table>
+<tr><th>Line</th><th class="r">Target $/mo</th></tr>
+<tr><td>Claude subscription</td><td class="r">100</td></tr>
+<tr><td>Domains (~6 × ~$15/yr)</td><td class="r">~8</td></tr>
+<tr><td>Web hosting, all products</td><td class="r">≤ 45</td></tr>
+<tr><td>Databases</td><td class="r">≤ 25</td></tr>
+<tr><td>Batch / orchestration compute</td><td class="r">≤ 10</td></tr>
+<tr><td>S3 + CDN + email + APIs</td><td class="r">≤ 12</td></tr>
+<tr><th>Total</th><th class="r">≤ 200</th></tr>
+</table></div>
+<div class="note warn"><b>The squeeze:</b> Claude already takes half the budget, which leaves about <b>$50–$100</b> for every other service and site. At typical Heroku list prices (about $7 per Basic dyno and $5 per Essential Postgres; check them in the cost audit), five apps with a web dyno and a database each come to about $60, before any always-on worker. So the cost plan is mostly about <i>fewer always-on processes</i>: static publishing, scheduled one-off jobs instead of 24/7 workers, and shared batch compute. See <a href="#d02">D-02</a>.</div>
+</div>
+</div>
+</section>
+
+<!-- ============================================================ PLATFORM -->
+<section id="architecture">
+<h2>Architecture</h2>
+<p>There are three layers. <b>Open-source packages</b> live in the <code>datamays</code> monorepo and are published to PyPI. The <b>DataMays app</b>, also in that monorepo, is the private Console, blog and portfolio. <b>Products</b> keep their own repos, databases and accounts, and install the packages like any outside user would.</p>
+<div class="arch">
+  <div class="label">Products: own repos, own data, own accounts</div>
+  <div class="row">
+    <div class="box bar-uo"><b>Unnecessary Obstacles</b>games, dailies, leaderboards</div>
+    <div class="box bar-ma"><b>ManyAges</b>cited timeline, ingest, publish</div>
+    <div class="box bar-dl"><b>DreadLog</b>horror reference, editorial, logging</div>
+    <div class="box bar-pw"><b>Phrasewood</b>engine + platform</div>
+  </div>
+  <div class="label">↓ pip install datamays-*  ·  ↑ health, events, run metadata, docs reported to the Console</div>
+  <div class="row">
+    <div class="box center"><b>DataMays app (private instance, public code)</b>Console: app registry, DataOps per app, costs · Blog + Quill editor · Portfolio · Knowledgebase</div>
+  </div>
+  <div class="label">Instruments toolkit: open source, PyPI, <code>datamays/packages/*</code></div>
+  <div class="row">
+    <div class="box"><b>Bench</b>shared base</div>
+    <div class="box"><b>Compass</b>AI rules</div>
+    <div class="box"><b>Plumb</b>CI gates</div>
+    <div class="box"><b>Almanac</b>docs standard</div>
+    <div class="box"><b>Sextant</b>analytics</div>
+    <div class="box"><b>Beacon</b>SEO</div>
+    <div class="box"><b>Barometer</b>health + quality</div>
+    <div class="box"><b>Metronome</b>orchestration</div>
+    <div class="box"><b>Quill</b>editor</div>
+  </div>
+  <div class="label">Infrastructure (see D-02): Heroku web · Postgres per product · S3 + CDN · shared batch compute · GitHub Actions</div>
+</div>
+<h3>Monorepo shape</h3>
+<pre><code>datamays/
+  packages/            # each its own PyPI distribution: datamays-&lt;name&gt;, import datamays.&lt;name&gt;
+    bench/ compass/ plumb/ almanac/ sextant/ beacon/ barometer/ metronome/ quill/
+  apps/                # the DataMays Django project (console, blog, portfolio, finance, games)
+  docs/                # Almanac-standard: adr/, runbooks/, devlogs/, roadmap-2027.html
+  .github/workflows/   # reusable workflows that Plumb publishes for other repos
+</code></pre>
+<p class="meta">The existing <code>finance</code> and <code>games</code> apps stay in the DataMays app as private or personal modules. They aren't toolkit candidates.</p>
+</section>
+
+<section id="toolkit">
+<h2>The Instruments toolkit</h2>
+<p>The naming theme is <b>instruments of a navigator or field naturalist</b>: things that measure, guide and keep records. Each tool keeps its own name, distribution <code>datamays-&lt;name&gt;</code> and namespace import <code>datamays.&lt;name&gt;</code>. "Harbor" is retired because the name belongs to a work project now. <span class="note q" style="display:inline-block;margin:4px 0;padding:2px 8px">The names are provisional. Rename freely before Jan 15; after that they're locked in an ADR.</span></p>
+<div class="tbl"><table>
+<tr><th>Name</th><th>What it does</th><th>Extracted from</th><th>First version</th><th>Used by</th></tr>
+<tr><td><b>Bench</b></td><td>Shared base: settings conventions, structured logging, Console registry client, version reporting</td><td>DataMays, UO, ManyAges settings</td><td>Q1</td><td>all</td></tr>
+<tr><td><b>Compass</b></td><td>Agentic rules, protocols, AI policies, Claude config, scheduled maintenance rounds</td><td>UO + ManyAges <code>AGENTS.md</code>/<code>CLAUDE.md</code>, Scope Creep ideas</td><td>Q1</td><td>all</td></tr>
+<tr><td><b>Plumb</b></td><td>Reusable CI workflows and quality gates, release checklists, version bumps</td><td>ManyAges <code>check.yml</code>, UO release flow, DataMays ReleaseChecklist</td><td>Q1</td><td>all</td></tr>
+<tr><td><b>Almanac</b></td><td>Docs standard: ADR, runbook and devlog templates, a docs linter, knowledgebase rendering</td><td>UO's 84 ADRs, ManyAges' 47 ADRs, DataMays docs/</td><td>Q1</td><td>all</td></tr>
+<tr><td><b>Sextant</b></td><td>Privacy-friendly product analytics: events, rollups, dashboards</td><td>UO <code>analytics</code> app</td><td>Q2</td><td>all web products</td></tr>
+<tr><td><b>Beacon</b></td><td>SEO: sitemaps, meta and OpenGraph, JSON-LD, IndexNow, Search Console pulls</td><td>UO <code>indexnow</code> release step</td><td>Q2</td><td>UO, DreadLog, DataMays, ManyAges</td></tr>
+<tr><td><b>Barometer</b></td><td>Health endpoints, uptime probes, data-quality assertions, error summaries</td><td>ManyAges publish gates and roundtrip</td><td>Q2</td><td>all</td></tr>
+<tr><td><b>Metronome</b></td><td>Orchestration: job definitions, run history, leases, lineage, ops UI</td><td>ManyAges <code>work</code> queue + <code>run_jobs</code> (shape decided by <a href="#d01">D-01</a>)</td><td>Q3</td><td>ManyAges, DreadLog, UO</td></tr>
+<tr><td><b>Quill</b></td><td>Rich-text editor core (TipTap/ProseMirror) with a Django field, JSON storage and Markdown/HTML export</td><td>new</td><td>Q1</td><td>DataMays blog, DreadLog; maybe Phrasewood studio</td></tr>
+</table></div>
+
+<details id="spec-bench"><summary>Bench <span class="sub">shared base package</span></summary>
+<h4>Problem</h4><p>Each repo re-invents settings layout, logging format and environment handling, so nothing reports to a central place in a consistent way.</p>
+<h4>v0.1 scope</h4><ul>
+<li><code>bench.settings</code>: env-driven helpers (<code>env_bool</code>, <code>env_list</code>, database URL, secure-by-default production flags) matching the posture Phrasewood's platform README already uses.</li>
+<li><code>bench.logging</code>: JSON structured logs with <code>app</code>, <code>release</code> and <code>request_id</code> fields, readable in Heroku's log stream.</li>
+<li><code>bench.registry</code>: tiny client that sends an app's identity, version and package versions to the Console at release time (one HTTPS POST from the Procfile <code>release:</code> phase).</li>
+</ul>
+<h4>Out of scope</h4><p>Shared models, shared auth, anything that touches product data.</p>
+<h4>Done when</h4><p>DataMays and DreadLog boot on Bench settings, and the Console shows their release versions automatically.</p>
+</details>
+
+<details id="spec-compass"><summary>Compass <span class="sub">agentic rules, protocols, AI infra</span></summary>
+<h4>Problem</h4><p>The best AI working habits live in UO's and ManyAges' <code>AGENTS.md</code>, in Claude settings and in one-off scheduled tasks. They drift apart, and every new repo starts from scratch.</p>
+<h4>v0.1 scope</h4><ul>
+<li><b>Rule packs</b>: versioned Markdown fragments (core, django, data-pipeline, editorial, frontend). <code>compass sync</code> assembles them into each repo's <code>AGENTS.md</code>/<code>CLAUDE.md</code> between marker comments, and leaves the repo-specific sections alone.</li>
+<li><b>AI policy files</b>: <code>docs/ai-policy.md</code> generated from a per-product YAML (allowed / reviewed / never). See <a href="#ai">AI policies</a>.</li>
+<li><b>PR template</b> with an AI-involvement declaration that Plumb checks.</li>
+<li><b>Shared Claude config</b>: hooks, permission allowlists and skills, vendored per repo.</li>
+</ul>
+<h4>v0.3 scope</h4><ul><li><b>Rounds</b>: scheduled maintenance sweeps (dependency bumps, docs drift, dead links, ADR status hygiene) that open PRs and never merge them.</li></ul>
+<h4>Open question</h4><p>Scope Creep already explores a control plane for agent-run maintenance. Decide whether Compass absorbs its useful ideas or stays deliberately smaller (see <a href="#open">Open questions</a>).</p>
+<h4>Done when</h4><p>All five repos are synced from one rule source, and a rule change lands in every repo with a single command.</p>
+</details>
+
+<details id="spec-plumb"><summary>Plumb <span class="sub">CI checks and flows</span></summary>
+<h4>Problem</h4><p>ManyAges has <code>check.yml</code>; UO has a strong release discipline (one rebase-merged commit per version); DataMays has a checklist in Markdown. None of it is reusable.</p>
+<h4>v0.1 scope</h4><ul>
+<li>Reusable GitHub Actions workflows (<code>workflow_call</code>): <code>python-check</code> (ruff, pytest, <code>makemigrations --check</code>), <code>docs-check</code> (Almanac lint, link check), <code>policy-check</code> (the PR declares its AI involvement and the policy allows it).</li>
+<li><code>release</code> workflow: VERSION bump, changelog from conventional commits, tag, GitHub release.</li>
+<li>A shared <code>pre-commit</code> config.</li>
+</ul>
+<h4>Cost note</h4><p>Actions minutes are free on public repos. Keep the toolkit public; private product repos use the free minute quota, so keep checks lean.</p>
+<h4>Done when</h4><p>Every repo's CI is under 40 lines of YAML that calls Plumb.</p>
+</details>
+
+<details id="spec-almanac"><summary>Almanac <span class="sub">documentation standards &amp; knowledgebase</span></summary>
+<h4>Problem</h4><p>There are 130+ ADRs across two repos in slightly different formats. Runbooks and devlogs have no standard, and the professional knowledgebase is scattered.</p>
+<h4>v0.1 scope</h4><ul>
+<li>Templates: ADR (status, context, decision, consequences, supersedes), runbook (trigger, steps, rollback, verification), devlog (what, why, what I learned, links), product doc (the "game doc" pattern from UO).</li>
+<li><code>almanac lint</code>: required front-matter, ADR numbering, dead internal links, "superseded by" integrity.</li>
+<li><code>almanac index</code>: builds a JSON index that the Console renders as a cross-repo knowledgebase.</li>
+</ul>
+<h4>v0.3 scope</h4><ul><li>Publish a devlog from the repo to the DataMays blog as a <i>draft</i>. Final edits happen in Quill, by hand.</li></ul>
+<h4>Done when</h4><p>One search box in the Console finds any ADR or runbook in any repo.</p>
+</details>
+
+<details id="spec-sextant"><summary>Sextant <span class="sub">analytics pages</span></summary>
+<h4>Problem</h4><p>UO's analytics are the best in the ecosystem and they're trapped in UO. Acquisition is now UO's top goal, and DreadLog launches needing analytics from day one.</p>
+<h4>v0.2 scope</h4><ul>
+<li>Generalize UO's <code>analytics</code> app as a reusable Django app: a cookieless event endpoint, a bot filter, daily rollup tables, retention cohorts (D1/D7/D30) and acquisition (referrer, landing page, campaign).</li>
+<li>Dashboard templates the product can mount (<code>/staff/analytics</code>).</li>
+<li>A nightly rollup export to the Console: aggregates only, never raw user rows.</li>
+</ul>
+<h4>Metrics every product gets</h4><p>Visitors, new vs returning, top landing pages, referrers, search queries (via Beacon), conversion to account (where accounts exist), D7 retention.</p>
+<h4>Risk</h4><p>This is UO's crown jewel, so extract by copying first. UO switches to the package only in Q4.</p>
+</details>
+
+<details id="spec-beacon"><summary>Beacon <span class="sub">SEO</span></summary>
+<h4>v0.2 scope</h4><ul>
+<li>Sitemaps and robots from registered URL providers; canonical and OpenGraph tags via one template tag.</li>
+<li>JSON-LD helpers: <code>Article</code>, <code>Movie</code>, <code>Person</code>, <code>Game</code>, <code>Event</code>. DreadLog's film pages depend on <code>Movie</code>.</li>
+<li>IndexNow ping at release (lifted from UO's <code>release:</code> phase).</li>
+<li>A Search Console API pull of queries and clicks into Sextant's rollups.</li>
+<li>OpenGraph image generation for share cards (UO's acquisition push).</li>
+</ul>
+</details>
+
+<details id="spec-barometer"><summary>Barometer <span class="sub">health, quality, logs</span></summary>
+<h4>v0.1 scope</h4><ul>
+<li><code>/healthz</code> (process) and <code>/readyz</code> (DB, storage, queue) endpoints.</li>
+<li>A scheduled probe job in the Console that checks every registered domain and records latency and status.</li>
+<li><b>Data-quality assertions</b>: declarative checks (row counts, null rates, freshness, referential rules) that run before publish. This generalizes ManyAges' release gates and <code>make roundtrip</code>.</li>
+<li>Error summaries: use a free-tier error tracker if one fits; otherwise log-drain sampling. Never a paid log service.</li>
+</ul>
+<h4>Done when</h4><p>One Console page answers "is everything OK?" for all five products in under 5 seconds.</p>
+</details>
+
+<details id="spec-metronome"><summary>Metronome <span class="sub">orchestration (shape depends on D-01)</span></summary>
+<h4>Problem</h4><p>ManyAges has a bespoke work queue with leases and a looping worker that handles ingest and governance jobs, and it's great for observability. DreadLog needs the same kind of ingest pipeline soon. UO runs its maintenance in the release phase.</p>
+<h4>Scope under option C (recommended in D-01)</h4><ul>
+<li>Prefect (open-source library) runs scheduling, retries and execution.</li>
+<li>Metronome owns what I actually care about: the run-metadata model (inputs, outputs, row counts, lineage edges), data-quality hooks (Barometer), and a Console UI across all products.</li>
+<li>Agent work queues with leases (from ManyAges <code>work</code>) stay a Metronome concept, because Prefect doesn't model "an agent leases a task."</li>
+</ul>
+<h4>Done when</h4><p>ManyAges ingest and DreadLog ingest both run through Metronome, and one Console page shows every run, its lineage and its quality checks.</p>
+</details>
+
+<details id="spec-quill"><summary>Quill <span class="sub">rich-text editor core</span></summary>
+<p>The product requirements live in the <a href="#spec-editor">DataMays editor spec</a>. Quill is the reusable part: a TipTap/ProseMirror bundle, a Django <code>QuillField</code> storing ProseMirror JSON, server-side renderers (HTML, Markdown, plain text for search), and an image-upload endpoint to S3.</p>
+<p class="meta">Frontend is an area I lean on AI for (see <a href="#ai-dm">the DataMays AI policy</a>). The <i>storage format and the renderers</i> are where I stay hands-on, because that's the data-engineering part.</p>
+</details>
+</section>
+
+<section id="d01">
+<h2>D-01 Orchestration: Prefect, my own engine, or both?</h2>
+<div class="note q"><b>Status: open, and its own planning subject.</b> Decide by <b>Feb 26, 2027</b> after a 2-week pilot on ManyAges. Write it up as an ADR in the DataMays repo and a devlog post. The decision itself is portfolio material.</div>
+<h3>First, the cost question you asked</h3>
+<p>Prefect the <i>library</i> is free and open source, but it isn't zero-infrastructure. Scheduled deployments need a <b>Prefect server</b> (API + UI, backed by SQLite or Postgres) that runs continuously, plus a <b>worker</b> process that picks up runs. Self-hosted on Heroku, that's one or two extra always-on processes, which is a real slice of the roughly $50–$100 non-Claude budget. The ways around it, to verify in the pilot:</p>
+<ul>
+<li><b>Prefect Cloud's free tier</b> hosts the server; you only run workers. Check the current limits before relying on it.</li>
+<li><b>Co-locate</b> the Prefect server and worker on the one shared batch box from D-02, so it serves all products.</li>
+<li><b>In-process serving</b> (<code>flow.serve()</code>) inside an existing worker, which removes the separate worker but still needs a server.</li>
+</ul>
+<h3>The options</h3>
+<div class="tbl"><table>
+<tr><th>Option</th><th>What it means</th><th>For</th><th>Against</th></tr>
+<tr><td><b>A. All-in Prefect</b></td><td>Replace ManyAges' queue and worker with Prefect flows; open-source only a thin layer on top</td><td>Industry-standard skill; less code to maintain</td><td>Loses the bespoke showcase; agent leases don't map cleanly</td></tr>
+<tr><td><b>B. Keep my engine</b></td><td>Extract ManyAges' work/jobs system as Metronome and open-source it</td><td>Zero new infra; it's already mine and already working</td><td>Reinventing a commodity; harder sell to peers; less resume-legible</td></tr>
+<tr><td><b>C. Layered</b> <span class="tag dm">leaning</span></td><td>Prefect executes; Metronome owns metadata, lineage, quality and leases</td><td>Shows I can <i>adopt</i> standard tools and <i>add value</i> above them, which is the Staff-level move</td><td>Two systems to understand; integration seams</td></tr>
+</table></div>
+<h3>Evaluation criteria (score 1–5 in the pilot)</h3>
+<ol class="plain"><li>Monthly cost at today's job volume</li><li>Observability parity with ManyAges today (can I see what I see now?)</li><li>Effort to port one real ingest feed end to end</li><li>Local dev experience (<code>make</code> → running flow in under 2 minutes)</li><li>Portfolio legibility: would a Staff reviewer nod?</li><li>Fit for agent-leased tasks</li></ol>
+<h3>Pilot plan (2 weeks in February)</h3>
+<ul class="check"><li>Port one ManyAges feed fetch → document → candidate pipeline to a Prefect flow</li><li>Run it side-by-side with the existing worker for 7 days</li><li>Measure cost, failure handling and what's visible in each UI</li><li>Write the ADR, then the devlog</li></ul>
+</section>
+
+<section id="d02">
+<h2>D-02 Hosting &amp; cost</h2>
+<p><b>Driver: lowest cost and least effort, not AWS for its own sake.</b> The rule is fewer always-on processes.</p>
+<h3>Recommended target (revise after the December cost audit)</h3>
+<div class="tbl"><table>
+<tr><th>Workload</th><th>Today</th><th>2027 target</th><th>Why</th></tr>
+<tr><td>Web apps</td><td>Heroku web dyno each</td><td>Stay on Heroku: Basic dynos, or Eco where sleeping is acceptable (Phrasewood, DataMays admin)</td><td>Easiest; migration effort isn't worth it for the web tier</td></tr>
+<tr><td>ManyAges public site</td><td>Static build to CDN</td><td>Keep. This is the model to copy.</td><td>Static is nearly free</td></tr>
+<tr><td>DreadLog reading pages</td><td>new</td><td>Heavily cached server-rendered pages; consider a static publish for reference pages, like ManyAges</td><td>Read-heavy traffic</td></tr>
+<tr><td>Background jobs</td><td>ManyAges <code>worker</code> runs 24/7</td><td>Scheduled one-off jobs (Heroku Scheduler), <i>or</i> one shared small batch box running Prefect + workers for every product</td><td>An always-on worker for periodic work is the biggest waste</td></tr>
+<tr><td>Databases</td><td>Postgres per app</td><td>Keep one per product (independence); smallest tier; archive cold data to S3</td><td>Sharing a DB breaks the product boundary</td></tr>
+<tr><td>Files and releases</td><td>S3</td><td>S3 + CDN for media, releases and backups</td><td>Already there</td></tr>
+</table></div>
+<h3>Decision steps</h3>
+<ul class="check"><li><b>Dec:</b> pull 3 months of invoices into a Console cost table (manual entry is fine)</li><li><b>Jan:</b> right-size: kill idle dynos, move periodic work to the scheduler</li><li><b>Feb:</b> D-01 pilot measures batch cost</li><li><b>Jul:</b> if non-Claude spend is still over $100, price one shared batch box (a small VPS or a small AWS instance) and move all batch work there</li></ul>
+</section>
+
+<section id="ai">
+<h2>AI policies</h2>
+<p>Every product carries a <code>docs/ai-policy.md</code> generated by Compass from the definitions below. Every PR declares one of four <b>involvement levels</b>, and Plumb fails the PR if the level isn't allowed for the files it touches.</p>
+<div class="tbl"><table>
+<tr><th>Level</th><th>Meaning</th></tr>
+<tr><td><b>H</b> Human</td><td>I wrote it. AI may have answered questions.</td></tr>
+<tr><td><b>A</b> Assisted</td><td>AI suggested; I edited every line.</td></tr>
+<tr><td><b>R</b> Reviewed</td><td>AI wrote it; I read and understood every line before merge.</td></tr>
+<tr><td><b>D</b> Delegated</td><td>AI wrote it; I reviewed the behavior and tests, not every line.</td></tr>
+</table></div>
+
+<details id="ai-dm"><summary><span class="dm">●</span> DataMays &amp; toolkit</summary>
+<ul>
+<li><b>Blog prose: H only.</b> AI may generate <i>pre-interview questions</i>, outline prompts, fact-check lists and copy-edit <i>flags</i> (shown as comments, never applied automatically). Quill has no "insert AI text" action, by design.</li>
+<li><b>Toolkit package code: R.</b> Public code that carries my name gets read line by line.</li>
+<li><b>Frontend (Console UI, blog templates, editor bundle): D allowed.</b> Behavior tests and a visual check are required.</li>
+<li><b>ADRs and case studies: H or A.</b> The reasoning has to be mine.</li>
+<li><b>Disclosure:</b> the site footer links to the policy.</li>
+</ul></details>
+
+<details><summary><span class="uo">●</span> Unnecessary Obstacles</summary>
+<ul>
+<li><b>Game code and features: D allowed</b>, matching the established Claude dev cycles. Playtests and tests are required before release.</li>
+<li><b>Puzzle content: generators and solvers may be AI-written (R).</b> Every daily puzzle must pass the solver's uniqueness and validity check.</li>
+<li><b>Never:</b> AI-generated copy presented as personal notes from me.</li>
+</ul></details>
+
+<details><summary><span class="ma">●</span> ManyAges</summary>
+<ul>
+<li><b>Content synthesis is AI-heavy by design</b>, bounded by the evidence model: every claim cites a rated publisher, and every canonical change goes through <code>revising()</code> and leaves a Revision.</li>
+<li><b>AI may draft summaries and candidates; publish gates decide.</b> Low-confidence claims are never published without review.</li>
+<li><b>Code: D allowed</b>, except the evidence and revision core (R).</li>
+</ul></details>
+
+<details><summary><span class="dl">●</span> DreadLog</summary>
+<ul>
+<li><b>Editorial prose, reviews, essays and taxonomy definitions: H only.</b> No AI-drafted sentences, ever, and that includes "smoothing."</li>
+<li><b>Allowed:</b> research logistics (what to watch next, reading lists, release calendars), metadata ingest and normalization, fact-check lists ("verify: release year, director, runtime"), transcription of my own voice notes, and suggested <i>candidate</i> tags that I accept or reject one by one.</li>
+<li><b>Guest contributors</b> (from 2028, or late 2027) sign the same policy.</li>
+<li><b>Code: D allowed</b> for the platform; R for the taxonomy and ingest data model.</li>
+<li><b>Disclosure:</b> a public "How DreadLog is made" page. Being human-written is a selling point.</li>
+</ul></details>
+
+<details><summary><span class="pw">●</span> Phrasewood</summary>
+<ul>
+<li><b>Engine code: R required.</b> AI may write it, but every PR includes an <b>explain-back</b> I write myself: what changed, why, and one thing I learned. No merge without it, and Plumb checks the section exists.</li>
+<li><b>Monthly kata:</b> one engine feature a month built at level H, as deliberate Python practice.</li>
+<li><b>Platform frontend: D allowed.</b></li>
+<li><b>In the product</b> (from DECISIONS.md, locked): AI is "a muse and a bounded mechanic, never the author." The Coauthor is opt-in and paid; the phrase line maps typed input to actions the author already wrote and never generates story text.</li>
+</ul></details>
+</section>
+
+<!-- ============================================================ PRODUCTS -->
+<section id="datamays">
+<h2><span class="dm">●</span> DataMays <span class="meta">datamays.com · 1.x maintenance → 2.0</span></h2>
+<p><b>Role:</b> the home base. A private Console that runs everything, a public portfolio that explains it, and a blog that records it. <b>Launch 2.0: June 1, 2027.</b></p>
+
+<details id="spec-console"><summary>PRD: the Console <span class="sub">registry + DataOps for every app</span></summary>
+<h4>Problem</h4><p>Five products, a dozen dashboards, no single place to see health, jobs, analytics, costs and docs. The Django admin is the only "ops UI" today.</p>
+<h4>User</h4><p>Me only, behind login and 2FA. Public visitors see a read-only <i>status</i> page at most.</p>
+<h4>Requirements</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th><th>Version</th></tr>
+<tr><td>C1</td><td>App registry: name, repo, domains, hosting app, database, buckets, the toolkit packages in use and their versions (auto-reported by Bench)</td><td>Must</td><td>v0 · Q1</td></tr>
+<tr><td>C2</td><td>A per-app page with tabs: Health (Barometer) · Analytics (Sextant) · SEO (Beacon) · Runs (Metronome) · Docs (Almanac) · Releases</td><td>Must</td><td>v1 · Q2</td></tr>
+<tr><td>C3</td><td>Cost table: monthly line items per app plus shared lines; trailing-3-month vs the $200 ceiling</td><td>Must</td><td>v0 · Dec</td></tr>
+<tr><td>C4</td><td>Cross-app "Is everything OK?" board</td><td>Must</td><td>v1 · Q2</td></tr>
+<tr><td>C5</td><td>Knowledgebase search across all repos' docs</td><td>Should</td><td>v1 · Q2</td></tr>
+<tr><td>C6</td><td>Settings and config viewer: env var <i>names</i> and flags per app, never values</td><td>Should</td><td>v2 · Q3</td></tr>
+<tr><td>C7</td><td>Register a new app in under 10 minutes (the DreadLog test)</td><td>Must</td><td>v0 · Q1</td></tr>
+</table></div>
+<h4>Data contract</h4><p>Products push <i>aggregates and metadata</i> (versions, health, rollups, run summaries) to the Console. The Console never reads a product's database directly. This is what keeps products independent.</p>
+<h4>Success</h4><p>I open the Console instead of five Heroku dashboards. Measure it by asking at month-end: "Did I log into Heroku for anything but billing?"</p>
+</details>
+
+<details id="spec-editor"><summary>PRD: the writing desk (Quill editor) <span class="sub">for me only</span></summary>
+<h4>Problem</h4><p>Markdown is too limited, and the Django admin is janky for long-form writing, planning and releasing. Writing should feel like a place I want to be.</p>
+<h4>Requirements</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+<tr><td>E1</td><td>A distraction-free editor: headings, emphasis, links, lists, quotes, code blocks with highlighting, images (drag-drop to S3), tables</td><td>Must</td></tr>
+<tr><td>E2</td><td>Footnotes rendered as sidenotes; pull quotes; callouts</td><td>Must</td></tr>
+<tr><td>E3</td><td>Drafts with autosave and revision history (diff two revisions)</td><td>Must</td></tr>
+<tr><td>E4</td><td>A pipeline board: Idea → Interview → Drafting → Editing → Scheduled → Published</td><td>Must</td></tr>
+<tr><td>E5</td><td><b>Interview-prep panel</b>: give it a post idea and AI proposes 8–12 pre-interview questions; I answer in my own words; the answers become raw material in a side pane, never auto-inserted</td><td>Must</td></tr>
+<tr><td>E6</td><td>Scheduled publish, series assignment, SEO fields (via Beacon), share-card preview</td><td>Should</td></tr>
+<tr><td>E7</td><td>Embeds: a ManyAges timeline slice, a UO puzzle, a Phrasewood sprig, a chart from JSON</td><td>Could</td></tr>
+<tr><td>E8</td><td>Provenance: each block records human vs pasted origin (supports the AI policy)</td><td>Could</td></tr>
+</table></div>
+<h4>Technical notes</h4><p>TipTap (ProseMirror) in the frontend; ProseMirror JSON as the source of truth; Markdown export so nothing is ever trapped. December spike: prove a round trip (JSON → HTML → Markdown) and image uploads.</p>
+<h4>Success</h4><p>I draft a whole post in Quill without opening another editor, and I publish 24 posts in 2027.</p>
+</details>
+
+<details id="spec-blog"><summary>PRD: the blog &amp; portfolio <span class="sub">best-in-class reading</span></summary>
+<h4>Goals</h4><p>Readers discover and enjoy the writing; reviewers understand my career story in one visit.</p>
+<h4>Requirements</h4><ul>
+<li><b>Reading:</b> excellent typography, comfortable line length, sidenotes, light/dark, reading time, a progress indicator, code blocks that read well on phones.</li>
+<li><b>Discovery:</b> series (Devlog: DataMays 2.0, DreadLog build notes, Phrasewood engine notes; Essays; Case studies), topic pages, related posts, full-text search, RSS. Newsletter is an open question.</li>
+<li><b>Portfolio:</b> one page per product with a one-paragraph pitch, architecture diagram, key ADRs, metrics (from Sextant) and its AI policy. A "Platform" page explains the Instruments.</li>
+<li><b>Case studies</b> (4 in 2027): the ManyAges evidence model, the D-01 orchestration decision, the cost-down story (D-02), and DreadLog's taxonomy design.</li>
+<li><b>Résumé page</b> generated from structured data, always current.</li>
+</ul>
+<h4>Success</h4><p>Average engaged time on long posts is over 3 minutes; at least one post a quarter gets shared outside my own channels.</p>
+</details>
+</section>
+
+<section id="uo">
+<h2><span class="uo">●</span> Unnecessary Obstacles <span class="meta">unnecessaryobstacles.com · v1.4.0 → v2.0</span></h2>
+<p><b>2027 stance:</b> refine, polish, grow. UO <b>donates</b> patterns to the toolkit in Q1–Q2 and <b>adopts</b> the packages only in Q4. <b>Acquisition is the top metric, retention second.</b></p>
+<details><summary>Direction spec <span class="sub">lighter by design</span></summary>
+<h4>Acquisition levers (in order)</h4><ol class="plain">
+<li><b>Search:</b> a rich, indexable page per game and per daily (rules, strategy, history), with JSON-LD via Beacon. The existing game docs are perfect source material for "how to play" pages.</li>
+<li><b>Share cards:</b> spoiler-free result images and text for dailies (the proven daily-puzzle loop).</li>
+<li><b>Directories and communities:</b> puzzle aggregators and subreddits, one deliberate post per new game.</li>
+<li><b>Cross-promotion:</b> DreadLog and ManyAges footers point to UO; seasonal crossovers (a horror-themed puzzle week in October).</li>
+</ol>
+<h4>Retention levers</h4><p>Streaks and gentle reminders, the dailies archive, leaderboards. Measure D7 by cohort.</p>
+<h4>Polish backlog process</h4><p>A quarterly "audit sweep" (UO already keeps <code>docs/audits</code>): each game gets a 15-minute playthrough, and issues are filed and batched into point releases. <span class="note q" style="display:inline-block;padding:2px 8px;margin:0">Add your known annoyances here.</span></p>
+<h4>Releases</h4><p>v1.5 (share cards + SEO pages, Q2) · v1.6 (polish sweep, Q3) · <b>v2.0 (toolkit adoption + ecosystem integration, Dec)</b>. The rebase-merge, one-commit-per-version flow stays.</p>
+<h4>Metrics</h4><p>Baseline in December: new accounts per month, unique daily players, D7 retention. Goal G6: new accounts +50% by Dec 2027.</p>
+</details>
+</section>
+
+<section id="manyages">
+<h2><span class="ma">●</span> ManyAges <span class="meta">manyages.com · R&amp;D year</span></h2>
+<p><b>2027 stance:</b> explore with discipline. About 380 branches and 5,400 cited events already exist. The four questions are <b>view modes over one data model</b>, not competing rewrites. ManyAges is also the <b>D-01 pilot</b> and Metronome's first user.</p>
+<details><summary>Direction spec: four spikes and a decision</summary>
+<div class="tbl"><table>
+<tr><th>Spike</th><th>Question</th><th>Prototype</th><th>Time box</th></tr>
+<tr><td>S1 Layers</td><td>Do toggleable layers (polities, faiths, trade, ideas) beat the sprawl of branches?</td><td>A layer switcher over the existing timeline: same data, filtered lanes</td><td>2 weeks · Q1</td></tr>
+<tr><td>S2 Geography</td><td>Should branches snap to regions (geographically bound lanes)?</td><td>Lanes grouped by region using <code>locations</code>; measure how many branches resist the snap</td><td>2 weeks · Q1</td></tr>
+<tr><td>S3 List / chronicle</td><td>Does a list-based "what happened then" view serve readers better than the canvas?</td><td>A server-rendered chronicle per century, which is also great for SEO</td><td>2 weeks · Q2</td></tr>
+<tr><td>S4 Eras</td><td>Do era and period overlays help orientation?</td><td>Shaded bands with sourced era definitions; test for Eurocentrism risk</td><td>2 weeks · Q2</td></tr>
+</table></div>
+<h4>Decision criteria</h4><p>Orientation (can a new user answer "what else was happening in 1200?" in under 30 seconds?), scalability to 10× the branches, citation integrity, mobile usability, build cost.</p>
+<h4>Output</h4><p>A decision memo (ADR) by <b>June 30</b>. Likely outcome: one primary view plus one or two secondary modes. The chosen view ships in Q4.</p>
+<h4>Platform work</h4><p>Pilot D-01 in February; move ingest and governance jobs to Metronome in Q3; replace the 24/7 worker with scheduled runs (D-02).</p>
+<h4>Who it's for and what success means</h4><p>Curious history fans and students first, me second. Success: return visits and time-in-timeline, measured by Sextant starting Q2.</p>
+</details>
+</section>
+
+<section id="dreadlog">
+<h2><span class="dl">●</span> DreadLog <span class="meta">new · launch April 1, 2027</span></h2>
+<p><b>Vision:</b> <i>the</i> place horror fans go to learn about their favorite directors, subgenres, trends, films and franchises, and to read compelling writing about new and old horror. It's authoritative, a pleasure to use, and written by a human who became a real horror nerd in public.</p>
+<div class="cards">
+  <div class="card bar-dl"><h3>Reference</h3><p>Films, people, subgenres, franchises, eras, trends: structured, cross-linked, sourced.</p></div>
+  <div class="card bar-dl"><h3>Editorial</h3><p>Reviews of new releases, retrospectives, primers ("Where to start with giallo"), essays. All human-written.</p></div>
+  <div class="card bar-dl"><h3>Field Notes</h3><p>My watch journal: private notes that grow into public writing. The research process is the content engine.</p></div>
+  <div class="card bar-dl"><h3>Your Log</h3><p>Goodreads-style personal logging: watchlist, diary, ratings, private notes, lists. No community features in 2027.</p></div>
+</div>
+
+<details open><summary>PRD: DreadLog 1.0 and 1.1</summary>
+<h4>Personas</h4><ul>
+<li><b>The newcomer</b> who just loved <i>Hereditary</i>: "what should I watch next, and why is this called folk horror?"</li>
+<li><b>The genre fan</b>: deep lists, director filmographies, subgenre history, a reason to log here.</li>
+<li><b>The nerd</b>: wants authority, meaning sources, release history, alternate cuts, regional cinema (J-horror, Italian, Spanish, Korean, Mexican and more).</li>
+</ul>
+<h4>The core asset: a curated taxonomy</h4><p>The subgenre and movement graph is DreadLog's moat and it's <b>hand-curated</b>: nodes (slasher, giallo, folk horror, body horror, found footage, cosmic, J-horror, extreme, elevated, and so on), edges ("descends from," "overlaps," "regional variant of"), each node with my own definition, key films, an era span and a "start here" path. Ingest may <i>suggest</i> candidate tags; I accept them one at a time.</p>
+
+<h4>Requirements: 1.0 (Apr 1)</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+<tr><td>D1</td><td>Film pages: credits, runtime, release history, subgenre tags, franchise links, "if you liked this," my rating and notes where I have them, JSON-LD <code>Movie</code></td><td>Must</td></tr>
+<tr><td>D2</td><td>Person pages (directors first): filmography with my curation, an essay slot</td><td>Must</td></tr>
+<tr><td>D3</td><td>Subgenre and movement pages from the taxonomy graph, with a "start here" path</td><td>Must</td></tr>
+<tr><td>D4</td><td>Franchise pages: timeline, watch-order options (release, chronological, "the good ones")</td><td>Should</td></tr>
+<tr><td>D5</td><td>Editorial: Quill-authored articles, series, tags, bylines (ready for contributors later)</td><td>Must</td></tr>
+<tr><td>D6</td><td>Field Notes for me: log a watch (date, format, rating, notes, tags, "write about this?" flag), public or private per entry</td><td>Must</td></tr>
+<tr><td>D7</td><td>Ingest: metadata from open and licensed sources (Wikidata first; TMDB if its terms fit), with provenance per field, reusing ManyAges' ingest and evidence patterns</td><td>Must</td></tr>
+<tr><td>D8</td><td>Search across films, people, subgenres and articles</td><td>Must</td></tr>
+<tr><td>D9</td><td>Sextant + Beacon + Barometer from day one; registered in the Console</td><td>Must</td></tr>
+</table></div>
+<h4>Requirements: 1.1 (Friday, Aug 13, 2027)</h4>
+<div class="tbl"><table>
+<tr><th>ID</th><th>Requirement</th><th>Priority</th></tr>
+<tr><td>D10</td><td>Accounts (own DB, own auth, as with UO)</td><td>Must</td></tr>
+<tr><td>D11</td><td>Your Log: watchlist, diary entries, 5-star ratings with half-stars, private notes, custom lists; private by default, shareable per list</td><td>Must</td></tr>
+<tr><td>D12</td><td>Import from a Letterboxd CSV export</td><td>Should</td></tr>
+<tr><td>D13</td><td>Personal stats ("your year in horror", top subgenres)</td><td>Could</td></tr>
+</table></div>
+<h4>Out of scope in 2027</h4><p>Comments, follows, public reviews by users, a social feed. Revisit in 2028 with the contributor plan.</p>
+
+<h4>The nerd curriculum (my side of the project)</h4><ul>
+<li>A canon spine: about 300 watches in 2027, organized as <b>tracks</b> (one per subgenre or movement, 10–20 films each), logged in Field Notes.</li>
+<li>Reading: one horror-criticism or film-history book a month, with notes logged.</li>
+<li>Each completed track becomes a subgenre page and a primer article. That's how the reference grows.</li>
+</ul>
+<h4>Launch plan</h4><ul class="check">
+<li>Dec: data model, taxonomy v0 (≈25 nodes), ingest prototype (Wikidata)</li>
+<li>Jan: film, person and subgenre pages; Console registration (the C7 test)</li>
+<li>Feb: Quill-backed editorial; Field Notes; design pass (frontend at D level)</li>
+<li>Mar: 6 launch pieces written (2 new-release reviews, 2 primers, 1 essay, 1 "why DreadLog"); 200 curated film pages; SEO checks</li>
+<li><b>Apr 1: launch</b></li>
+<li>Oct: <b>31 Nights</b>, one short piece a day through Halloween (Sunday, Oct 31), the editorial event of the year</li>
+</ul>
+<h4>Contributors (late 2027 → 2028)</h4><p>Write the contributor guide and AI policy by Q4: style guide, pay model for freelance critics (an open question), byline and editing flow in Quill.</p>
+<h4>Success (Dec 31, 2027)</h4><p>24 editorial pieces · 300 Field Notes · 1,000 curated film pages · organic search is the top referrer · 500 registered loggers by year end (stretch).</p>
+</details>
+</section>
+
+<section id="phrasewood">
+<h2><span class="pw">●</span> Phrasewood <span class="meta">phrasewood.com · engine pre-alpha, playable · my Python mastery track</span></h2>
+<p><b>Vision:</b> make people <i>want</i> to write stories and interactive games for themselves, for loved ones and for fans. It's an open-source Python engine (<code>pip install phrasewood</code>) built on buds and features, a storylet / quality-based narrative model, plus a web platform for writing, sharing and playing. <b>Further along than you said:</b> Phase 0–1 are done, and you can play "The Lamplighter's Debt" today.</p>
+<div class="note ok"><b>Already locked in DECISIONS.md and not re-opened here:</b> the vocabulary (bud, feature, entity, tree, grove, sprig); the systemic model over branching; server-side stateless play by replaying choices; the <code>.pwood</code> format (YAML + Markdown buds, coerced to schema types); seeded, specified randomness; the phrase-line cascade; AI as "muse, never author."</div>
+
+<details open><summary>PRD: Phrasewood in 2027 <span class="sub">Phases 2 → 4</span></summary>
+<div class="tbl"><table>
+<tr><th>Phase</th><th>Deliverable</th><th>When</th><th>Engine</th><th>Python mastery focus</th></tr>
+<tr><td>2 · Format</td><td><code>.pwood</code> folder ↔ model round trip; the reference game authored as files; example shipped in the wheel</td><td>Dec → Mar</td><td>0.2</td><td>Data modeling with dataclasses and typing, schema coercion, <code>importlib.resources</code>, property-based tests (Hypothesis) for the round trip</td></tr>
+<tr><td>3 · Browser play</td><td>phrasewood.com live: stateless replay play of bundled games, no login; Bench, Sextant and Barometer wired in; engine on PyPI</td><td>Apr → Jun</td><td>0.3</td><td>Packaging and publishing, API design and semver, profiling the replay path</td></tr>
+<tr><td>3.5 · Depth</td><td>Seeded, specified PRNG; weighted-random and salience selectors; per-tree policy; unary minus; <code>bloomed()</code>/<code>visits()</code></td><td>Jul → Aug</td><td>0.4</td><td>Protocols and ABCs (the <code>Selector</code> seam), parsers and ASTs, determinism testing</td></tr>
+<tr><td>4 · Make studio</td><td>Alpha: bud-centric visual builder, computed reachability map, live playtest, first sprigs; invite-only</td><td>Sep → Dec</td><td>0.5</td><td>Graph algorithms (reachability, dead buds), incremental compilation, performance</td></tr>
+</table></div>
+<h4>Who writes in 2027</h4><p>Me, and one invited loved one. Goal G4: <b>two finished stories playable on phrasewood.com by Dec 31</b>. The public commons (accounts, publishing, discovery, Trust &amp; Safety) stays Phase 5 in 2028, with the legal pass DECISIONS.md already calls for.</p>
+<h4>Studio requirements (alpha)</h4><ul>
+<li>Bud list and editor: prose body (Quill core is a candidate for bud prose), <code>when</code>/<code>do</code> fields with live syntax checks (compile-on-construction surfaces errors instantly).</li>
+<li>Features panel: define typed features and entities.</li>
+<li>Map: the computed graph of what can bloom from what, with unreachable buds highlighted.</li>
+<li>Playtest pane: play from any state; jump to a bud; inspect the World.</li>
+<li>Export is always one click: the <code>.pwood</code> file is the user's, so nothing is ever trapped (the StoryNexus lesson).</li>
+</ul>
+<h4>Open-source health</h4><p>CONTRIBUTING guide, good-first-issues, docs site (Almanac), a public changelog. Stretch goal: the first external contributor PR merged.</p>
+<h4>Platform cost</h4><p>An Eco or Basic dyno with no database until accounts arrive in Phase 5. Stateless replay keeps it cheap.</p>
+<h4>Deferred, with a reason</h4><p>TypeScript client runtime (only if offline or embeddable play becomes a real need); the Coauthor and phrase line (Phase 6, with 1.0); Phrasewood+ monetization.</p>
+</details>
+</section>
+
+<!-- ============================================================ KEEPING IT ALIVE -->
+<section id="versions">
+<h2>Release &amp; version plan</h2>
+<div class="tbl"><table>
+<tr><th>System</th><th>Now</th><th>Q1</th><th>Q2</th><th>Q3</th><th>Q4</th></tr>
+<tr><td class="dm">DataMays app</td><td>1.x</td><td>2.0-beta (Console v0)</td><td><b>2.0 · Jun 1</b></td><td>2.1</td><td>2.2</td></tr>
+<tr><td class="dm">Instruments</td><td>—</td><td>Bench, Compass, Plumb, Almanac, Quill 0.1</td><td>Sextant, Beacon 0.2 · Barometer 0.1</td><td>Metronome 0.2</td><td>all ≥ 0.3</td></tr>
+<tr><td class="uo">UO</td><td>v1.4.0</td><td>v1.4.x</td><td>v1.5</td><td>v1.6</td><td><b>v2.0</b></td></tr>
+<tr><td class="ma">ManyAges</td><td>current</td><td>spikes</td><td>view ADR</td><td>build</td><td>primary view ships</td></tr>
+<tr><td class="dl">DreadLog</td><td>—</td><td>0.x private</td><td><b>1.0 · Apr 1</b></td><td><b>1.1 · Aug 13</b></td><td>1.2 (31 Nights)</td></tr>
+<tr><td class="pw">Phrasewood engine</td><td>0.1</td><td>0.2</td><td>0.3</td><td>0.4</td><td>0.5</td></tr>
+</table></div>
+<p class="meta">Toolkit packages follow semver; while below 1.0, minor versions may break compatibility, and the changelog says so.</p>
+</section>
+
+<section id="decisions">
+<h2>Decisions &amp; tensions log</h2>
+<p>These came out of the planning interview. Resolved items are settled; don't re-open them without writing a new entry.</p>
+<div class="tbl"><table>
+<tr><th>Tension</th><th>Resolution</th><th>Status</th></tr>
+<tr><td>"Open-source platform" vs "the platform is exclusively mine"</td><td>The tools and the DataMays app <i>code</i> are public; the deployed instance, data, buckets and content are private.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Prefect vs the bespoke ManyAges orchestrator</td><td>Its own decision, D-01. Leaning toward option C (layered). Pilot in February.</td><td><span class="tag" style="color:var(--q)">open · Feb 26</span></td></tr>
+<tr><td>Heroku vs AWS</td><td>Cost drives the choice, not career goals. Stay on Heroku for web; cut always-on processes; consider one shared batch box in July (D-02).</td><td><span class="tag" style="color:var(--ok)">resolved (direction)</span></td></tr>
+<tr><td>Cost-cutting vs adding infrastructure</td><td>Cost is a soft goal behind learning; $200/mo ceiling all-in; every process gets a cost line.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Different AI stances per product</td><td>Explicit per-product AI policies with H/A/R/D levels, enforced in PRs.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>DreadLog "Vulture-scale" vs one human writer</td><td>The platform and ingest start early; editorial grows slowly (about 2 pieces a month); contributors and freelancers later.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>UO's success vs platform migration risk</td><td>UO donates first and adopts last (Q4, v2.0).</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Editor "for me only" vs DreadLog and Phrasewood needs</td><td>One Quill core: blog first, DreadLog second, Phrasewood studio may reuse it.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Phrasewood "undeveloped"</td><td>Actually pre-alpha and playable (Phases 0–1 done). The roadmap starts at Phase 2.</td><td><span class="tag" style="color:var(--ok)">corrected</span></td></tr>
+<tr><td>A flagship open-source "adoption bet"</td><td>None for now. Build what I use; adoption follows enjoyment.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Headway in the toolkit?</td><td>No. It stays a separate side project.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+<tr><td>Humanitributary</td><td>Became ManyAges (Nov 2026). Old domain redirects until it expires.</td><td><span class="tag" style="color:var(--ok)">resolved</span></td></tr>
+</table></div>
+</section>
+
+<section id="open">
+<h2>Open questions</h2>
+<div class="tbl"><table>
+<tr><th>#</th><th>Question</th><th>Decide by</th></tr>
+<tr><td>Q1</td><td><b>Scope Creep</b> (the Agent SDK control plane for self-maintaining apps) wasn't on the product list. Is it retired, folded into Compass, or a sixth product? It overlaps heavily with Compass "Rounds" and the Console.</td><td>Jan 15</td></tr>
+<tr><td>Q2</td><td>Tool names: accept the Instruments theme (Bench, Compass, Plumb, Almanac, Sextant, Beacon, Barometer, Metronome, Quill) or pick another? Check PyPI name availability for <code>datamays-*</code>.</td><td>Jan 15</td></tr>
+<tr><td>Q3</td><td>DreadLog data sources: confirm TMDB's API terms (attribution, commercial use) vs Wikidata-only for launch.</td><td>Dec 31</td></tr>
+<tr><td>Q4</td><td>Newsletter for the blog and DreadLog: is a free-tier provider worth it, or RSS only in 2027?</td><td>Mar 1</td></tr>
+<tr><td>Q5</td><td>DreadLog contributor economics: per-piece rate, rights, and when it's affordable inside the $200 ceiling (probably not in 2027, so it needs its own budget line).</td><td>Q4</td></tr>
+<tr><td>Q6</td><td>UO: list your known polish items, and confirm the December baselines for acquisition and retention.</td><td>Dec 15</td></tr>
+<tr><td>Q7</td><td>Does the DataMays repo stay MIT (it says "fork and use as a foundation") now that it includes the Console and toolkit? Same license for the packages?</td><td>Jan 15</td></tr>
+<tr><td>Q8</td><td>Public status page: worth showing (good portfolio signal) or keep the Console fully private?</td><td>Q2</td></tr>
+</table></div>
+</section>
+
+<section id="cadence">
+<h2>How to use this doc</h2>
+<div class="cards">
+  <div class="card"><h3>Weekly · 10 min</h3><p>Pick the week's 1–2 items from the current quarter column of <a href="#glance">the year at a glance</a>. Nothing else gets hours.</p></div>
+  <div class="card"><h3>Monthly · 45 min</h3><p>Score the goals (G1–G8), update the cost table, close or re-date open questions, write a short devlog.</p></div>
+  <div class="card"><h3>Quarterly · half day</h3><p>Re-plan the next quarter, edit the PRDs, add a row to the decisions log, bump this doc's version.</p></div>
+  <div class="card"><h3>December 2027</h3><p>Year-in-review post: what shipped, what didn't, what I learned. That post is the final portfolio artifact.</p></div>
+</div>
+<h3>This week (Nov 30 – Dec 6, 2026)</h3>
+<ul class="check">
+<li>Answer open questions Q1, Q2 and Q6</li>
+<li>Pull the last 3 months of invoices into a cost table</li>
+<li>Create <code>packages/</code> in the DataMays monorepo with a Bench skeleton</li>
+<li>Sketch the DreadLog taxonomy v0 on paper: 25 nodes</li>
+<li>Start Phrasewood Phase 2: the <code>.pwood</code> loader for features</li>
+</ul>
+<p class="meta">Changelog: v1.0 (2026-11-29) is the first draft, from the planning interview.</p>
+</section>
+</main>
+</div>
+</body>
+</html>
