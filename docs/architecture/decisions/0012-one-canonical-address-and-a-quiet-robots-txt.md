@@ -45,4 +45,4 @@ link showed a bare title.
 - A new public page needs a `{% seo_head title=... description=... %}`
   block, and an entry in `core/sitemaps.py` if it should be found.
 - The default preview card (`static/img/og/datamays.png`, 1200×630) is a
-  committed image, drawn once from the logo and the site's colors.
+  committed image, drawn from the logo (`static/img/datamays-mark.svg`) and the site's colors.

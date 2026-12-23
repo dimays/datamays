@@ -25,7 +25,7 @@ DEFAULT_DESCRIPTION = (
     "systems that make data work better. Projects, writing and how he works."
 )
 DEFAULT_IMAGE = "img/og/datamays.png"
-DEFAULT_IMAGE_ALT = "The datamays logo beside the words: David Mays. Data engineer. Lifelong learner. Builder of durable things."
+DEFAULT_IMAGE_ALT = "The datamays mark, an orange satsuma, beside the words: David Mays. Data engineer. Lifelong learner. Builder of durable things."
 
 PROFILES = [
     "https://www.linkedin.com/in/maysidavid/",
