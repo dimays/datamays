@@ -2,10 +2,11 @@
 
 from django import forms
 
+from household.forms.base import StyledFormMixin
+
 from ..chart_sections import CHART_SECTION_CHOICES
 from ..models import Account, Budget, UserPreference
 from ..services.widgets import WIDGET_CHOICES
-from household.forms.base import StyledFormMixin
 
 
 def _ordered_for_display(saved, all_slugs):

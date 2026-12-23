@@ -15,7 +15,6 @@ from finance.models import (
     Category,
     CategoryRule,
     CategorySource,
-    MatchType,
     MerchantCategoryMemo,
     Transaction,
 )

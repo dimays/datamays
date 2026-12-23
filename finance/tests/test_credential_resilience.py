@@ -84,6 +84,6 @@ class CredentialResilienceTests(TestCase):
 
         with override_settings(FIELD_ENCRYPTION_KEYS=[OTHER_KEY]):
             with self.assertRaises(DecryptionFailed):
-                AccountConnection.objects.get(pk=self.connection.pk).access_secret
+                _ = AccountConnection.objects.get(pk=self.connection.pk).access_secret
 
         crypto._CIPHER_CACHE.clear()

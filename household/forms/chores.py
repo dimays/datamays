@@ -4,10 +4,10 @@ from dataclasses import replace
 
 from django import forms
 
-from ..models import Chore
 from .. import scheduling
 from ..dates import household_today
-from ..scheduling import Anchor, Frequency, WEEKDAY_NAMES
+from ..models import Chore
+from ..scheduling import WEEKDAY_NAMES, Anchor, Frequency
 from ..services.members import display_name, members
 from .base import StyledFormMixin
 

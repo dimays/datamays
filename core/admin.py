@@ -2,7 +2,7 @@
 from django.contrib import admin
 from django.utils import timezone
 
-from .models import Project, Tag, Post
+from .models import Post, Project, Tag
 
 
 @admin.register(Project)

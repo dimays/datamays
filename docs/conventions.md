@@ -152,6 +152,13 @@ repeatedly, once per branch.
 Before opening a PR:
 
 ```bash
+uv run ruff check
+```
+
+It finds mistakes and sorts imports (`--fix` does most of it for you); the
+rules are in `pyproject.toml`. It doesn't reformat: line breaks are yours.
+
+```bash
 uv run python manage.py test --settings=datamays.settings_test
 ```
 

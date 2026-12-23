@@ -21,7 +21,7 @@ class Command(BaseCommand):
         try:
             demo.ensure_local_database()
         except demo.NotALocalDatabase as exc:
-            raise CommandError(str(exc))
+            raise CommandError(str(exc)) from exc
 
         if options["reset"]:
             call_command("flush", interactive=False, verbosity=0)

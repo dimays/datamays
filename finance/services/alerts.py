@@ -20,7 +20,15 @@ from django.core.mail import send_mail
 from django.utils import timezone
 
 from ..dates import household_timezone, household_today
-from ..models import UNIT_HOURS, Alert, AlertEvent, AlertKind, BudgetPeriod, Comparison, ThresholdUnit
+from ..models import (
+    UNIT_HOURS,
+    Alert,
+    AlertEvent,
+    AlertKind,
+    BudgetPeriod,
+    Comparison,
+    ThresholdUnit,
+)
 from ..periods import elapsed_fraction
 
 logger = logging.getLogger(__name__)

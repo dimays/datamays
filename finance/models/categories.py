@@ -182,7 +182,7 @@ class CategoryRule(TimestampedModel):
             try:
                 re.compile(self.pattern)
             except re.error as exc:
-                raise ValidationError({"pattern": f"Invalid regular expression: {exc}"})
+                raise ValidationError({"pattern": f"Invalid regular expression: {exc}"}) from exc
 
         if (
             self.min_amount is not None

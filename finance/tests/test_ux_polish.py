@@ -5,7 +5,6 @@ institutions and manual accounts, and a reference for what an import file
 needs to look like.
 """
 
-from datetime import date
 from decimal import Decimal
 
 from django.core.management import call_command
@@ -16,7 +15,6 @@ from django_otp.plugins.otp_totp.models import TOTPDevice
 from finance.models import (
     Account,
     Budget,
-    BudgetPeriod,
     Category,
     Institution,
     Owner,

@@ -143,7 +143,7 @@ def compute_metrics(start: date, end: date) -> dict:
         # category: a quarter refunded more than it spent nets to a positive
         # raw total, which would otherwise report as negative spend.
         "total_spend": max(0.0, _f(-spend_total)) if spend_total else 0.0,
-        "spend_by_category": dict(zip(by_category["labels"], by_category["values"])),
+        "spend_by_category": dict(zip(by_category["labels"], by_category["values"], strict=False)),
         "total_income_gross": round(sum(payslip_detail["gross"]), 2),
         "total_income_net": round(sum(net_income["values"]), 2),
         # Stored as amounts owed (positive), so "debt_change" being negative

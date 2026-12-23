@@ -14,7 +14,6 @@ from datetime import date
 from decimal import Decimal
 from typing import Protocol
 
-
 CREDENTIAL_IN_URL = re.compile(r"(https?://)[^/\s:@]+:[^/\s@]+@")
 
 

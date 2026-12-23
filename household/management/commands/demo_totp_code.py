@@ -14,6 +14,6 @@ class Command(BaseCommand):
             demo.ensure_local_database()
             self.stdout.write(demo.current_totp_code(options["username"]))
         except demo.NotALocalDatabase as exc:
-            raise CommandError(str(exc))
-        except Exception as exc:  # noqa: BLE001
-            raise CommandError(f"No demo authenticator for {options['username']}: {exc}")
+            raise CommandError(str(exc)) from exc
+        except Exception as exc:
+            raise CommandError(f"No demo authenticator for {options['username']}: {exc}") from exc

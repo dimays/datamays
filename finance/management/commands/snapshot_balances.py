@@ -1,4 +1,5 @@
 from django.core.management.base import BaseCommand
+
 from finance.dates import household_today
 from finance.models import Account
 from finance.services.sync import record_balance_snapshot
@@ -28,7 +29,7 @@ class Command(BaseCommand):
             try:
                 as_of = datetime.strptime(options["date"], "%Y-%m-%d").date()
             except ValueError:
-                raise CommandError("--date must be YYYY-MM-DD.")
+                raise CommandError("--date must be YYYY-MM-DD.") from None
 
         recorded = 0
 

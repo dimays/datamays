@@ -2,8 +2,9 @@
 
 from django import forms
 
-from ..models import Account, Institution, RecordType
 from household.forms.base import StyledFormMixin
+
+from ..models import Account, Institution, RecordType
 
 
 class UploadForm(StyledFormMixin, forms.Form):

@@ -32,7 +32,7 @@ class Command(BaseCommand):
         try:
             access_url = claim_access_url(token)
         except ProviderError as exc:
-            raise CommandError(str(exc))
+            raise CommandError(str(exc)) from exc
 
         institution, created = Institution.objects.get_or_create(
             name=options["institution"],

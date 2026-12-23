@@ -19,6 +19,10 @@ gh pr merge <N> --merge --admin
 ## Before you merge
 
 ```bash
+uv run ruff check
+```
+
+```bash
 uv run python manage.py test --settings=datamays.settings_test
 ```
 

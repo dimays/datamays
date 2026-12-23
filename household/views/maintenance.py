@@ -13,8 +13,8 @@ from django.db.models import F
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse, reverse_lazy
-from django.views import View
 from django.utils.functional import cached_property
+from django.views import View
 from django.views.generic import DeleteView, TemplateView
 
 from .. import scheduling

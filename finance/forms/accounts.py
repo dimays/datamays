@@ -2,8 +2,9 @@
 
 from django import forms
 
-from ..models import Account, Institution
 from household.forms.base import StyledFormMixin
+
+from ..models import Account, Institution
 
 
 class BalanceUpdateForm(StyledFormMixin, forms.Form):

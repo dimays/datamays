@@ -3,8 +3,9 @@
 from django import forms
 from django.utils.text import slugify
 
-from ..models import Institution
 from household.forms.base import StyledFormMixin
+
+from ..models import Institution
 
 
 class InstitutionForm(StyledFormMixin, forms.ModelForm):

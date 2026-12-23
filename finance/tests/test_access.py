@@ -9,7 +9,8 @@ from django.test import TestCase
 from django.urls import reverse
 from django_otp.plugins.otp_totp.models import TOTPDevice
 
-from household.tests.factories import PASSWORD, make_member as make_user  # noqa: F401
+from household.tests.factories import PASSWORD  # noqa: F401
+from household.tests.factories import make_member as make_user
 
 PROTECTED_URL_NAMES = [
     "home",

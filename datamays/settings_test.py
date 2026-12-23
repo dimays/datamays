@@ -22,6 +22,7 @@ import sentry_sdk  # noqa: E402
 from cryptography.fernet import Fernet  # noqa: E402
 
 from .settings import *  # noqa: E402,F401,F403
+from .settings import STORAGES  # noqa: E402
 
 DATABASES = {
     "default": {
