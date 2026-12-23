@@ -56,6 +56,14 @@ four months of spending, budgets — and refuses to run against anything but
 SQLite. Sign-in details are in [`household/docs/`](../household/docs/README.md).
 Never run `runserver` under the default settings; it serves production data.
 
+## Environment variables that change how it starts
+
+| Variable | What it does |
+|---|---|
+| `WORKING_ENV` | `dev` on your machine. Anything else, including unset, applies the production rules: HTTPS only, secure cookies, and a real `SECRET_KEY` required. The test and local settings set it to `dev` for you |
+| `SECRET_KEY` | Required outside `dev`; the app refuses to start without it |
+| `LOG_LEVEL` | What reaches the console. Defaults to `WARNING`; `INFO` or `DEBUG` for more |
+
 ## The commands you will actually use
 
 | Task | Command |
