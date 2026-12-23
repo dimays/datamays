@@ -15,7 +15,7 @@ Python deps via uv · frontend built with Node, committed as artifacts
 | App | Size | Public? | What it does |
 |---|---|---|---|
 | `core` | ~530 LOC | Yes | Projects, writing, styleguide. The portfolio. |
-| `contact` | ~100 LOC | Yes | One form, one model, sends an email. |
+| `contact` | ~100 LOC | Yes | One form, sends an email, stores nothing. |
 | `household` | ~5k LOC | **No** | Mays Household: the private shell (sign-in, navigation, Today) and the chores, projects, and maintenance sections at `/household`. See [the plan](../plans/household.md). |
 | `finance` | ~19k LOC | **No** | The household finance tool at `/finance`, a section of Mays Household. |
 

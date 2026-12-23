@@ -13,6 +13,7 @@ the few things that are not obvious from the source.
 | `/` | Landing page |
 | `/projects/` | Project index and detail pages |
 | `/writing/` | Posts |
+| `/writing/feed.xml` | The newest 20 posts in full, as an Atom feed (`core/feeds.py`) |
 | `/styleguide/` | Living reference for the design tokens |
 | `/sitemap.xml`, `/robots.txt` | For search engines (`core/sitemaps.py`, `core/views.py`) |
 
@@ -41,6 +42,14 @@ optional except "Why I built this"; each renders under a fixed heading,
 in this order: What it is, Why I built this, Expected outcome, How it's
 built, Challenges & tradeoffs, Lessons learned. Raw HTML passes through,
 which is how a `<figure>` with a sized, lazy-loaded image goes in.
+
+A post is a draft until it has a **published at** date. A date in the future
+schedules it: it stays off the site, the feed and the sitemap until then.
+Ask for posts with `Post.objects.published()`, never by checking the field.
+
+Name a code block's language (` ```python `) to have it colored. The HTML is
+rendered when a post is saved, so a change to the rendering needs a
+migration to reach the posts already there (see `0007`).
 
 A hidden project (`is_public` off) is a draft: staff can open its page,
 everyone else gets a 404, and it's left out of the sitemap.

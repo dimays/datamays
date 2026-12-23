@@ -35,7 +35,7 @@ class ProjectSitemap(CanonicalSitemap):
 
 class PostSitemap(CanonicalSitemap):
     def items(self):
-        return Post.objects.filter(published_at__isnull=False)
+        return Post.objects.published()
 
     def lastmod(self, post):
         return max(post.updated_at, post.published_at)

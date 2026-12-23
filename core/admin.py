@@ -1,5 +1,7 @@
 # core/admin.py
 from django.contrib import admin
+from django.utils import timezone
+
 from .models import Project, Tag, Post
 
 
@@ -210,7 +212,9 @@ class PostAdmin(admin.ModelAdmin):
 
     @admin.display(description="Status")
     def status(self, obj):
-        return "Published" if obj.published_at else "Draft"
+        if obj.published_at is None:
+            return "Draft"
+        return "Scheduled" if obj.published_at > timezone.now() else "Published"
 
     @admin.action(description="Publish selected posts")
     def publish_selected(self, request, queryset):
